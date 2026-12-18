@@ -23,8 +23,8 @@
     /* Set to false to disable all analytics without removing the script. */
     enabled: true,
 
-    /* Session replay is off by default. Set true only if you have consent. */
-    sessionRecording: false,
+    /* Session replay is enabled; form inputs are masked for privacy. */
+    sessionRecording: true,
   };
 
   const apiKey = window.POSTHOG_API_KEY || POSTHOG.apiKey;
@@ -103,17 +103,26 @@
     capture_pageleave: true,
     autocapture: true,
     disable_session_recording: !POSTHOG.sessionRecording,
+    session_recording: POSTHOG.sessionRecording
+      ? {
+          maskAllInputs: true,
+          maskTextSelector: ".ph-mask",
+        }
+      : undefined,
     persistence: "localStorage+cookie",
-    loaded: function (ph) {
+    loaded: function () {
       ready = true;
-      ph.register({
-        site: "gta-bhauti",
-        environment:
-          location.hostname === "localhost" || location.hostname === "127.0.0.1"
-            ? "development"
-            : "production",
-      });
     },
+  });
+
+  /* Queued by the stub so these properties apply to the very first events. */
+  window.posthog.register({
+    site: "gta-bhauti",
+    client_platform: "web",
+    environment:
+      location.hostname === "localhost" || location.hostname === "127.0.0.1"
+        ? "development"
+        : "production",
   });
 
   /* The stub queues calls until array.js finishes loading. */

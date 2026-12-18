@@ -1,5 +1,5 @@
 /* ============================================================
-   GTA BHAUTI — GREAT TIMES AHEAD
+   GTA BHAUTI — GRAND THEFT ATTENDANCE
    main.js · vanilla, no dependencies
    ============================================================ */
 
@@ -58,7 +58,7 @@ const UNLOCKS = {
   apkBtns: $$(".js-apk-btn"),
   trailerBtns: $$(".js-trailer-btn"),
 };
-const APK_TOAST_FALLBACK = "🔒 APK unlocks on 25.12.2026. Patience, legend.";
+const APK_TOAST_FALLBACK = "🔒 APK unlocks on 25.12.2026 sharp. Patience, legend.";
 
 function unlockUI() {
   UNLOCKS.apkBtns.forEach(b => {
@@ -134,15 +134,15 @@ $$(".js-trailer-btn").forEach(btn => {
     if (CONFIG.trailerUrl) { window.open(CONFIG.trailerUrl, "_blank", "noopener"); return; }
     toast(isUnlocked()
       ? "🎬 No trailer yet — the studio sleeps between semesters."
-      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 24."));
+      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 24, sharp."));
   });
 });
 
 /* share button — Web Share API with clipboard fallback */
 const shareBtn = $(".js-share-btn");
 if (shareBtn) shareBtn.addEventListener("click", async () => {
-  const data = { title: "GTA BHAUTI — Great Times Ahead",
-                 text: "90% attendance. 100% adventure. Bhauti is coming 👀",
+  const data = { title: "GTA BHAUTI — Grand Theft Attendance",
+                 text: "90% attendance. 100% fun. Zero excuses. Bhauti is coming 👀",
                  url: location.href };
   track("share_clicked", { method: navigator.share ? "native" : "clipboard" });
   try {
@@ -163,15 +163,15 @@ if (shareBtn) shareBtn.addEventListener("click", async () => {
    PRELOADER CINEMATIC
    ============================================================ */
 const PL_TIPS = [
-  "TIP: NEVER SKIP THE FIRST LECTURE. IT SETS THE TONE FOR THE DAY.",
-  "TIP: A QUICK CHAI BREAK IS THE BEST LOADING SCREEN.",
-  "TIP: A FRIEND WITH 94% ATTENDANCE = GREAT STUDY BUDDY.",
-  "TIP: LIBRARY SEATS BY THE WINDOW ARE A LEGENDARY RARE DROP.",
-  "TIP: KEEP YOUR ATTENDANCE STREAK ALIVE AND UNLOCK STAR STUDENT PERKS.",
+  "TIP: NEVER SKIP THE FIRST LECTURE. IT SETS THE TONE FOR THE DAY. NO EXCUSES.",
+  "TIP: A QUICK CHAI BREAK IS THE BEST LOADING SCREEN. EARN IT FIRST.",
+  "TIP: A FRIEND WITH 94% ATTENDANCE = GREAT STUDY BUDDY. CHOOSE WISELY.",
+  "TIP: LIBRARY SEATS BY THE WINDOW ARE A LEGENDARY RARE DROP. CLAIM EARLY.",
+  "TIP: KEEP YOUR ATTENDANCE ABOVE 90% AND YOUR EXCUSES AT ZERO.",
 ];
 const PL_STAGES = [
   "WARMING UP THE SUNSET…",
-  "COUNTING CLASSROOM SEATS…",
+  "CHECKING THE ATTENDANCE REGISTER…",
   "TUNING THE CAMPUS RADIO…",
   "LOADING CHAI & SAMOSAS (SIMULATED)…",
   "LOADING 80 ACRES OF ADVENTURE…",

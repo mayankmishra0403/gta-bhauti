@@ -1,6 +1,6 @@
 /* ============================================================
-   GTA BHAUTI — GREAT TIMES AHEAD
-   Unofficial student-made launch site · style.css
+   GTA BHAUTI — GRAND THEFT ATTENDANCE
+   Strictly unofficial student-made launch site · style.css
    Palette: Bhauti Sunset (indigo / magenta / orange / amber)
    ============================================================ */
 
@@ -153,7 +153,8 @@ body::after {
 }
 #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.pl-kicker { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .4em; color: var(--dim); margin-bottom: 1.4rem; }
+.pl-inner { width: min(100%, 720px); padding-inline: 1.25rem; }
+.pl-kicker { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .28em; color: var(--dim); margin-bottom: 1.4rem; }
 .pl-logo {
   font-family: var(--font-disp); font-weight: 400; line-height: 1;
   font-size: clamp(3rem, 11vw, 6.8rem); letter-spacing: .02em;

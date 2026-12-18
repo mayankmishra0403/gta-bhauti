@@ -1,8 +1,8 @@
-# GTA BHAUTI — GREAT TIMES AHEAD 🔴🌆
+# GTA BHAUTI — GRAND THEFT ATTENDANCE 🔴🌆
 
-> **90% attendance. 100% adventure.**
+> **90% attendance. 100% fun. Zero excuses.**
 > Fan-made launch site for a student-made open-world campus adventure game set in
-> **Bhauti, Kanpur**. An unofficial student project. Beautifully unserious.
+> **Bhauti, Kanpur**. Strictly unofficial, seriously funny.
 
 ---
 
@@ -65,16 +65,15 @@ when your real icon exists.
   *DOWNLOAD NOW* and actually downloads. No redeploy needed — just refresh.
 - Locked before launch → playful toast. Trailer button behaves likewise.
 - Works offline except fonts (falls back to system stacks).
-- No names, roll numbers, contacts or college credentials are collected. PostHog analytics is wired up for anonymous visitor/event tracking once a project key is added (see below).
+- No names, roll numbers, contacts or college credentials are collected. PostHog analytics is enabled for anonymous visitor/event tracking (see below).
 
 ## 📊 PostHog analytics setup
 
 > The automated PostHog setup wizard expects a framework project with a `package.json`. This site is plain static HTML/CSS/JS, so the wizard reports “nothing to set up.” Use the manual steps below — no build step or npm package is needed.
 
-1. Create a PostHog project (or open an existing one).
-2. Copy the **Project API Key** — it starts with `phc_`.
-3. Open `js/analytics.js` and replace the placeholder in `POSTHOG.apiKey`.
-4. If your project is on PostHog EU Cloud, also switch `apiHost` and `uiHost` to the EU URLs shown in that file.
+1. The site is already connected to the **GTA BHAUTI** PostHog project on US Cloud; the key lives in `js/analytics.js` under `POSTHOG.apiKey`.
+2. To switch projects later, copy the new **Project API Key** (`phc_...`) into `POSTHOG.apiKey`.
+3. If the new project is on PostHog EU Cloud, also switch `apiHost` and `uiHost` to the EU URLs shown in that file.
 
 The project API key is public by design and safe in client-side code. Do **not** put a personal API key in this repo.
 
@@ -97,7 +96,64 @@ PostHog creates anonymous profiles for visitors automatically. If you later add 
 window.GTAAnalytics.identify("user_123", { email: "user@example.com" });
 ```
 
-Session replay is disabled by default in `js/analytics.js`. Enable it only if you have consent.
+### 👥 Users, devices, mobile-vs-web and replays
+
+PostHog automatically attaches these properties to every event, so no extra custom code is needed:
+
+| Property | What it tells you |
+|---|---|
+| `$device_type` | `Mobile`, `Tablet`, or `Desktop` |
+| `$os` / `$os_version` | Android, iOS, Windows, macOS, Linux, etc. |
+| `$browser` / `$browser_version` | Chrome, Safari, Firefox, etc. |
+| `$device_id` | PostHog's anonymous browser/device ID |
+| `$session_id` | One browsing session |
+| `$screen_width` / `$viewport_width` | Screen and viewport size |
+| `$current_url` / `$referrer` / `$utm_*` | Landing page and campaign source |
+
+Because this is a single-page static website, `client_platform` is always `web`. `$device_type: Mobile` means **mobile web browser**, not the Android APK. To track APK users separately, add the PostHog Android SDK inside the game itself.
+
+#### In the PostHog UI
+
+1. **Unique users** — Product Analytics → New insight → Trends → event `$pageview` → metric **Unique users**.
+2. **Sessions** — same setup, metric **Unique sessions**.
+3. **Mobile vs desktop web** — add a breakdown by `$device_type`.
+4. **OS / browser** — add breakdowns by `$os` and `$browser`.
+5. **Session replays** — open **Session replay** in the sidebar, then filter by `$device_type`, `$os`, `$browser`, or `$current_url`. Replays can take a few minutes to appear after a visit.
+
+Session replay is enabled in `js/analytics.js` with form-input masking on. Inputs are masked automatically; add the `ph-mask` class to any additional element whose text should be hidden from replays.
+
+#### Unique device count with HogQL
+
+PostHog has no built-in “unique devices” metric, so use a SQL insight:
+
+```sql
+SELECT
+  count(DISTINCT properties.$device_id) AS devices,
+  count(DISTINCT person_id) AS users,
+  count(DISTINCT properties.$session_id) AS sessions
+FROM events
+WHERE event = '$pageview'
+  AND timestamp >= now() - INTERVAL 7 DAY
+```
+
+Split by device type / OS / browser:
+
+```sql
+SELECT
+  properties.$device_type AS device_type,
+  properties.$os AS os,
+  properties.$browser AS browser,
+  count(DISTINCT properties.$device_id) AS devices,
+  count(DISTINCT person_id) AS users,
+  count(DISTINCT properties.$session_id) AS sessions
+FROM events
+WHERE event = '$pageview'
+  AND timestamp >= now() - INTERVAL 7 DAY
+GROUP BY device_type, os, browser
+ORDER BY users DESC
+```
+
+> “Users” are anonymous browser profiles because the site has no login. Clearing cookies, using incognito, or switching browsers creates a new user/device ID. For real logged-in user counting, call `GTAAnalytics.identify()` with a stable user ID.
 
 ## 🖼 Swapping the SVG art for real screenshots/art later
 
@@ -107,9 +163,10 @@ Drop `hero.jpg` next to them and change the `src` in `index.html`
 
 ## ⚖️ Legal-ly running gag
 
-GTA BHAUTI is an unofficial, student-made fan project created for creative fun.
-Not affiliated with Rockstar Games, Take-Two, or any educational institution.
-All characters, locations and institutes in the game are fictional. The footer
-disclaimer covers it — please don't delete it.
+GTA BHAUTI — Grand Theft Attendance is an unofficial, student-made fan project
+created for creative fun. Not affiliated with Rockstar Games, Take-Two, or any
+educational institution. "Grand Theft Auto" and all related marks are trademarks
+of their respective owners. All characters, locations and institutes in the game
+are fictional. The footer disclaimer covers it — please don't delete it.
 
 *Made with ♥ in Bhauti. All rights reserved.*
