@@ -1,8 +1,8 @@
-# GTA BHAUTI — GRAND THEFT ATTENDANCE 🔴🌆
+# GTA BHAUTI — GREAT TIMES AHEAD 🔴🌆
 
-> **90% attendance. 100% chaos.**
-> Fan-made launch site for a student-made open-world campus game set in
-> **PSIT Kanpur, Bhauti**. Completely unofficial. Beautifully unserious.
+> **90% attendance. 100% adventure.**
+> Fan-made launch site for a student-made open-world campus adventure game set in
+> **Bhauti, Kanpur**. An unofficial student project. Beautifully unserious.
 
 ---
 
@@ -29,6 +29,7 @@ node qa-check.mjs
 index.html        ← the whole page (copy lives here, clearly labelled)
 css/style.css     ← full theme: colours, animations, responsive rules
 js/main.js        ← countdown, preloader, reveals, parallax, buttons
+js/analytics.js   ← PostHog setup + scroll-depth tracking
 serve.mjs         ← tiny static server (optional)
 qa-check.mjs      ← verifies every asset reference resolves
 assets/img/       ← handcrafted SVG artworks (locations, characters, icon, spares)
@@ -64,7 +65,39 @@ when your real icon exists.
   *DOWNLOAD NOW* and actually downloads. No redeploy needed — just refresh.
 - Locked before launch → playful toast. Trailer button behaves likewise.
 - Works offline except fonts (falls back to system stacks).
-- Fully anonymous: no names, no contacts, no tracking — the college knows nothing. 🤫
+- No names, roll numbers, contacts or college credentials are collected. PostHog analytics is wired up for anonymous visitor/event tracking once a project key is added (see below).
+
+## 📊 PostHog analytics setup
+
+> The automated PostHog setup wizard expects a framework project with a `package.json`. This site is plain static HTML/CSS/JS, so the wizard reports “nothing to set up.” Use the manual steps below — no build step or npm package is needed.
+
+1. Create a PostHog project (or open an existing one).
+2. Copy the **Project API Key** — it starts with `phc_`.
+3. Open `js/analytics.js` and replace the placeholder in `POSTHOG.apiKey`.
+4. If your project is on PostHog EU Cloud, also switch `apiHost` and `uiHost` to the EU URLs shown in that file.
+
+The project API key is public by design and safe in client-side code. Do **not** put a personal API key in this repo.
+
+Events tracked automatically:
+
+- `$pageview` / `$pageleave`
+- `site_loaded`
+- `section_viewed`
+- `scroll_depth` (25 / 50 / 75 / 100%)
+- `nav_clicked`
+- `apk_download_clicked` and `apk_download_started`
+- `trailer_clicked`
+- `share_clicked`, `share_completed`, `share_failed`
+- `screenshot_opened`
+- `faq_opened`
+
+PostHog creates anonymous profiles for visitors automatically. If you later add a login or a known user ID, call:
+
+```js
+window.GTAAnalytics.identify("user_123", { email: "user@example.com" });
+```
+
+Session replay is disabled by default in `js/analytics.js`. Enable it only if you have consent.
 
 ## 🖼 Swapping the SVG art for real screenshots/art later
 
@@ -74,8 +107,9 @@ Drop `hero.jpg` next to them and change the `src` in `index.html`
 
 ## ⚖️ Legal-ly running gag
 
-GTA BHAUTI is a parody made by students, for laughs. Not affiliated with
-Rockstar Games, Take-Two, Netflix, or PSIT. The footer disclaimer covers it —
-don't delete it, it's load-bearing humor.
+GTA BHAUTI is an unofficial, student-made fan project created for creative fun.
+Not affiliated with Rockstar Games, Take-Two, or any educational institution.
+All characters, locations and institutes in the game are fictional. The footer
+disclaimer covers it — please don't delete it.
 
-*Made somewhere in Bhauti. All wrongs reserved.*
+*Made with ♥ in Bhauti. All rights reserved.*

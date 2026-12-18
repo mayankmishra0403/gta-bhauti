@@ -1,5 +1,5 @@
 /* ============================================================
-   GTA BHAUTI — GRAND THEFT ATTENDANCE
+   GTA BHAUTI — GREAT TIMES AHEAD
    main.js · vanilla, no dependencies
    ============================================================ */
 
@@ -30,6 +30,9 @@ const $  = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const pad = (n, l = 2) => String(Math.max(0, n)).padStart(l, "0");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* analytics — safely no-ops until PostHog is configured */
+const track = (event, props = {}) => window.GTAAnalytics?.capture(event, props);
 
 /* ============================================================
    TOAST
@@ -104,8 +107,15 @@ tick();
    ============================================================ */
 $$(".js-apk-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    if (!isUnlocked()) { toast(btn.dataset.toast || APK_TOAST_FALLBACK); return; }
+    const unlocked = isUnlocked();
+    track("apk_download_clicked", {
+      unlocked,
+      placement: btn.closest("#download") ? "download_section" : "hero",
+    });
+
+    if (!unlocked) { toast(btn.dataset.toast || APK_TOAST_FALLBACK); return; }
     toast("🚀 Grabbing the APK… hang tight!");
+    track("apk_download_started", { file: CONFIG.apkUrl });
     const a = document.createElement("a");
     a.href = CONFIG.apkUrl;
     a.download = "";
@@ -115,6 +125,12 @@ $$(".js-apk-btn").forEach(btn => {
 
 $$(".js-trailer-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    track("trailer_clicked", {
+      has_trailer_url: Boolean(CONFIG.trailerUrl),
+      unlocked: isUnlocked(),
+      placement: btn.closest("#media") ? "media_section" : "hero",
+    });
+
     if (CONFIG.trailerUrl) { window.open(CONFIG.trailerUrl, "_blank", "noopener"); return; }
     toast(isUnlocked()
       ? "🎬 No trailer yet — the studio sleeps between semesters."
@@ -125,31 +141,40 @@ $$(".js-trailer-btn").forEach(btn => {
 /* share button — Web Share API with clipboard fallback */
 const shareBtn = $(".js-share-btn");
 if (shareBtn) shareBtn.addEventListener("click", async () => {
-  const data = { title: "GTA BHAUTI — Grand Theft Attendance",
-                 text: "90% attendance. 100% chaos. bhauti is coming 👀",
+  const data = { title: "GTA BHAUTI — Great Times Ahead",
+                 text: "90% attendance. 100% adventure. Bhauti is coming 👀",
                  url: location.href };
+  track("share_clicked", { method: navigator.share ? "native" : "clipboard" });
   try {
-    if (navigator.share) await navigator.share(data);
-    else { await navigator.clipboard.writeText(location.href); toast("🔗 Link copied. Spread it quietly."); }
-  } catch { /* user cancelled — respect the secrecy */ }
+    if (navigator.share) {
+      await navigator.share(data);
+      track("share_completed", { method: "native" });
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      track("share_completed", { method: "clipboard" });
+      toast("🔗 Link copied. Share it with your squad.");
+    }
+  } catch (err) {
+    if (err?.name !== "AbortError") track("share_failed", { reason: err?.name || "unknown" });
+  }
 });
 
 /* ============================================================
    PRELOADER CINEMATIC
    ============================================================ */
 const PL_TIPS = [
-  "TIP: NEVER SKIP THE FIRST LECTURE. THE COORDINATOR KNOWS.",
-  "TIP: SATURDAY CLASSES ARE REAL. THEY JUST DON'T WANT YOU TO KNOW.",
-  "TIP: CHAI BREAKS ARE LOAD-SCREENS. USE THEM WISELY.",
-  "TIP: FRIEND WITH 94% ATTENDANCE = PORTABLE SAFE HOUSE.",
-  "TIP: THE ERP SEES EVERYTHING. TYPE LIKE NOBODY'S WATCHING.",
+  "TIP: NEVER SKIP THE FIRST LECTURE. IT SETS THE TONE FOR THE DAY.",
+  "TIP: A QUICK CHAI BREAK IS THE BEST LOADING SCREEN.",
+  "TIP: A FRIEND WITH 94% ATTENDANCE = GREAT STUDY BUDDY.",
+  "TIP: LIBRARY SEATS BY THE WINDOW ARE A LEGENDARY RARE DROP.",
+  "TIP: KEEP YOUR ATTENDANCE STREAK ALIVE AND UNLOCK STAR STUDENT PERKS.",
 ];
 const PL_STAGES = [
   "WARMING UP THE SUNSET…",
-  "COUNTING ATTENDANCE REGISTERS…",
-  "CALIBRATING PROXY VOICES…",
-  " bribing THE GUARD (SIMULATED)…".toUpperCase(),
-  "LOADING 80 ACRES OF TROUBLE…",
+  "COUNTING CLASSROOM SEATS…",
+  "TUNING THE CAMPUS RADIO…",
+  "LOADING CHAI & SAMOSAS (SIMULATED)…",
+  "LOADING 80 ACRES OF ADVENTURE…",
 ];
 
 (function preloader() {
@@ -318,15 +343,24 @@ $$(".js-anchor").forEach(a => {
   a.addEventListener("click", ev => {
     ev.preventDefault();
     const t = $(a.dataset.target);
+    track("nav_clicked", {
+      target: a.dataset.target,
+      label: a.textContent.trim(),
+    });
     if (t) t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
   });
 });
 
 /* active-section highlighting in the nav */
+const seenSections = new Set();
 const secObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const id = "#" + e.target.id;
   $$(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+  if (!seenSections.has(e.target.id)) {
+    seenSections.add(e.target.id);
+    track("section_viewed", { section: e.target.id });
+  }
 }), { rootMargin: "-42% 0px -52% 0px" });
 ["game", "bhauti", "legends", "media", "download"].forEach(id => {
   const s = document.getElementById(id);
@@ -467,7 +501,11 @@ requestAnimationFrame(raf);
   function close() { lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus?.focus?.(); }
   function step(d) { idx = (idx + d + data.length) % data.length; render(); }
 
-  data.forEach((it, i) => it.el.addEventListener("click", () => { idx = i; open(); }));
+  data.forEach((it, i) => it.el.addEventListener("click", () => {
+    idx = i;
+    track("screenshot_opened", { index: i + 1, caption: it.cap });
+    open();
+  }));
   $(".lb-close", lb).addEventListener("click", close);
   $(".lb-prev",  lb).addEventListener("click", () => step(-1));
   $(".lb-next",  lb).addEventListener("click", () => step(1));
@@ -479,6 +517,18 @@ requestAnimationFrame(raf);
     else if (e.key === "ArrowRight") step(1);
   });
 })();
+
+/* ============================================================
+   FAQ — track which questions people actually open
+   ============================================================ */
+$$(".faq-item").forEach(item => {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    track("faq_opened", {
+      question: (item.querySelector("summary")?.textContent || "").trim(),
+    });
+  });
+});
 
 /* ============================================================
    BOOT — fire hero reveal after the preloader curtain lifts
@@ -495,3 +545,6 @@ function bootHero() {
 
 /* non-hero reveals that sit above the fold shouldn't wait */
 observeReveals();
+
+/* baseline site event, useful for filtering pre-launch vs live traffic */
+track("site_loaded", { launch_phase: isUnlocked() ? "live" : "prelaunch" });
