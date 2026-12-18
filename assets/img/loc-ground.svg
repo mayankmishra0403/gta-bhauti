@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cricket ground at golden hour, floodlights warming up">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140a30"/>
+      <stop offset=".38" stop-color="#38145e"/>
+      <stop offset=".66" stop-color="#7c2270"/>
+      <stop offset=".87" stop-color="#d44a6e"/>
+      <stop offset="1" stop-color="#ffa14d"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff9b5e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff9b5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0bc"/>
+      <stop offset=".6" stop-color="#ffc06a"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c5a44"/>
+      <stop offset=".55" stop-color="#1c3d31"/>
+      <stop offset="1" stop-color="#0b1d17"/>
+    </linearGradient>
+    <linearGradient id="pitchG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8a06a"/>
+      <stop offset="1" stop-color="#8a6a44"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e2438"/>
+      <stop offset="1" stop-color="#2c0f22"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".8">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </radialGradient>
+    <filter id="bL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="bM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/>
+    </filter>
+    <g id="flood">
+      <path d="M-7 0 L-3 -320 L7 -320 L11 0 Z" fill="#140a26"/>
+      <rect x="-52" y="-368" width="108" height="52" rx="8" fill="#170b2a"/>
+      <g fill="#ffe9b0">
+        <circle cx="-28" cy="-342" r="7"/><circle cx="0" cy="-342" r="7"/><circle cx="28" cy="-342" r="7"/>
+      </g>
+      <circle cx="2" cy="-342" r="86" fill="#ffd166" opacity=".2" filter="url(#bL)"/>
+      <path d="M2 -342 L-170 40 L-40 40 Z" fill="#ffd166" opacity=".06"/>
+      <path d="M2 -342 L60 40 L190 40 Z" fill="#ffd166" opacity=".055"/>
+    </g>
+    <g id="player">
+      <circle cx="0" cy="-34" r="6.5"/>
+      <path d="M-6 -28 C-9 -16 -9 -6 -7 0 L7 0 C9 -6 9 -16 6 -28 Z"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="452" cy="470" r="260" fill="url(#halo)" filter="url(#bL)"/>
+  <circle cx="452" cy="470" r="112" fill="url(#sun)"/>
+  <g fill="#d64878" opacity=".45">
+    <rect x="330" y="496" width="244" height="6" rx="3"/>
+    <rect x="356" y="520" width="196" height="7" rx="3.5"/>
+  </g>
+  <g stroke="#1b0b38" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75">
+    <path d="M980 150 Q986 143 992 150 Q998 143 1004 150"/>
+    <path d="M1032 166 Q1038 159 1044 166 Q1050 159 1056 166"/>
+    <path d="M660 200 Q666 193 672 200 Q678 193 684 200"/>
+    <path d="M1310 190 Q1316 183 1322 190 Q1328 183 1334 190"/>
+  </g>
+
+  <!-- boundary wall -->
+  <g>
+    <rect x="0" y="560" width="1600" height="90" fill="url(#wallG)"/>
+    <g stroke="#1c0a1a" stroke-width="2.5" opacity=".7">
+      <path d="M0 588 L1600 588"/><path d="M0 622 L1600 622"/>
+      <path d="M80 560 L80 650"/><path d="M240 560 L240 650"/><path d="M400 560 L400 650"/><path d="M560 560 L560 650"/>
+      <path d="M720 560 L720 650"/><path d="M880 560 L880 650"/><path d="M1040 560 L1040 650"/>
+      <path d="M1200 560 L1200 650"/><path d="M1360 560 L1360 650"/><path d="M1520 560 L1520 650"/>
+    </g>
+    <!-- scoreboard tower -->
+    <g transform="translate(1250,380)">
+      <rect x="0" y="70" width="190" height="180" fill="#160a28"/>
+      <rect x="14" y="96" width="162" height="84" rx="8" fill="#0b0416"/>
+      <g fill="#ff5aa0" opacity=".8">
+        <rect x="28" y="112" width="60" height="12" rx="6"/>
+        <rect x="28" y="136" width="90" height="10" rx="5" opacity=".5"/>
+        <rect x="28" y="156" width="70" height="10" rx="5" opacity=".65"/>
+      </g>
+      <rect x="132" y="118" width="30" height="46" rx="5" fill="#2dd4bf" opacity=".3"/>
+      <rect x="-6" y="62" width="202" height="12" rx="4" fill="#1c0e30"/>
+    </g>
+    <circle cx="700" cy="546" r="4" fill="#ffd166" opacity=".7"/>
+    <circle cx="900" cy="546" r="4" fill="#ffd166" opacity=".7"/>
+    <!-- crest shields on wall -->
+    <g fill="#ffd166" opacity=".28">
+      <path d="M300 586 L312 586 L312 600 L306 608 L300 600 Z"/>
+      <path d="M780 586 L792 586 L792 600 L786 608 L780 600 Z"/>
+      <path d="M1120 586 L1132 586 L1132 600 L1126 608 L1120 600 Z"/>
+    </g>
+  </g>
+
+  <!-- ══ FIELD ══ -->
+  <path d="M0 650 L1600 650 L1600 1000 L0 1000 Z" fill="url(#field)"/>
+  <!-- mown stripes -->
+  <g opacity=".16" fill="#0e2a20">
+    <path d="M0 700 L1600 690 L1600 726 L0 740 Z"/>
+    <path d="M0 790 L1600 772 L1600 812 L0 838 Z"/>
+    <path d="M0 896 L1600 866 L1600 912 L0 952 Z"/>
+  </g>
+  <!-- pitch -->
+  <path d="M700 700 L900 700 L980 1000 L620 1000 Z" fill="url(#pitchG)" opacity=".9"/>
+  <g stroke="#6e5433" stroke-width="3" opacity=".6">
+    <path d="M736 730 L758 964" /><path d="M864 730 L842 964"/>
+  </g>
+  <!-- creases -->
+  <g stroke="#f5e9c8" stroke-width="3.4" opacity=".85">
+    <path d="M742 764 L858 764"/><path d="M716 940 L884 940"/>
+  </g>
+  <!-- stumps -->
+  <g stroke="#f5e9c8" stroke-width="4.4" stroke-linecap="round">
+    <path d="M788 940 L788 902"/><path d="M800 941 L800 903"/><path d="M812 940 L812 902"/>
+    <path d="M780 770 L780 808" opacity=".8"/><path d="M800 770 L800 808" opacity=".8"/>
+  </g>
+
+  <!-- floodlights pair -->
+  <use href="#flood" transform="translate(150,560) scale(1.05)"/>
+  <use href="#flood" transform="translate(1452,560) scale(1.05)"/>
+
+  <!-- players -->
+  <g fill="#07120d">
+    <!-- batsman -->
+    <g transform="translate(806,934) scale(1.9)">
+      <circle cx="0" cy="-40" r="7.5"/>
+      <path d="M-7 -33 C-10 -18 -10 -6 -8 0 L8 0 C10 -6 10 -18 7 -33 Z"/>
+      <path d="M6 -28 L20 -6 L24 -9 L10 -32 Z"/>
+      <rect x="21" y="-14" width="5" height="16" rx="2" transform="rotate(38 21 -14)"/>
+    </g>
+    <!-- keeper crouched -->
+    <g transform="translate(806,758) scale(1.15)">
+      <circle cx="0" cy="-30" r="6"/>
+      <path d="M-6 -25 C-8 -12 -10 -4 -10 0 L10 0 C10 -4 8 -12 6 -25 Z"/>
+      <path d="M-8 -6 L-14 2 M8 -6 L14 2" stroke="#07120d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- bowler mid-run -->
+    <g transform="translate(660,972) scale(1.8)">
+      <circle cx="0" cy="-40" r="7"/>
+      <path d="M-7 -33 C-10 -18 -10 -6 -8 0 L8 0 C10 -6 10 -18 7 -33 Z"/>
+      <path d="M-6 -28 L-18 -34 M6 -28 L16 -40" stroke="#07120d" stroke-width="4.4" stroke-linecap="round"/>
+    </g>
+    <!-- scattered fielders -->
+    <use href="#player" transform="translate(300,780) scale(1.35)"/>
+    <use href="#player" transform="translate(452,742) scale(1.2)"/>
+    <use href="#player" transform="translate(586,800) scale(1.3)"/>
+    <use href="#player" transform="translate(1010,756) scale(1.2)"/>
+    <use href="#player" transform="translate(1140,806) scale(1.4)"/>
+    <use href="#player" transform="translate(1296,758) scale(1.2)"/>
+    <use href="#player" transform="translate(1390,832) scale(1.5)"/>
+    <use href="#player" transform="translate(215,864) scale(1.6)"/>
+    <use href="#player" transform="translate(480,890) scale(1.75)"/>
+    <use href="#player" transform="translate(1120,930) scale(1.9)"/>
+    <use href="#player" transform="translate(1330,950) scale(1.85)"/>
+  </g>
+
+  <!-- ball in flight -->
+  <circle cx="900" cy="820" r="4.4" fill="#c22f3e"/>
+  <circle cx="900" cy="820" r="12" fill="#c22f3e" opacity=".25" filter="url(#bM)"/>
+
+  <!-- long shadows -->
+  <g fill="#04100b" opacity=".5">
+    <ellipse cx="322" cy="800" rx="60" ry="7"/>
+    <ellipse cx="470" cy="762" rx="50" ry="6"/>
+    <ellipse cx="1030" cy="774" rx="52" ry="6"/>
+    <ellipse cx="1165" cy="828" rx="62" ry="8"/>
+    <ellipse cx="1420" cy="864" rx="70" ry="8"/>
+  </g>
+
+  <!-- warm haze + embers -->
+  <ellipse cx="800" cy="668" rx="560" ry="30" fill="#ff8a54" opacity=".09" filter="url(#bL)"/>
+  <g fill="#ffd166">
+    <circle cx="1180" cy="600" r="1.9" opacity=".5"/><circle cx="760" cy="620" r="1.6" opacity=".4"/>
+    <circle cx="1340" cy="660" r="1.7" opacity=".4"/><circle cx="420" cy="652" r="1.5" opacity=".35"/>
+  </g>
+
+  <rect width="1600" height="1000" fill="#ff2e88" opacity=".03"/>
+  <rect width="1600" height="1000" filter="url(#grain)"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>

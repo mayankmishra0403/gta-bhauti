@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The main gate of Bhauti at golden hour">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#160833"/>
+      <stop offset=".4" stop-color="#3d1260"/>
+      <stop offset=".68" stop-color="#8c2168"/>
+      <stop offset=".88" stop-color="#e0447c"/>
+      <stop offset="1" stop-color="#ffa14d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0bc"/>
+      <stop offset=".55" stop-color="#ffb45e"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffb45e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffb45e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1745"/>
+      <stop offset="1" stop-color="#120a24"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1548"/>
+      <stop offset="1" stop-color="#150a2c"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".44" r=".75">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <filter id="bL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="bM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="bS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/>
+    </filter>
+    <g id="lamppost">
+      <path d="M0 0 L0 -170" stroke="#150a28" stroke-width="7"/>
+      <path d="M0 -170 C0 -196 26 -196 30 -184" stroke="#150a28" stroke-width="7" fill="none"/>
+      <circle cx="32" cy="-182" r="8" fill="#ffd166"/>
+      <circle cx="32" cy="-182" r="22" fill="#ffd166" opacity=".3" filter="url(#bM)"/>
+      <path d="M32 -182 L84 0 L-30 0 Z" fill="#ffd166" opacity=".07"/>
+    </g>
+    <g id="palmG" fill="#12061f" stroke="#12061f">
+      <path d="M0 0 C7 -34 -5 -78 5 -118" fill="none" stroke-width="8" stroke-linecap="round"/>
+      <g transform="translate(5,-118)">
+        <path d="M0 0 C20 -12 50 -16 74 -8 C48 -5 24 2 8 8 Z"/>
+        <path d="M0 0 C-20 -12 -50 -16 -74 -8 C-48 -5 -24 2 -8 8 Z"/>
+        <path d="M0 0 C9 -18 27 -31 47 -35 C27 -22 10 -9 3 4 Z"/>
+        <path d="M0 0 C-9 -18 -27 -31 -47 -35 C-27 -22 -10 -9 -3 4 Z"/>
+        <path d="M0 0 C2 -22 2 -40 -2 -56 C6 -40 8 -20 6 -2 Z"/>
+        <circle r="6"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- setting sun behind gate -->
+  <circle cx="800" cy="560" r="330" fill="url(#halo)" filter="url(#bL)"/>
+  <circle cx="800" cy="560" r="150" fill="url(#sun)"/>
+  <g fill="#e0447c" opacity=".5">
+    <rect x="640" y="580" width="320" height="7" rx="3.5"/>
+    <rect x="668" y="606" width="264" height="8" rx="4"/>
+  </g>
+
+  <!-- banyan sentinels -->
+  <g fill="#0e0519">
+    <path d="M60 700 C40 590 90 520 160 512 C250 502 300 570 290 640 C284 690 250 706 220 706 Z"/>
+    <path d="M1540 700 C1560 588 1510 516 1438 508 C1348 498 1298 568 1308 640 C1314 690 1348 706 1378 706 Z"/>
+    <!-- aerial roots -->
+    <g stroke="#0e0519" stroke-width="4" fill="none">
+      <path d="M120 660 C122 620 118 580 122 548"/>
+      <path d="M170 672 C172 630 168 592 172 556"/>
+      <path d="M218 662 C220 626 216 590 220 560"/>
+      <path d="M1480 660 C1478 620 1482 580 1478 548"/>
+      <path d="M1430 672 C1428 630 1432 592 1428 556"/>
+      <path d="M1382 662 C1380 626 1384 590 1380 560"/>
+    </g>
+  </g>
+  <g opacity=".85">
+    <use href="#palmG" transform="translate(330,690) scale(1.5)"/>
+    <use href="#palmG" transform="translate(1268,694) scale(1.45)"/>
+  </g>
+
+  <!-- road vanishing to gate -->
+  <path d="M560 640 L1040 640 L1600 1000 L0 1000 Z" fill="url(#road)"/>
+  <g stroke="#ffd166" opacity=".5" stroke-width="6" stroke-linecap="round">
+    <path d="M790 700 L810 700"/><path d="M772 750 L800 750"/><path d="M748 812 L786 812"/><path d="M716 888 L766 888"/>
+  </g>
+  <!-- wet sheen -->
+  <ellipse cx="800" cy="700" rx="260" ry="20" fill="#ff7a18" opacity=".13" filter="url(#bM)"/>
+
+  <!-- ══ THE GATE ══ -->
+  <g>
+    <!-- pillars -->
+    <g>
+      <rect x="470" y="300" width="120" height="356" fill="url(#brick)"/>
+      <rect x="458" y="284" width="144" height="26" rx="5" fill="#1c0f36"/>
+      <rect x="482" y="252" width="96" height="34" rx="6" fill="#20113c"/>
+      <circle cx="530" cy="238" r="7" fill="#ffd166"/>
+      <circle cx="530" cy="238" r="20" fill="#ffd166" opacity=".28" filter="url(#bM)"/>
+      <g stroke="#0e0519" stroke-width="3" opacity=".8">
+        <path d="M484 340 L576 340"/><path d="M484 470 L576 470"/>
+      </g>
+      <rect x="486" y="322" width="88" height="36" fill="#ff2e88" opacity=".16"/>
+    </g>
+    <g>
+      <rect x="1010" y="300" width="120" height="356" fill="url(#brick)"/>
+      <rect x="998" y="284" width="144" height="26" rx="5" fill="#1c0f36"/>
+      <rect x="1022" y="252" width="96" height="34" rx="6" fill="#20113c"/>
+      <circle cx="1070" cy="238" r="7" fill="#ffd166"/>
+      <circle cx="1070" cy="238" r="20" fill="#ffd166" opacity=".28" filter="url(#bM)"/>
+      <g stroke="#0e0519" stroke-width="3" opacity=".8">
+        <path d="M1024 340 L1116 340"/><path d="M1024 470 L1116 470"/>
+      </g>
+      <rect x="1026" y="322" width="88" height="36" fill="#ff2e88" opacity=".16"/>
+    </g>
+    <!-- banner beam -->
+    <rect x="470" y="336" width="660" height="74" fill="#180b30"/>
+    <rect x="470" y="336" width="660" height="8" fill="#241340"/>
+    <rect x="596" y="352" width="408" height="42" rx="6" fill="#241246"/>
+    <rect x="596" y="352" width="408" height="42" rx="6" fill="none" stroke="#ffd166" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="620" y="368" width="360" height="6" rx="3" fill="#ffb35e" opacity=".55"/>
+    <rect x="620" y="382" width="240" height="5" rx="2.5" fill="#ffb35e" opacity=".3"/>
+    <!-- backlit marquee wash -->
+    <rect x="470" y="336" width="660" height="74" fill="#ff2e88" opacity=".08"/>
+  </g>
+
+  <!-- ══ CHECKPOINT ══ -->
+  <g>
+    <!-- guard cabin -->
+    <g transform="translate(1180,560)">
+      <rect x="0" y="30" width="150" height="106" fill="#160a2b"/>
+      <rect x="-8" y="12" width="166" height="20" rx="5" fill="#1e1038"/>
+      <rect x="20" y="52" width="52" height="38" rx="4" fill="#ffd166" opacity=".85"/>
+      <rect x="20" y="52" width="52" height="38" rx="4" fill="#ff7a18" opacity=".25"/>
+      <rect x="94" y="56" width="34" height="52" rx="4" fill="#0e0519"/>
+      <circle cx="43" cy="0" r="6" fill="#ff5a5a"/>
+      <circle cx="43" cy="0" r="16" fill="#ff5a5a" opacity=".3" filter="url(#bM)"/>
+    </g>
+    <!-- boom barrier -->
+    <g transform="translate(985,600) rotate(14)">
+      <rect x="-330" y="-10" width="360" height="16" rx="8" fill="#2b1745"/>
+      <g fill="#ff2e88" opacity=".9">
+        <rect x="-322" y="-10" width="42" height="16" rx="4"/>
+        <rect x="-238" y="-10" width="42" height="16" rx="4"/>
+        <rect x="-154" y="-10" width="42" height="16" rx="4"/>
+        <rect x="-70" y="-10" width="42" height="16" rx="4"/>
+      </g>
+      <circle cx="8" cy="0" r="20" fill="#1c0f36"/>
+      <circle cx="8" cy="0" r="7" fill="#ffd166"/>
+    </g>
+    <!-- guard silhouette (cap) -->
+    <g transform="translate(1052,690)" fill="#0b0414">
+      <circle cx="0" cy="-64" r="10"/>
+      <path d="M-14 -60 L14 -60 L16 -52 L-16 -52 Z"/>
+      <path d="M-10 -52 C-14 -30 -14 -12 -11 0 L11 0 C14 -12 14 -30 10 -52 Z"/>
+      <path d="M-4 -74 L4 -74 L8 -68 L-8 -68 Z"/>
+    </g>
+  </g>
+
+  <!-- vehicle queue approaching -->
+  <g fill="#0b0414" stroke="#0b0414">
+    <g id="qs">
+      <circle cx="-24" cy="0" r="12" fill="none" stroke-width="5"/>
+      <circle cx="26" cy="0" r="12" fill="none" stroke-width="5"/>
+      <path d="M-26 -6 C-16 -24 4 -26 12 -20 L18 -34 L26 -34 L20 -18 C32 -16 36 -8 34 -2 L26 2 M-26 -2 L-32 -16 M12 -22 L-2 -40 L8 -42" fill="none" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <use href="#qs" transform="translate(250,880) scale(2.6)"/>
+    <use href="#qs" transform="translate(455,842) scale(2.1)"/>
+    <use href="#qs" transform="translate(618,812) scale(1.7)"/>
+    <use href="#qs" transform="translate(748,790) scale(1.4)"/>
+    <use href="#qs" transform="translate(852,772) scale(1.15)"/>
+  </g>
+
+  <!-- students sneaking along hedge -->
+  <g fill="#0b0414">
+    <g transform="translate(360,720) scale(1.3)">
+      <circle cx="0" cy="-52" r="8"/><path d="M-8 -46 C-11 -28 -11 -12 -9 0 L9 0 C11 -12 11 -28 8 -46 Z"/>
+    </g>
+    <g transform="translate(398,728) scale(1.18)">
+      <circle cx="0" cy="-52" r="8"/><path d="M-8 -46 C-11 -28 -11 -12 -9 0 L9 0 C11 -12 11 -28 8 -46 Z"/>
+    </g>
+    <g transform="translate(1215,742) scale(1.05)">
+      <circle cx="0" cy="-52" r="8"/><path d="M-8 -46 C-11 -28 -11 -12 -9 0 L9 0 C11 -12 11 -28 8 -46 Z"/>
+    </g>
+  </g>
+
+  <!-- lampposts lining road -->
+  <g opacity=".95">
+    <use href="#lamppost" transform="translate(420,866) scale(1.7)"/>
+    <use href="#lamppost" transform="translate(1240,830) scale(1.55)"/>
+  </g>
+
+  <!-- haze + birds + embers -->
+  <ellipse cx="800" cy="660" rx="520" ry="30" fill="#ff5aa0" opacity=".09" filter="url(#bL)"/>
+  <g stroke="#160826" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M600 180 Q605 175 610 180 Q615 175 620 180"/>
+    <path d="M648 194 Q653 189 658 194 Q663 189 668 194"/>
+    <path d="M930 160 Q935 155 940 160 Q945 155 950 160"/>
+  </g>
+  <g fill="#ffd166">
+    <circle cx="500" cy="480" r="2" opacity=".5"/><circle cx="1120" cy="430" r="1.8" opacity=".45"/>
+    <circle cx="240" cy="540" r="1.6" opacity=".35"/><circle cx="1380" cy="380" r="1.9" opacity=".4"/>
+  </g>
+
+  <rect width="1600" height="1000" fill="#ff2e88" opacity=".035"/>
+  <rect width="1600" height="1000" filter="url(#grain)"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>

@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Babli, the attendance queen, calm in cat-eye shades">
+  <defs>
+    <radialGradient id="bgG" cx=".5" cy=".4" r=".75">
+      <stop offset="0" stop-color="#301050"/>
+      <stop offset=".55" stop-color="#1c0b38"/>
+      <stop offset="1" stop-color="#0b0518"/>
+    </radialGradient>
+    <radialGradient id="spot" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff9b3d" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff9b3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset=".5" stop-color="#ff7a18"/>
+      <stop offset="1" stop-color="#8a2a6e"/>
+    </linearGradient>
+    <linearGradient id="bomber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#44584e"/>
+      <stop offset="1" stop-color="#233430"/>
+    </linearGradient>
+    <linearGradient id="rimR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff9b3d"/>
+      <stop offset="1" stop-color="#ff9b3d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="bS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="bM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/>
+    </filter>
+    <radialGradient id="vig" cx=".5" cy=".44" r=".8">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bgG)"/>
+  <circle cx="410" cy="360" r="330" fill="url(#spot)" filter="url(#bM)"/>
+
+  <!-- smoke wisps -->
+  <g fill="#a06bff" opacity=".1" filter="url(#bM)">
+    <ellipse cx="150" cy="720" rx="150" ry="40"/>
+    <ellipse cx="670" cy="760" rx="150" ry="40"/>
+    <ellipse cx="170" cy="200" rx="110" ry="28"/>
+  </g>
+  <g fill="#ffb35e" opacity=".7">
+    <circle cx="140" cy="300" r="1.8"/><circle cx="680" cy="260" r="2"/><circle cx="640" cy="120" r="1.6"/>
+    <circle cx="110" cy="540" r="1.5"/><circle cx="700" cy="540" r="1.8"/>
+  </g>
+
+  <!-- ══ PONYTAIL (behind body) ══ -->
+  <path d="M508 300
+           C 592 300 648 366 662 452
+           C 674 528 652 596 596 646
+           C 628 592 636 524 616 464
+           C 598 408 560 362 512 344 Z" fill="#170b2a"/>
+  <path d="M508 300 C 592 300 648 366 662 452" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linecap="round" opacity=".6" filter="url(#bS)"/>
+  <!-- scrunchie -->
+  <g transform="translate(520,332) rotate(-18)">
+    <rect x="-16" y="-9" width="32" height="18" rx="9" fill="#ffd166"/>
+    <rect x="-16" y="-9" width="32" height="18" rx="9" fill="none" stroke="#c78a2a" stroke-width="2"/>
+  </g>
+
+  <!-- ══ BODY ══ -->
+  <g>
+    <!-- torso: bomber over kurti -->
+    <path d="M410 546
+             C 330 552 252 576 204 624
+             C 146 684 116 782 104 1000
+             L 716 1000
+             C 704 782 674 684 616 624
+             C 568 576 490 552 410 546 Z" fill="url(#bomber)"/>
+    <!-- kurti V -->
+    <path d="M344 572 L410 716 L476 572
+             C 452 560 428 556 410 556
+             C 392 556 368 560 344 572 Z" fill="#f2ead9"/>
+    <path d="M344 572 L410 716 L424 682 L370 576 Z" fill="#cdc2ae" opacity=".55"/>
+    <!-- kurti embroidery dots -->
+    <g fill="#c8a24a" opacity=".8">
+      <circle cx="374" cy="620" r="2.6"/><circle cx="396" cy="646" r="2.6"/><circle cx="420" cy="622" r="2.6"/>
+      <circle cx="446" cy="600" r="2.6"/><circle cx="382" cy="668" r="2.2"/><circle cx="432" cy="666" r="2.2"/>
+    </g>
+    <!-- bomber zip edge + collar -->
+    <path d="M410 556 L410 716" stroke="#182622" stroke-width="7"/>
+    <path d="M410 716 L410 760" stroke="#182622" stroke-width="5"/>
+    <path d="M344 572 C 372 560 396 556 410 556 L 400 588 C 380 584 360 580 344 572 Z" fill="#31453c"/>
+    <path d="M476 572 C 448 560 424 556 410 556 L 420 588 C 440 584 460 580 476 572 Z" fill="#31453c"/>
+    <!-- ribbed hem hint -->
+    <g stroke="#182622" stroke-width="4" opacity=".7">
+      <path d="M150 950 L168 1000" /><path d="M186 930 L204 1000" /><path d="M636 956 L620 1000"/><path d="M604 932 L590 1000"/>
+    </g>
+    <!-- sleeve seam highlights -->
+    <path d="M204 624 C 158 676 132 762 118 880" fill="none" stroke="#4f6a5e" stroke-width="4" opacity=".5"/>
+    <path d="M616 624 C 662 676 688 762 702 880" fill="none" stroke="#4f6a5e" stroke-width="4" opacity=".5"/>
+    <!-- bomber stripe trim -->
+    <g opacity=".85">
+      <path d="M208 630 L172 686" stroke="#ff2e88" stroke-width="7"/>
+      <path d="M212 644 L182 692" stroke="#ffd166" stroke-width="5"/>
+      <path d="M612 630 L648 686" stroke="#ff2e88" stroke-width="7"/>
+      <path d="M608 644 L638 692" stroke="#ffd166" stroke-width="5"/>
+    </g>
+    <!-- tote strap diagonal -->
+    <path d="M560 610 L 330 986" stroke="#14091f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M560 610 L 330 986" stroke="#7e5a3a" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <!-- folded shades dangling from strap -->
+  <g transform="translate(438,800) rotate(24)">
+    <circle r="17" fill="none" stroke="#33122e" stroke-width="7"/>
+    <circle r="17" fill="#170b2a" opacity=".85"/>
+    <circle cx="0" cy="0" r="8" fill="#ff2e88" opacity=".5" filter="url(#bS)"/>
+  </g>
+
+  <!-- ══ HEAD ══ -->
+  <g>
+    <!-- neck -->
+    <path d="M382 504 L382 560 C 402 576 424 576 442 560 L 442 504 Z" fill="#c2886a"/>
+    <path d="M382 544 C 402 560 424 560 442 544 L 442 504 L 382 504 Z" fill="#aa7057"/>
+    <!-- head base -->
+    <ellipse cx="410" cy="384" rx="88" ry="102" fill="#dca889"/>
+    <!-- right-side shadow -->
+    <path d="M458 324 C 496 382 494 448 454 480 C 474 432 478 372 458 324 Z" fill="#b27a5e" opacity=".78"/>
+    <path d="M378 452 C 400 468 428 468 446 452 C 432 478 392 480 378 452 Z" fill="#aa7057" opacity=".68"/>
+    <!-- ears + hoops -->
+    <path d="M326 384 C 314 370 314 408 328 408 Z" fill="#dca889"/>
+    <path d="M494 384 C 506 370 506 408 492 408 Z" fill="#dca889"/>
+    <g fill="none" stroke="#ffd166" stroke-width="5">
+      <circle cx="326" cy="422" r="13"/>
+      <circle cx="492" cy="422" r="13"/>
+    </g>
+    <!-- front hair + swoop bang -->
+    <path d="M322 380
+             C 306 300 346 238 412 234
+             C 480 230 520 282 522 350
+             C 522 362 520 372 516 380
+             C 510 348 498 332 486 326
+             C 494 300 480 284 464 280
+             C 468 296 462 310 450 316
+             C 446 292 424 278 402 278
+             C 384 278 366 286 356 300
+             C 360 314 356 326 346 332
+             C 334 324 326 344 322 380 Z" fill="#180b2a"/>
+    <!-- bang swoop -->
+    <path d="M340 320 C 366 286 412 274 452 288 C 470 296 484 310 490 328 C 470 314 444 308 420 314 C 394 320 366 328 340 320 Z" fill="#24113d"/>
+    <!-- orange rim through hair (right) -->
+    <path d="M412 234 C 480 230 520 282 522 350" fill="none" stroke="#ff9b3d" stroke-width="6" stroke-linecap="round" opacity=".9" filter="url(#bS)"/>
+    <path d="M516 380 C 520 372 522 362 522 350" fill="none" stroke="#ffd166" stroke-width="3.6" opacity=".7" filter="url(#bS)"/>
+    <!-- face rim right -->
+    <path d="M494 336 C 506 380 504 434 484 466" fill="none" stroke="#ffb35e" stroke-width="5" stroke-linecap="round" opacity=".85" filter="url(#bS)"/>
+
+    <!-- cat-eye shades -->
+    <g>
+      <path d="M330 352 C 352 342 378 344 394 356 C 398 378 388 400 362 402 C 336 404 322 380 330 352 Z" fill="url(#lens)" opacity=".9"/>
+      <path d="M424 356 C 440 344 464 342 490 352 C 498 378 486 402 460 404 C 434 404 422 380 424 356 Z" fill="url(#lens)" opacity=".9"/>
+      <!-- wing flicks -->
+      <path d="M330 352 C 320 344 314 336 316 328" stroke="#2b1230" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M490 352 C 500 344 506 336 504 328" stroke="#2b1230" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M394 356 C 402 354 416 354 424 356" stroke="#2b1230" stroke-width="5" fill="none"/>
+      <path d="M330 352 C 352 342 378 344 394 356 C 398 378 388 400 362 402 C 336 404 322 380 330 352 Z" fill="none" stroke="#ffe9d8" stroke-width="2" opacity=".55"/>
+      <path d="M424 356 C 440 344 464 342 490 352 C 498 378 486 402 460 404 C 434 404 422 380 424 356 Z" fill="none" stroke="#ffe9d8" stroke-width="2" opacity=".55"/>
+      <g stroke="#ffe9c4" stroke-width="2.8" opacity=".75">
+        <path d="M338 378 L386 374"/><path d="M432 380 L482 377"/>
+      </g>
+      <path d="M340 358 L368 350" stroke="#fff" stroke-width="2.4" opacity=".65"/>
+      <path d="M434 360 L462 352" stroke="#fff" stroke-width="2.2" opacity=".55"/>
+    </g>
+
+    <!-- brows -->
+    <g stroke="#180b2a" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M334 336 C 354 324 376 324 392 334"/>
+      <path d="M428 334 C 446 324 468 326 486 338"/>
+    </g>
+
+    <!-- nose -->
+    <path d="M410 402 C 407 422 404 432 400 440 C 407 446 420 446 426 440" fill="none" stroke="#b27a5e" stroke-width="4.6" stroke-linecap="round"/>
+
+    <!-- gentle smile -->
+    <path d="M376 462 C 400 478 432 476 450 460" fill="none" stroke="#8a4a44" stroke-width="5.4" stroke-linecap="round"/>
+    <path d="M376 462 C 384 470 396 474 408 474" fill="none" stroke="#6e352f" stroke-width="4.4" stroke-linecap="round" opacity=".8"/>
+
+    <!-- lip gloss shimmer -->
+    <circle cx="430" cy="470" r="2.6" fill="#ffdce8" opacity=".9"/>
+
+    <!-- forehead glint -->
+    <circle cx="410" cy="318" r="4" fill="#ffd166" opacity=".85"/>
+    <circle cx="410" cy="318" r="10" fill="#ffd166" opacity=".25" filter="url(#bS)"/>
+
+    <!-- choker -->
+    <path d="M366 560 C 396 582 428 582 458 560" fill="none" stroke="#2b1230" stroke-width="9"/>
+    <circle cx="412" cy="580" r="5.6" fill="#ffd166"/>
+  </g>
+
+  <!-- rim kick on bomber right edge -->
+  <path d="M616 624 C 666 680 696 772 708 1000" fill="none" stroke="url(#rimR)" stroke-width="7" opacity=".85" filter="url(#bS)"/>
+  <path d="M204 624 C 150 684 120 782 108 1000" fill="none" stroke="#ff5aa0" stroke-width="3.2" opacity=".45" filter="url(#bS)"/>
+
+  <rect width="800" height="1000" fill="#ff9b3d" opacity=".03"/>
+  <rect width="800" height="1000" filter="url(#grain)"/>
+  <rect width="800" height="1000" fill="url(#vig)"/>
+</svg>

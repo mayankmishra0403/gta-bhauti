@@ -1,0 +1,497 @@
+/* ============================================================
+   GTA BHAUTI — GRAND THEFT ATTENDANCE
+   main.js · vanilla, no dependencies
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   ⚙️  CONFIG — EDIT THESE THREE LINES BEFORE LAUNCH
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+
+  /* 1️⃣ WHERE YOUR APK WILL LIVE:
+        Option A (recommended): drop the file in  assets/apk/  and keep this as-is.
+        Option B (external link): paste a Google Drive / Mega / host link here.  */
+  apkUrl: "assets/apk/gta-bhauti-v1.0.apk",
+
+  /* 2️⃣ TRAILER LINK — leave "" to keep the teaser toast.
+        Paste a YouTube link (watch or shorts) when the trailer drops:           */
+  trailerUrl: "",
+
+  /* 3️⃣ LAUNCH MOMENT (ISO, IST). Countdown everywhere syncs to this.         */
+  launchISO: "2026-12-25T10:00:00+05:30",
+};
+
+/* ── derived flags ─────────────────────────────────────────── */
+const LAUNCH_MS   = new Date(CONFIG.launchISO).getTime();
+const isUnlocked  = () => Date.now() >= LAUNCH_MS;
+
+/* ── tiny helpers ──────────────────────────────────────────── */
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const pad = (n, l = 2) => String(Math.max(0, n)).padStart(l, "0");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+const toastEl = $("#toast");
+let toastTimer;
+function toast(msg, ms = 2800) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
+}
+
+/* ============================================================
+   COUNTDOWN (single source of truth: CONFIG.launchISO)
+   ============================================================ */
+const cd = {
+  d: $("#cdDays"), h: $("#cdHours"), m: $("#cdMins"), s: $("#cdSecs"),
+  nav: $("#navTimer"), compact: $("#cdCompact"), head: $(".cd-head"),
+};
+const UNLOCKS = {
+  apkBtns: $$(".js-apk-btn"),
+  trailerBtns: $$(".js-trailer-btn"),
+};
+const APK_TOAST_FALLBACK = "🔒 APK unlocks on 25.12.2026. Patience, legend.";
+
+function unlockUI() {
+  UNLOCKS.apkBtns.forEach(b => {
+    b.classList.add("apk-ready");
+    const lab = b.querySelector(".btn-label");
+    if (lab) lab.textContent = "DOWNLOAD NOW";
+    b.removeAttribute("data-toast");
+  });
+  UNLOCKS.trailerBtns.forEach(b => b.removeAttribute("data-toast"));
+  if (cd.head) cd.head.innerHTML = '<span class="grad-text">★ NOW LIVE — WHAT ARE YOU WAITING FOR? ★</span>';
+}
+
+function tick() {
+  const diff = LAUNCH_MS - Date.now();
+
+  if (diff <= 0) {
+    if (cd.d) cd.d.textContent = "00";
+    if (cd.h) cd.h.textContent = "00";
+    if (cd.m) cd.m.textContent = "00";
+    if (cd.s) cd.s.textContent = "00";
+    if (cd.nav) cd.nav.textContent = "LIVE NOW";
+    if (cd.compact) cd.compact.textContent = "ITS OUT — GO GO GO";
+    unlockUI();
+    clearInterval(countInterval);
+    return;
+  }
+
+  const dd = Math.floor(diff / 86400000);
+  const hh = Math.floor(diff / 3600000) % 24;
+  const mm = Math.floor(diff / 60000) % 60;
+  const ss = Math.floor(diff / 1000) % 60;
+
+  if (cd.d) cd.d.textContent = pad(dd);
+  if (cd.h) cd.h.textContent = pad(hh);
+  if (cd.m) cd.m.textContent = pad(mm);
+  if (cd.s) cd.s.textContent = pad(ss);
+  if (cd.nav) cd.nav.textContent = `${pad(dd)}D ${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+  if (cd.compact) cd.compact.textContent =
+    `${pad(dd)} DAYS : ${pad(hh)} HRS : ${pad(mm)} MIN : ${pad(ss)} SEC`;
+}
+const countInterval = setInterval(tick, 1000);
+tick();
+
+/* ============================================================
+   APK + TRAILER BUTTON BEHAVIOUR
+   ============================================================ */
+$$(".js-apk-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!isUnlocked()) { toast(btn.dataset.toast || APK_TOAST_FALLBACK); return; }
+    toast("🚀 Grabbing the APK… hang tight!");
+    const a = document.createElement("a");
+    a.href = CONFIG.apkUrl;
+    a.download = "";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+});
+
+$$(".js-trailer-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (CONFIG.trailerUrl) { window.open(CONFIG.trailerUrl, "_blank", "noopener"); return; }
+    toast(isUnlocked()
+      ? "🎬 No trailer yet — the studio sleeps between semesters."
+      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 24."));
+  });
+});
+
+/* share button — Web Share API with clipboard fallback */
+const shareBtn = $(".js-share-btn");
+if (shareBtn) shareBtn.addEventListener("click", async () => {
+  const data = { title: "GTA BHAUTI — Grand Theft Attendance",
+                 text: "90% attendance. 100% chaos. bhauti is coming 👀",
+                 url: location.href };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(location.href); toast("🔗 Link copied. Spread it quietly."); }
+  } catch { /* user cancelled — respect the secrecy */ }
+});
+
+/* ============================================================
+   PRELOADER CINEMATIC
+   ============================================================ */
+const PL_TIPS = [
+  "TIP: NEVER SKIP THE FIRST LECTURE. THE COORDINATOR KNOWS.",
+  "TIP: SATURDAY CLASSES ARE REAL. THEY JUST DON'T WANT YOU TO KNOW.",
+  "TIP: CHAI BREAKS ARE LOAD-SCREENS. USE THEM WISELY.",
+  "TIP: FRIEND WITH 94% ATTENDANCE = PORTABLE SAFE HOUSE.",
+  "TIP: THE ERP SEES EVERYTHING. TYPE LIKE NOBODY'S WATCHING.",
+];
+const PL_STAGES = [
+  "WARMING UP THE SUNSET…",
+  "COUNTING ATTENDANCE REGISTERS…",
+  "CALIBRATING PROXY VOICES…",
+  " bribing THE GUARD (SIMULATED)…".toUpperCase(),
+  "LOADING 80 ACRES OF TROUBLE…",
+];
+
+(function preloader() {
+  const box   = $("#preloader");
+  const fill  = $("#plBarFill");
+  const pct   = $("#plPct");
+  const stat  = $("#plStatusTxt");
+  const tip   = $("#plTip");
+  if (!box) return finishBoot();
+
+  let p = 0, stage = 0, tipIdx = 0, doneFlag = false;
+  const t0 = performance.now();
+  if (tip) tip.textContent = PL_TIPS[0];
+  const tipTimer = setInterval(() => {
+    tipIdx = (tipIdx + 1) % PL_TIPS.length;
+    if (tip) tip.textContent = PL_TIPS[tipIdx];
+  }, 1600);
+
+  function paint() {
+    if (fill) fill.style.width = p + "%";
+    if (pct)  pct.textContent  = Math.round(p) + "%";
+  }
+  function finish() {
+    if (doneFlag) return; doneFlag = true;
+    clearInterval(grow); clearInterval(tipTimer);
+    if (fill) fill.style.width = "100%";
+    if (pct)  pct.textContent  = "100%";
+    if (stat) stat.textContent = "WELCOME TO BHAUTI.";
+    setTimeout(() => {
+      box.classList.add("done");
+      document.body.classList.remove("is-preloading");
+      bootHero();
+    }, 350);
+  }
+
+  const grow = setInterval(() => {
+    p = Math.min(p + 5 + Math.random() * 9, 92);
+    paint();
+    const nextStage = Math.min(Math.floor(p / 20), PL_STAGES.length - 1);
+    if (nextStage !== stage && stat) { stage = nextStage; stat.textContent = PL_STAGES[stage]; }
+  }, 110);
+
+  window.addEventListener("load", () => {
+    const wait = Math.max(0, 1300 - (performance.now() - t0));
+    p = 100; paint();
+    setTimeout(finish, wait);
+  });
+  setTimeout(finish, 5200);          // hard fallback (never trap visitors)
+})();
+
+/* ============================================================
+   TEXT SPLITTER (mask-reveal headings)
+   ============================================================ */
+let wordSeed = 0;
+function splitWords(root) {
+  const walk = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part => {
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          if (!part) return;
+          const w = document.createElement("span"); w.className = "word";
+          w.style.setProperty("--wi", wordSeed++);
+          const i = document.createElement("i"); i.textContent = part;
+          w.appendChild(i); frag.appendChild(w);
+        });
+        node.replaceChild(frag, ch);
+      } else if (ch.nodeType === 1 && ch.tagName !== "BR") walk(ch);
+    });
+  };
+  walk(root);
+}
+$$("[data-split]").forEach(splitWords);
+
+/* ============================================================
+   SCROLL REVEALS
+   ============================================================ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("rv-in");
+
+    /* animated stat counters */
+    if (e.target.matches(".stat")) runCounter(e.target);
+
+    /* skill bars */
+    if (e.target.matches(".lg-card"))
+      $$(".bar b", e.target).forEach(b => { b.style.width = (b.dataset.bar || 0) + "%"; });
+
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+
+function observeReveals() {
+  $$("[data-reveal]").forEach(el => {
+    /* hero reveals wait for the preloader (see bootHero) */
+    if (el.closest(".hero")) return;
+    /* gentle cascade for siblings in the same grid */
+    const sibs = el.parentElement
+      ? $$(DATA_REVEAL_SIB_SELECTOR, el.parentElement).indexOf(el) : 0;
+    if (sibs > 0) el.style.setProperty("--rd", (Math.min(sibs, 6) * 90) + "ms");
+    io.observe(el);
+  });
+}
+const DATA_REVEAL_SIB_SELECTOR = "[data-reveal]";
+
+function runCounter(statEl) {
+  const num = statEl.querySelector("[data-count]");
+  if (!num || num.dataset.done) return;
+  num.dataset.done = "1";
+  const target = parseInt(num.dataset.count, 10) || 0;
+  const pre  = num.dataset.prefix || "";
+  const suf  = num.dataset.suffix || "";
+  const padL = parseInt(num.dataset.pad || "0", 10);
+  const dur  = 1500, t0 = performance.now();
+
+  (function frame(t) {
+    const k = Math.min((t - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - k, 3);
+    let v = String(Math.round(target * eased));
+    if (padL) v = v.padStart(padL, "0");
+    num.textContent = pre + v + suf;
+    if (k < 1) requestAnimationFrame(frame);
+  })(t0);
+}
+
+/* ============================================================
+   NAV — solid on scroll, hide on scroll-down, anchors, burger
+   ============================================================ */
+const nav = $("#siteNav");
+const burger = $("#burger");
+let lastY = scrollY, navTick = false;
+
+function navOnScroll() {
+  const y = scrollY;
+  if (!navTick) {
+    navTick = true;
+    requestAnimationFrame(() => {
+      navTick = false;
+      if (nav) {
+        nav.classList.toggle("nav-solid", y > 30);
+        const goingDown = y > lastY + 6 && y > 420;
+        const goingUp   = y < lastY - 6;
+        if (goingDown && !document.body.classList.contains("menu-open"))
+          nav.classList.add("nav-hidden");
+        else if (goingUp) nav.classList.remove("nav-hidden");
+      }
+      lastY = y;
+    });
+  }
+}
+addEventListener("scroll", navOnScroll, { passive: true });
+
+if (burger) burger.addEventListener("click", () => {
+  const open = document.body.classList.toggle("menu-open");
+  burger.setAttribute("aria-expanded", String(open));
+});
+$$(".mmenu-links a").forEach(a => a.addEventListener("click", () => {
+  document.body.classList.remove("menu-open");
+  if (burger) burger.setAttribute("aria-expanded", "false");
+}));
+
+/* smooth anchor jumps (elements use data-target, not href) */
+$$(".js-anchor").forEach(a => {
+  a.addEventListener("click", ev => {
+    ev.preventDefault();
+    const t = $(a.dataset.target);
+    if (t) t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  });
+});
+
+/* active-section highlighting in the nav */
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = "#" + e.target.id;
+  $$(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+}), { rootMargin: "-42% 0px -52% 0px" });
+["game", "bhauti", "legends", "media", "download"].forEach(id => {
+  const s = document.getElementById(id);
+  if (s) secObs.observe(s);
+});
+
+/* ============================================================
+   MARQUEE — duplicate content for a seamless infinite loop
+   ============================================================ */
+(function marquee() {
+  const track = $("#marqueeTrack");
+  if (!track) return;
+  track.appendChild(track.firstElementChild.cloneNode(true));
+})();
+
+/* ============================================================
+   PARALLAX (rAF — locations, hero bg, cursor glow)
+   ============================================================ */
+const pxTargets = $$("[data-parallax]");
+const heroBg = $("[data-hero-bg]");
+const glow = $("#heroGlow");
+const prog = document.querySelector(".scroll-progress i");
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2, gx = mouseX, gy = mouseY;
+
+addEventListener("pointermove", e => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
+
+function raf() {
+  const vh = innerHeight;
+
+  pxTargets.forEach(m => {
+    const r = m.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;      // off-screen skip
+    const prog = (r.top + r.height / 2 - vh / 2) / vh;    // −0.5 … 0.5-ish
+    m.style.setProperty("--py", (prog * -6).toFixed(2));
+  });
+
+  if (heroBg && !REDUCED) {
+    const y = Math.min(scrollY, vh);
+    heroBg.style.transform = `translateY(${(y * 0.18).toFixed(1)}px) scale(1.02)`;
+  }
+
+  if (glow && !REDUCED) {
+    gx += (mouseX - gx) * 0.08;
+    gy += (mouseY - gy) * 0.08;
+    glow.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`;
+  }
+
+  if (prog) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? (scrollY / max).toFixed(4) : 0})`;
+  }
+
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+/* ============================================================
+   HERO SLIDESHOW — Ken Burns crossfade of real gameplay frames
+   ============================================================ */
+(function heroSlides() {
+  const stack = $(".hs-stack");
+  if (!stack) return;
+  const slides = $$(".hs-slide", stack);
+  if (!slides.length) return;
+
+  const dotsBox = document.createElement("div");
+  dotsBox.className = "hs-nav";
+  const dots = slides.map((_, i) => {
+    const d = document.createElement("button");
+    d.className = "hs-dot" + (i === 0 ? " on" : "");
+    d.setAttribute("aria-label", "Show gameplay frame " + (i + 1));
+    d.addEventListener("click", () => { go(i); restart(); });
+    dotsBox.appendChild(d);
+    return d;
+  });
+  stack.parentElement.appendChild(dotsBox);
+
+  let idx = 0, timer = null;
+  function go(n) {
+    slides[idx]?.classList.remove("is-active");
+    dots[idx]?.classList.remove("on");
+    idx = ((n % slides.length) + slides.length) % slides.length;
+    slides[idx].classList.add("is-active");
+    dots[idx].classList.add("on");
+  }
+  function restart() {
+    if (timer) clearInterval(timer);
+    if (!REDUCED && slides.length > 1)
+      timer = setInterval(() => go(idx + 1), 6800);
+  }
+  slides.forEach((s, i) => { if (i) s.classList.add("kb-alt"); }); // alternate pan
+  go(0); restart();
+})();
+
+/* ============================================================
+   SCREENSHOT LIGHTBOX
+   ============================================================ */
+(function lightboxInit() {
+  const shots = $$(".shot");
+  const data = shots.map(sh => {
+    const im = sh.querySelector("img");
+    return im ? {
+      el: sh,
+      src: im.getAttribute("src"),
+      cap: (sh.querySelector("figcaption")?.textContent || "").trim(),
+    } : null;
+  }).filter(Boolean);
+  if (!data.length) return;
+
+  const lb = document.createElement("div");
+  lb.id = "lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Screenshot viewer");
+  lb.innerHTML =
+    '<figure class="lb-figure">' +
+      '<img id="lbImg" alt="GTA BHAUTI screenshot" />' +
+      '<figcaption class="lb-cap" id="lbCap"></figcaption>' +
+      '<button class="lb-btn lb-close" aria-label="Close">&#215;</button>' +
+      '<button class="lb-btn lb-prev"  aria-label="Previous">&#8249;</button>' +
+      '<button class="lb-btn lb-next"  aria-label="Next">&#8250;</button>' +
+    '</figure>';
+  document.body.appendChild(lb);
+
+  const img = $("#lbImg", lb), cap = $("#lbCap", lb);
+  let idx = 0, lastFocus = null;
+
+  function render() {
+    const it = data[idx];
+    img.src = it.src;
+    cap.textContent = it.cap;
+    [idx + 1, idx - 1].forEach(n => {          // preload neighbours
+      const nxt = data[((n % data.length) + data.length) % data.length];
+      if (nxt) { const pre = new Image(); pre.src = nxt.src; }
+    });
+  }
+  function open() { lastFocus = document.activeElement; lb.classList.add("open"); document.body.style.overflow = "hidden"; render(); }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus?.focus?.(); }
+  function step(d) { idx = (idx + d + data.length) % data.length; render(); }
+
+  data.forEach((it, i) => it.el.addEventListener("click", () => { idx = i; open(); }));
+  $(".lb-close", lb).addEventListener("click", close);
+  $(".lb-prev",  lb).addEventListener("click", () => step(-1));
+  $(".lb-next",  lb).addEventListener("click", () => step(1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target === img.parentElement) close(); });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+})();
+
+/* ============================================================
+   BOOT — fire hero reveal after the preloader curtain lifts
+   ============================================================ */
+function bootHero() {
+  const heroSeq = $$('.hero [data-reveal], .hero [data-split]');
+  heroSeq.forEach((el, i) => el.style.setProperty("--rd", (i * 110) + "ms"));
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => heroSeq.forEach(el => el.classList.add("rv-in")))
+  );
+  /* safety: make sure everything else on the page is wired */
+  observeReveals();
+}
+
+/* non-hero reveals that sit above the fold shouldn't wait */
+observeReveals();

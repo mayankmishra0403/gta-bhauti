@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ============================================================
+       GTA BHAUTI — GRAND THEFT ATTENDANCE (fan-made parody site)
+       ------------------------------------------------------------
+
+>>>>>>> YOUR QUICK-EDIT CHECKLIST <<<<<<<
+       1. Trailer link   -> js/main.js  -> CONFIG.trailerUrl
+       2. APK link       -> js/main.js  -> CONFIG.apkUrl
+          (or drop the .apk into /assets/apk and keep the default)
+       3. Screenshots    -> DONE: your 14 captures from "game ss" now power the
+                            hero slideshow, gallery & trailer poster (assets/img/shots/)
+       4. Launch date    -> js/main.js  -> CONFIG.launchISO
+       ============================================================ -->
+
+  <title>GTA BHAUTI — Grand Theft Attendance | Official Site</title>
+  <meta name="description" content="GTA BHAUTI: Grand Theft Attendance — an open-world campus chaos game set in Bhauti, Kanpur. 90% attendance demanded. 100% chaos delivered. Launching December 25, 2026 on Android." />
+  <meta name="theme-color" content="#0b0616" />
+  <link rel="icon" type="image/png" href="assets/img/icon.svg" />
+  <link rel="preload" as="image" href="assets/img/shots/w01.jpg" />
+
+  <!-- Social sharing (update og:url after you get a domain) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GTA BHAUTI — GRAND THEFT ATTENDANCE" />
+  <meta property="og:description" content="90% attendance. 100% chaos. An open-world campus game set in Bhauti, Kanpur. Coming to Android — December 25, 2026." />
+  <meta property="og:image" content="assets/img/shots/w01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="is-preloading">
+
+  <!-- ==================== PRELOADER ==================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pl-inner">
+      <p class="pl-kicker">PSIT'S BEST KEPT SECRET</p>
+      <h2 class="pl-logo" id="plLogo">GTA&nbsp;BHAUTI</h2>
+      <div class="pl-bar"><span id="plBarFill"></span></div>
+      <p class="pl-status"><span id="plStatusTxt">STARTING THE CHAOS ENGINE…</span>&nbsp;<span id="plPct">0%</span></p>
+      <p class="pl-tip" id="plTip">TIP: NEVER SKIP THE FIRST LECTURE. THE COORDINATOR KNOWS.</p>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#home" class="brand js-anchor" data-target="#home">
+        <img src="assets/img/icon.svg" alt="" class="brand-icon" />
+        <span class="brand-txt">GTA<b>BHAUTI</b></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+        <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
+        <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
+        <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+        <a href="#download" class="js-anchor nav-cta" data-target="#download">DOWNLOAD</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-timer" title="Time until launch">
+          <span>T-MINUS</span><b id="navTimer">—</b>
+        </div>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <nav class="mmenu-links">
+      <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+      <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
+      <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
+      <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+      <a href="#download" class="js-anchor accent" data-target="#download">DOWNLOAD APK</a>
+    </nav>
+    <p class="mmenu-foot">90% ATTENDANCE. 100% CHAOS.</p>
+  </div>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg" data-hero-bg>
+        <div class="hs-stack">
+          <img class="hs-slide" src="assets/img/shots/w01.jpg" alt="GTA BHAUTI gameplay frame 1" fetchpriority="high" />
+          <img class="hs-slide" src="assets/img/shots/w08.jpg" alt="GTA BHAUTI gameplay frame 2" loading="lazy" />
+          <img class="hs-slide" src="assets/img/shots/w10.jpg" alt="GTA BHAUTI gameplay frame 3" loading="lazy" />
+        </div>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-glow" id="heroGlow"></div>
+
+      <div class="hero-content container">
+        <p class="hero-eyebrow" data-reveal>NH-19 · BHAUTI · KANPUR — 209305</p>
+
+        <h1 class="hero-title" id="heroTitle" data-split>GTA BHAUTI</h1>
+        <p class="hero-sub" data-reveal>GRAND&nbsp;THEFT&nbsp;ATTENDANCE</p>
+
+        <p class="hero-tag" data-reveal><span class="grad-text">90% ATTENDANCE. 100% CHAOS.</span></p>
+
+        <div class="hero-cta" data-reveal>
+          <button class="btn btn-primary js-apk-btn" data-toast="🔒 APK unlocks on 25.12.2026. Patience, legend.">
+            <span class="btn-fill"></span><span class="btn-label">DOWNLOAD APK</span>
+          </button>
+          <button class="btn btn-ghost js-trailer-btn" data-toast="🎬 Trailer drops December 24. Stay low.">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            WATCH TRAILER
+          </button>
+        </div>
+
+        <!-- Launch countdown -->
+        <div class="countdown" data-reveal aria-label="Launch countdown">
+          <p class="cd-head">LAUNCHING DECEMBER 25, 2026 · 10:00 AM IST</p>
+          <div class="cd-grid">
+            <div class="cd-cell"><b id="cdDays">00</b><span>DAYS</span></div>
+            <i>:</i>
+            <div class="cd-cell"><b id="cdHours">00</b><span>HOURS</span></div>
+            <i>:</i>
+            <div class="cd-cell"><b id="cdMins">00</b><span>MINS</span></div>
+            <i>:</i>
+            <div class="cd-cell"><b id="cdSecs">00</b><span>SECS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="hf-meta">OPEN WORLD · ANDROID · FREE</span>
+        <span class="hf-scroll">SCROLL TO ENTER BHAUTI<span class="hf-line"></span></span>
+        <span class="hf-meta">FAN-MADE PARODY</span>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>WELCOME TO BHAUTI<i>✦</i>90% YA GHAR WAPSI<i>✦</i>GATE PASS REQUIRED<i>✦</i>₹400 PER MISSING PERCENT<i>✦</i>ATTENDANCE IS FOREVER<i>✦</i>BUNK RESPONSIBLY<i>✦</i>ERP MOST-WANTED<i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ==================== ABOUT / THE GAME ==================== -->
+    <section class="section about" id="game">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER ONE — THE GAME</p>
+        <h2 class="sec-title" data-split>BHAUTI DEMANDS<br /><span class="grad-text">PRESENCE.</span></h2>
+
+        <div class="about-grid">
+          <div class="about-lede" data-reveal>
+            <p class="lede-big">
+              Bhauti, Kanpur. <b>80 acres.</b> Eight lectures a day. One law:
+              <em>be seen, or be fined.</em>
+            </p>
+            <p>
+              An open-world campus chaos simulator where attendance is currency,
+              fines are karma, and the canteen is the only safe house. Every morning,
+              thousands march past the main gate dreaming of freedom. You're one of them.
+            </p>
+            <p>
+              Master the proxy. Decode the guard's schedule. Rescue classmates stuck
+              at 74%. Climb the Maggi economy. And whatever happens…
+              <b>stay off the ERP most-wanted list.</b>
+            </p>
+          </div>
+
+          <!-- Campus stat counters -->
+          <div class="stats-grid">
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="90" data-suffix="%">0%</span></b>
+              <span>MINIMUM<br />ATTENDANCE MANDATE</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="400" data-prefix="₹" data-suffix="">₹0</span></b>
+              <span>FINE PER MISSING<br />PERCENT, BHAI</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="8" data-pad="2">00</span></b>
+              <span>LECTURES<br />EVERY SINGLE DAY</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="80" data-suffix="-ACRE">0</span></b>
+              <span>FULLY SCOUTABLE<br />OPEN WORLD MAP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gameplay feature cards -->
+        <div class="features-head" data-reveal>
+          <h3>SIDE QUESTS &amp; SURVIVAL SYSTEMS</h3>
+          <span class="fh-line"></span>
+        </div>
+
+        <div class="feature-grid">
+          <article class="f-card" data-reveal>
+            <span class="f-num">01</span>
+            <h4>PROXY ENGINE</h4>
+            <p>A voice-match mini-game. Answer "PRESENT!" in four dialects before roll-call ends. Chain-perfect answers unlock Legendary Bunk perks.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">02</span>
+            <h4>ERP MOST-WANTED</h4>
+            <p>Your mugshot on the department notice board. Dodgy attendance? The defaulters list drops weekly. Escape before the IG post goes viral.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">03</span>
+            <h4>GATE PASS HEIST</h4>
+            <p>The perfect early exit: paperwork forged, warden distracted, timing immaculate. Guard rotations change daily. Trust nothing.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">04</span>
+            <h4>CANTEEN ECONOMY</h4>
+            <p>Trade samosa futures. Corner the chai market. Become the Maggi oligarch of Block C before someone snitches to the supervisor.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">05</span>
+            <h4>RAGDA RESISTANCE</h4>
+            <p>Hostel-life survival: surprise inspections, mess-bill inflation and the legendary 95% out-pass rule. Weather it all with dignity intact.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">06</span>
+            <h4>EXAM BOSS FIGHT</h4>
+            <p>Final form: six months of syllabus, two nights of ammo. No health regen. Brew spec-stats maxed. Bring your entire squad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPLORE BHAUTI ==================== -->
+    <section class="section explore" id="bhauti">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER TWO — THE MAP</p>
+        <h2 class="sec-title" data-split>EXPLORE <span class="grad-text">BHAUTI</span></h2>
+        <p class="sec-sub" data-reveal>Six districts. One highway. Infinite consequences.</p>
+
+        <div class="loc-list">
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">01</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-gate.svg" alt="The Main Gate of Bhauti at sunset" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>THE MAIN GATE</h3>
+              <p>Where every great escape begins. And, ninety minutes later, usually ends. Boom barrier included, mercy excluded.</p>
+              <div class="loc-tags"><span>EXIT POINT</span><span>HIGH ALERT</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">02</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-acad.svg" alt="Academic block courtyard" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>ACADEMIC BLOCK</h3>
+              <p>Glass corridors, cold AC, colder stares. Somewhere in these halls, roll-call decides your fate in real time.</p>
+              <div class="loc-tags"><span>SPAWN ZONE</span><span>LVL 90 THREAT</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">03</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-canteen.svg" alt="Neon-lit canteen at night" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>THE CANTEEN</h3>
+              <p>Neutral territory. Strictly samosa-neutral. Politics flare hotter than the cutting chai, but nobody ever truly wins.</p>
+              <div class="loc-tags"><span>SAFE HOUSE</span><span>ECONOMY HUB</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">04</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-hostel.svg" alt="Hostel block at blue hour" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>HOSTEL J-BLOCK</h3>
+              <p>Laundry lines, midnight Maggi and conspiracy theories about who leaked the internals. Home, technically.</p>
+              <div class="loc-tags"><span>BASE CAMP</span><span>95% RULE ACTIVE</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">05</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-ground.svg" alt="Sports ground at golden hour" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>SPORTS GROUND</h3>
+              <p>Eighty metres from the hostel. Visible from eight classrooms. Every cheersquad chant is a calculated risk.</p>
+              <div class="loc-tags"><span>HIGH RISK</span><span>VISTA POINT</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">06</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/loc-park.svg" alt="Two-wheeler parking in the rain" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>TWO-WHEELER PARKING</h3>
+              <p>A traffic jam of one thousand Activas. Nobody walks here. Everybody honks. Rain or shine, the symphony continues.</p>
+              <div class="loc-tags"><span>TRANSIT HUB</span><span>DRIFT READY</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== INTERLUDE ==================== -->
+    <section class="interlude" aria-label="From the streets of Bhauti">
+      <figure class="loc-media" data-parallax style="position:absolute;inset:0;border:0;border-radius:0;">
+        <img src="assets/img/shots/w05.jpg" alt="Wide shot from the streets of Bhauti" loading="lazy" />
+      </figure>
+      <div class="interlude-copy">
+        <p>&ldquo;EVERY LEGEND STARTED WITH<br />&lsquo;BAS AAJ KA CLASS CHHOOT GAYA&rsquo;&rdquo;</p>
+        <span>FILE UNDER: CAMPUS LORE &#183; CASE STILL OPEN</span>
+      </div>
+    </section>
+
+    <!-- ==================== LEGENDS ==================== -->
+    <section class="section legends" id="legends">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER THREE — THE CREW</p>
+        <h2 class="sec-title" data-split>MEET THE <span class="grad-text">LEGENDS</span></h2>
+
+        <div class="legend-grid">
+          <article class="lg-card" data-reveal>
+            <figure class="lg-portrait"><img src="assets/img/char-bunty.svg" alt="Bunty — The Proxy Architect" loading="lazy" /></figure>
+            <div class="lg-body">
+              <p class="lg-class">MECHANICAL · YEAR 3 · WANTED SINCE SEM 1</p>
+              <h3>BUNTY</h3>
+              <p class="lg-role grad-text">THE PROXY ARCHITECT</p>
+              <p class="lg-bio">Never spotted before 10:47 AM. Knows every shortcut, every guard shift and every classroom blind spot. The man, the myth, the "was he even in class today?"</p>
+              <div class="lg-bars">
+                <div class="bar"><span>ATTENDANCE</span><i><b data-bar="34"></b></i><em>34%</em></div>
+                <div class="bar"><span>CHAOS</span><i><b data-bar="98"></b></i><em>98</em></div>
+                <div class="bar"><span>STEALTH</span><i><b data-bar="88"></b></i><em>88</em></div>
+                <div class="bar"><span>SWAG</span><i><b data-bar="96"></b></i><em>96</em></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="lg-card flip" data-reveal>
+            <figure class="lg-portrait"><img src="assets/img/char-babli.svg" alt="Babli — The Attendance Queen" loading="lazy" /></figure>
+            <div class="lg-body">
+              <p class="lg-class">CSE · YEAR 1 · RECTOR'S FAVOURITE (?)</p>
+              <h3>BABLI</h3>
+              <p class="lg-role grad-text">THE ATTENDANCE QUEEN</p>
+              <p class="lg-bio">Tops the internals and the breakout-legends list simultaneously. Perfect record, highly questionable methods. Her motto: "Marks mein bonus, bunk mein boss."</p>
+              <div class="lg-bars">
+                <div class="bar"><span>ATTENDANCE</span><i><b data-bar="97"></b></i><em>97%</em></div>
+                <div class="bar"><span>CHAOS</span><i><b data-bar="72"></b></i><em>72</em></div>
+                <div class="bar"><span>STEALTH</span><i><b data-bar="91"></b></i><em>91</em></div>
+                <div class="bar"><span>SWAG</span><i><b data-bar="89"></b></i><em>89</em></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <blockquote class="quote-strip" data-reveal>
+          <p>"BHAI, ATTENDANCE HAI KYA?"</p>
+          <cite>— OVERHEARED AT THE MAIN GATE, EVERY MORNING, SINCE FOREVER</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ==================== MEDIA ==================== -->
+    <section class="section media" id="media">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER FOUR — TRANSMISSIONS</p>
+        <h2 class="sec-title" data-split>SCREENS FROM <span class="grad-text">THE FIELD</span></h2>
+
+        <div class="shots-grid">
+          <figure class="shot" data-reveal><img src="assets/img/shots/w01.jpg" alt="GTA BHAUTI gameplay capture 01" loading="lazy" /><figcaption>CAPTURE 01 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w02.jpg" alt="GTA BHAUTI gameplay capture 02" loading="lazy" /><figcaption>CAPTURE 02 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w03.jpg" alt="GTA BHAUTI gameplay capture 03" loading="lazy" /><figcaption>CAPTURE 03 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w04.jpg" alt="GTA BHAUTI gameplay capture 04" loading="lazy" /><figcaption>CAPTURE 04 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w05.jpg" alt="GTA BHAUTI gameplay capture 05" loading="lazy" /><figcaption>CAPTURE 05 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w06.jpg" alt="GTA BHAUTI gameplay capture 06" loading="lazy" /><figcaption>CAPTURE 06 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w07.jpg" alt="GTA BHAUTI gameplay capture 07" loading="lazy" /><figcaption>CAPTURE 07 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w08.jpg" alt="GTA BHAUTI gameplay capture 08" loading="lazy" /><figcaption>CAPTURE 08 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w09.jpg" alt="GTA BHAUTI gameplay capture 09" loading="lazy" /><figcaption>CAPTURE 09 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w10.jpg" alt="GTA BHAUTI gameplay capture 10" loading="lazy" /><figcaption>CAPTURE 10 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w11.jpg" alt="GTA BHAUTI gameplay capture 11" loading="lazy" /><figcaption>CAPTURE 11 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w12.jpg" alt="GTA BHAUTI gameplay capture 12" loading="lazy" /><figcaption>CAPTURE 12 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w13.jpg" alt="GTA BHAUTI gameplay capture 13" loading="lazy" /><figcaption>CAPTURE 13 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/w14.jpg" alt="GTA BHAUTI gameplay capture 14" loading="lazy" /><figcaption>CAPTURE 14 &#183; BHAUTI</figcaption></figure>
+        </div>
+
+        <div class="trailer-wrap" data-reveal>
+          <div class="trailer-frame">
+            <img src="assets/img/shots/w14.jpg" alt="Latest build of GTA BHAUTI" class="trailer-poster" loading="lazy" />
+            <button class="trailer-play js-trailer-btn" aria-label="Play trailer"
+                    data-toast="🎬 Trailer drops December 24. Stay low.">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <p class="trailer-cap">OFFICIAL TRAILER #1 — PREMIERES DECEMBER 24, RIGHT HERE.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOWNLOAD ==================== -->
+    <section class="section download" id="download">
+      <div class="dl-glow" aria-hidden="true"></div>
+      <div class="container dl-container">
+        <p class="sec-kicker center" data-reveal>FINAL CHAPTER — THE DROP</p>
+        <h2 class="sec-title center" data-split>GET INTO <span class="grad-text">BHAUTI</span></h2>
+
+        <div class="dl-card" data-reveal>
+          <div class="dl-main">
+            <img src="assets/img/icon.svg" alt="" class="dl-icon" />
+            <div class="dl-id">
+              <h3>GTA BHAUTI<small>GRAND THEFT ATTENDANCE</small></h3>
+              <p class="dl-file">GTA-BHAUTI-v1.0.apk</p>
+            </div>
+            <ul class="dl-specs">
+              <li><b>VERSION</b><span>1.0 · LAUNCH BUILD</span></li>
+              <li><b>SIZE</b><span>~150 MB (EST.)</span></li>
+              <li><b>REQUIRES</b><span>ANDROID 8.0+</span></li>
+              <li><b>PRICE</b><span>FREE · ₹0 · UNLIKE FINES</span></li>
+            </ul>
+          </div>
+
+          <div class="dl-actions">
+            <button class="btn btn-primary btn-xl js-apk-btn" data-toast="🔒 APK unlocks on 25.12.2026. Patience, legend.">
+              <span class="btn-fill"></span>
+              <span class="btn-label">DOWNLOAD APK</span>
+              <span class="btn-lock">● LOCKED UNTIL LAUNCH</span>
+            </button>
+            <p class="dl-micro">LINK ACTIVATES AUTOMATICALLY WHEN THE COUNTDOWN HITS ZERO.</p>
+
+            <ol class="dl-steps">
+              <li><b>1.</b> Tap download. Get the APK.</li>
+              <li><b>2.</b> Settings → allow "Install unknown apps" for your browser.</li>
+              <li><b>3.</b> Install. Open. Welcome to Bhauti.</li>
+            </ol>
+          </div>
+
+          <!-- Compact countdown mirror -->
+          <div class="dl-count">
+            <span>GOES LIVE IN</span>
+            <b id="cdCompact">— : — : — : —</b>
+          </div>
+        </div>
+
+        <div class="share-row" data-reveal>
+          <p>KNOW A SURVIVOR STUCK AT 82%?</p>
+          <button class="btn btn-ghost js-share-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            SHARE THIS SITE QUIETLY 🤫
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section faq" id="faq">
+      <div class="container faq-container">
+        <p class="sec-kicker" data-reveal>APPENDIX — FREQUENT QUESTIONS</p>
+        <h2 class="sec-title" data-split>ASKED IN EVERY <span class="grad-text">CLASSROOM</span></h2>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal>
+            <summary>Is this an official college project?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Officially? No. Officially, this doesn't even exist. GTA BHAUTI is a fully fan-made parody made purely for laughs — not affiliated with the college, or anyone with an official-looking lanyard.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Who made this game?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>A masked batchmate. Whispers in the canteen say the 75% club finally has a founder. Their identity remains classified at the highest levels.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>How much does it cost?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Zero rupees. Forever. We're not the college — we don't charge you ₹400 for simply existing incorrectly.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>How do I install the APK on Android?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Download the APK from this site, tap it, and allow "Install unknown apps" for your browser when prompted. Requires Android 8.0 or newer. Full steps are in the Download section above.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Will playing tank my attendance?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Statistically? Possibly. Spiritually? Absolutely not. Time isn't refundable, neither are fines — attend class, then cause chaos responsibly.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>When does it release?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>December 25, 2026 — 10:00 AM IST. The countdown on this page is the only official source of truth, and it never lies, unlike the timetable.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-wordmark" aria-hidden="true">BHAUTI</div>
+
+      <div class="foot-row">
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+          <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+          <a href="#download" class="js-anchor" data-target="#download">DOWNLOAD</a>
+          <a href="#faq" class="js-anchor" data-target="#faq">FAQ</a>
+        </nav>
+        <p class="foot-note">MADE SOMEWHERE IN BHAUTI · ALL WRONGS RESERVED © MMXXVI</p>
+      </div>
+
+      <p class="disclaimer">
+        GTA BHAUTI — Grand Theft Attendance is an unofficial, fan-made parody project created solely for humour by students, for students.
+        It is not affiliated with, sponsored by, endorsed by, or connected to Rockstar Games, Inc., Take-Two Interactive Software, Inc.,
+        Netflix, or the Pranveer Singh Institute of Technology. "Grand Theft Auto" and all related marks are trademarks of their respective owners.
+        All characters and events depicted are fictional. No attendance was harmed in the making of this website.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
