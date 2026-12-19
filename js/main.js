@@ -101,7 +101,7 @@ const countInterval = setInterval(tick, 1000);
 tick();
 
 /* ============================================================
-   LAUNCH GAME + TRAILER BUTTON BEHAVIOUR
+   COMING SOON + TRAILER BUTTON BEHAVIOUR
    ============================================================ */
 $$(".js-launch-btn").forEach(btn => {
   btn.addEventListener("click", () => {

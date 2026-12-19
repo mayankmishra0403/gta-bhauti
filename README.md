@@ -61,7 +61,7 @@ when your real icon exists.
 
 - **Live countdown** (hero tiles, navbar T-minus, download card) — all synced
   to `launchISO`, IST-aware.
-- **Auto-unlock**: when the clock strikes launch, every *Launch Game* button
+- **Auto-unlock**: when the clock strikes launch, every *Coming Soon* button
   opens the Play Store URL from `CONFIG.playStoreUrl`. No redeploy needed — just refresh.
 - Before launch → playful locked toast. If the Play Store URL is still empty after
   launch, the button shows a “link coming soon” toast instead. Trailer button behaves likewise.
