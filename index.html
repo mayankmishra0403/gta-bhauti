@@ -10,24 +10,24 @@
 
 >>>>>>> YOUR QUICK-EDIT CHECKLIST <<<<<<<
        1. Trailer link   -> js/main.js  -> CONFIG.trailerUrl
-       2. APK link       -> js/main.js  -> CONFIG.apkUrl
-          (or drop the .apk into /assets/apk and keep the default)
-       3. Screenshots    -> DONE: your 14 captures from "game ss" now power the
-                            hero slideshow, gallery & trailer poster (assets/img/shots/)
+       2. Play Store link -> js/main.js  -> CONFIG.playStoreUrl
+          (leave "" until the game is published)
+       3. Screenshots    -> DONE: new app captures app01–app07 power the hero,
+                            location rows, gallery, interlude & trailer poster
        4. Launch date    -> js/main.js  -> CONFIG.launchISO
        ============================================================ -->
 
   <title>GTA BHAUTI — Grand Theft Attendance | Student-Made Campus Adventure</title>
-  <meta name="description" content="GTA BHAUTI: Grand Theft Attendance — a strictly unofficial, seriously funny open-world campus adventure set in Bhauti, Kanpur. 90% attendance. Zero excuses. Launching December 25, 2026 on Android." />
+  <meta name="description" content="GTA BHAUTI: Grand Theft Attendance — a strictly unofficial, seriously funny open-world campus adventure set in Bhauti, Kanpur. 90% attendance. Zero excuses. Launching December 21, 2026 on Android." />
   <meta name="theme-color" content="#0b0616" />
   <link rel="icon" type="image/png" href="assets/img/icon.svg" />
-  <link rel="preload" as="image" href="assets/img/shots/w01.jpg" />
+  <link rel="preload" as="image" href="assets/img/shots/app01.jpg" />
 
   <!-- Social sharing (update og:url after you get a domain) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="GTA BHAUTI — GRAND THEFT ATTENDANCE" />
-  <meta property="og:description" content="90% attendance. 100% fun. Zero excuses. A strictly unofficial student-made campus adventure set in Bhauti, Kanpur. Android — December 25, 2026." />
-  <meta property="og:image" content="assets/img/shots/w01.jpg" />
+  <meta property="og:description" content="90% attendance. 100% fun. Zero excuses. A strictly unofficial student-made campus adventure set in Bhauti, Kanpur. Android — December 21, 2026." />
+  <meta property="og:image" content="assets/img/shots/app01.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Fonts -->
@@ -64,7 +64,7 @@
         <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
         <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
         <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-        <a href="#download" class="js-anchor nav-cta" data-target="#download">DOWNLOAD</a>
+        <a href="#download" class="js-anchor nav-cta" data-target="#download">LAUNCH</a>
       </nav>
 
       <div class="nav-right">
@@ -87,7 +87,7 @@
       <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
       <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
       <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-      <a href="#download" class="js-anchor accent" data-target="#download">DOWNLOAD APK</a>
+      <a href="#download" class="js-anchor accent" data-target="#download">LAUNCH GAME</a>
     </nav>
     <p class="mmenu-foot">90% ATTENDANCE. ZERO EXCUSES.</p>
   </div>
@@ -98,9 +98,9 @@
     <section class="hero" id="home">
       <div class="hero-bg" data-hero-bg>
         <div class="hs-stack">
-          <img class="hs-slide" src="assets/img/shots/w01.jpg" alt="GTA BHAUTI gameplay frame 1" fetchpriority="high" />
-          <img class="hs-slide" src="assets/img/shots/w08.jpg" alt="GTA BHAUTI gameplay frame 2" loading="lazy" />
-          <img class="hs-slide" src="assets/img/shots/w10.jpg" alt="GTA BHAUTI gameplay frame 3" loading="lazy" />
+          <img class="hs-slide" src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with students and guard" fetchpriority="high" />
+          <img class="hs-slide" src="assets/img/shots/app03.jpg" alt="GTA BHAUTI Cafe 2004 outdoor seating" loading="lazy" />
+          <img class="hs-slide" src="assets/img/shots/app07.jpg" alt="GTA BHAUTI student sprinting to class" loading="lazy" />
         </div>
       </div>
       <div class="hero-shade"></div>
@@ -115,10 +115,10 @@
         <p class="hero-tag" data-reveal><span class="grad-text">90% ATTENDANCE. 100% FUN. ZERO EXCUSES.</span></p>
 
         <div class="hero-cta" data-reveal>
-          <button class="btn btn-primary js-apk-btn" data-toast="🔒 APK unlocks on 25.12.2026 sharp. Patience, legend.">
-            <span class="btn-fill"></span><span class="btn-label">DOWNLOAD APK</span>
+          <button class="btn btn-primary js-launch-btn" data-toast="🔒 Game unlocks on 21.12.2026 sharp. Play Store link coming soon.">
+            <span class="btn-fill"></span><span class="btn-label">LAUNCH GAME</span>
           </button>
-          <button class="btn btn-ghost js-trailer-btn" data-toast="🎬 Trailer drops December 24, sharp. No late entries.">
+          <button class="btn btn-ghost js-trailer-btn" data-toast="🎬 Trailer drops December 20, sharp. No late entries.">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             WATCH TRAILER
           </button>
@@ -126,7 +126,7 @@
 
         <!-- Launch countdown -->
         <div class="countdown" data-reveal aria-label="Launch countdown">
-          <p class="cd-head">LAUNCHING DECEMBER 25, 2026 · 10:00 AM IST</p>
+          <p class="cd-head">LAUNCHING DECEMBER 21, 2026 · 10:00 AM IST</p>
           <div class="cd-grid">
             <div class="cd-cell"><b id="cdDays">00</b><span>DAYS</span></div>
             <i>:</i>
@@ -250,7 +250,7 @@
         <div class="loc-list">
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">01</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-gate.svg" alt="The Main Gate of Bhauti at sunset" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with guard and students" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>THE MAIN GATE</h3>
               <p>Where every day begins — morning chai, friendly waves and the familiar walk to class. Late entry? The gate has questions. Boom barrier included, good vibes guaranteed.</p>
@@ -260,7 +260,7 @@
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">02</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-acad.svg" alt="Academic block courtyard" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app05.jpg" alt="BIT academic building at GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>ACADEMIC BLOCK</h3>
               <p>Glass corridors, cool AC and classrooms full of ideas. Lectures begin sharp on time, so be seated before the bell — the bench doesn't bite, but attendance does.</p>
@@ -270,7 +270,7 @@
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">03</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-canteen.svg" alt="Neon-lit canteen at night" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app03.jpg" alt="Cafe 2004 outdoor seating at GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>THE CANTEEN</h3>
               <p>Neutral territory where samosa debates run hotter than cutting chai. There's always room for one more friend at the table. Fine print: chai breaks are earned, not borrowed.</p>
@@ -290,7 +290,7 @@
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">05</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-ground.svg" alt="Sports ground at golden hour" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app04.jpg" alt="Basketball court and snack stall at GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>SPORTS GROUND</h3>
               <p>Eighty metres from the hostel. Every cheer echoes across campus — bring your loudest game-day energy. Attendance at the ground is optional; enthusiasm is mandatory.</p>
@@ -315,7 +315,7 @@
     <!-- ==================== INTERLUDE ==================== -->
     <section class="interlude" aria-label="From the streets of Bhauti">
       <figure class="loc-media" data-parallax style="position:absolute;inset:0;border:0;border-radius:0;">
-        <img src="assets/img/shots/w05.jpg" alt="Wide shot from the streets of Bhauti" loading="lazy" />
+        <img src="assets/img/shots/app06.jpg" alt="GTA BHAUTI CHE WEST campus block and crosswalk" loading="lazy" />
       </figure>
       <div class="interlude-copy">
         <p>&ldquo;EVERY LEGEND STARTED WITH<br />&lsquo;AAJ SE HAR CLASS TIME PE JAANGA&rsquo;&rdquo;</p>
@@ -377,31 +377,24 @@
         <h2 class="sec-title" data-split>SCREENS FROM <span class="grad-text">THE FIELD</span></h2>
 
         <div class="shots-grid">
-          <figure class="shot" data-reveal><img src="assets/img/shots/w01.jpg" alt="GTA BHAUTI gameplay capture 01" loading="lazy" /><figcaption>CAPTURE 01 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w02.jpg" alt="GTA BHAUTI gameplay capture 02" loading="lazy" /><figcaption>CAPTURE 02 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w03.jpg" alt="GTA BHAUTI gameplay capture 03" loading="lazy" /><figcaption>CAPTURE 03 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w04.jpg" alt="GTA BHAUTI gameplay capture 04" loading="lazy" /><figcaption>CAPTURE 04 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w05.jpg" alt="GTA BHAUTI gameplay capture 05" loading="lazy" /><figcaption>CAPTURE 05 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w06.jpg" alt="GTA BHAUTI gameplay capture 06" loading="lazy" /><figcaption>CAPTURE 06 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w07.jpg" alt="GTA BHAUTI gameplay capture 07" loading="lazy" /><figcaption>CAPTURE 07 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w08.jpg" alt="GTA BHAUTI gameplay capture 08" loading="lazy" /><figcaption>CAPTURE 08 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w09.jpg" alt="GTA BHAUTI gameplay capture 09" loading="lazy" /><figcaption>CAPTURE 09 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w10.jpg" alt="GTA BHAUTI gameplay capture 10" loading="lazy" /><figcaption>CAPTURE 10 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w11.jpg" alt="GTA BHAUTI gameplay capture 11" loading="lazy" /><figcaption>CAPTURE 11 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w12.jpg" alt="GTA BHAUTI gameplay capture 12" loading="lazy" /><figcaption>CAPTURE 12 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w13.jpg" alt="GTA BHAUTI gameplay capture 13" loading="lazy" /><figcaption>CAPTURE 13 &#183; BHAUTI</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/w14.jpg" alt="GTA BHAUTI gameplay capture 14" loading="lazy" /><figcaption>CAPTURE 14 &#183; BHAUTI</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with guard and students" loading="lazy" /><figcaption>CAPTURE 01 &#183; MAIN GATE</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app02.jpg" alt="GTA BHAUTI campus road with buses" loading="lazy" /><figcaption>CAPTURE 02 &#183; CAMPUS ROAD</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app03.jpg" alt="GTA BHAUTI Cafe 2004 outdoor seating" loading="lazy" /><figcaption>CAPTURE 03 &#183; CAFE 2004</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app04.jpg" alt="GTA BHAUTI basketball court and snack stall" loading="lazy" /><figcaption>CAPTURE 04 &#183; COURT SIDE</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app05.jpg" alt="BIT academic building at GTA BHAUTI" loading="lazy" /><figcaption>CAPTURE 05 &#183; BIT BLOCK</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app06.jpg" alt="GTA BHAUTI CHE WEST campus block and crosswalk" loading="lazy" /><figcaption>CAPTURE 06 &#183; CHE WEST</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app07.jpg" alt="GTA BHAUTI student sprinting to class" loading="lazy" /><figcaption>CAPTURE 07 &#183; LATE FOR CLASS</figcaption></figure>
         </div>
 
         <div class="trailer-wrap" data-reveal>
           <div class="trailer-frame">
-            <img src="assets/img/shots/w14.jpg" alt="Latest build of GTA BHAUTI" class="trailer-poster" loading="lazy" />
+            <img src="assets/img/shots/app07.jpg" alt="Latest build of GTA BHAUTI — student sprinting to class" class="trailer-poster" loading="lazy" />
             <button class="trailer-play js-trailer-btn" aria-label="Play trailer"
-                    data-toast="🎬 Trailer drops December 24, sharp. No late entries.">
+                    data-toast="🎬 Trailer drops December 20, sharp. No late entries.">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </button>
           </div>
-          <p class="trailer-cap">LAUNCH TRAILER — PREMIERES DECEMBER 24 SHARP. PUNCTUALITY APPLIES.</p>
+          <p class="trailer-cap">LAUNCH TRAILER — PREMIERES DECEMBER 20 SHARP. PUNCTUALITY APPLIES.</p>
         </div>
       </div>
     </section>
@@ -418,7 +411,7 @@
             <img src="assets/img/icon.svg" alt="" class="dl-icon" />
             <div class="dl-id">
               <h3>GTA BHAUTI<small>GRAND THEFT ATTENDANCE</small></h3>
-              <p class="dl-file">GTA-BHAUTI-v1.0.apk</p>
+              <p class="dl-file">Google Play · Coming Soon</p>
             </div>
             <ul class="dl-specs">
               <li><b>VERSION</b><span>1.0 · LAUNCH BUILD</span></li>
@@ -429,17 +422,17 @@
           </div>
 
           <div class="dl-actions">
-            <button class="btn btn-primary btn-xl js-apk-btn" data-toast="🔒 APK unlocks on 25.12.2026 sharp. Patience, legend.">
+            <button class="btn btn-primary btn-xl js-launch-btn" data-toast="🔒 Game unlocks on 21.12.2026 sharp. Play Store link coming soon.">
               <span class="btn-fill"></span>
-              <span class="btn-label">DOWNLOAD APK</span>
-              <span class="btn-lock">● LOCKED UNTIL LAUNCH</span>
+              <span class="btn-label">LAUNCH GAME</span>
+              <span class="btn-lock">● PLAY STORE LINK COMING SOON</span>
             </button>
-            <p class="dl-micro">LINK ACTIVATES AUTOMATICALLY WHEN THE COUNTDOWN HITS ZERO.</p>
+            <p class="dl-micro">THE BUTTON GOES LIVE WHEN THE COUNTDOWN HITS ZERO.</p>
 
             <ol class="dl-steps">
-              <li><b>1.</b> Tap download. Get the APK. On time, as always.</li>
-              <li><b>2.</b> Settings → allow "Install unknown apps" for your browser.</li>
-              <li><b>3.</b> Install. Open. Welcome to Bhauti. Attendance optional only inside the game.</li>
+              <li><b>1.</b> Tap Launch Game.</li>
+              <li><b>2.</b> Install from Google Play.</li>
+              <li><b>3.</b> Open. Welcome to Bhauti. Attendance optional only inside the game.</li>
             </ol>
           </div>
 
@@ -480,8 +473,8 @@
             <div class="faq-a"><p>Zero rupees. Forever. It's a free student passion project — no fees, no subscriptions, no hidden charges. Strictly free, and that's non-negotiable.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>How do I install the APK on Android?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Download the APK from this site, tap it, and allow "Install unknown apps" for your browser when prompted. Requires Android 8.0 or newer. Follow the steps in the Download section above — in order, please.</p></div>
+            <summary>How do I install the game on Android?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Tap Launch Game and install it from Google Play once the link is live. Requires Android 8.0 or newer. Follow the steps in the Launch section above — in order, please.</p></div>
           </details>
           <details class="faq-item" data-reveal>
             <summary>Will playing affect my studies?<span class="faq-x"></span></summary>
@@ -489,7 +482,7 @@
           </details>
           <details class="faq-item" data-reveal>
             <summary>When does it release?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>December 25, 2026 — 10:00 AM IST, sharp. The countdown on this page is the official source of truth for the launch. Latecomers will be marked… just kidding. Mostly.</p></div>
+            <div class="faq-a"><p>December 21, 2026 — 10:00 AM IST, sharp. The countdown on this page is the official source of truth for the launch. Latecomers will be marked… just kidding. Mostly.</p></div>
           </details>
         </div>
       </div>
@@ -505,7 +498,7 @@
         <nav class="foot-links" aria-label="Footer">
           <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
           <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-          <a href="#download" class="js-anchor" data-target="#download">DOWNLOAD</a>
+          <a href="#download" class="js-anchor" data-target="#download">LAUNCH GAME</a>
           <a href="#faq" class="js-anchor" data-target="#faq">FAQ</a>
         </nav>
         <p class="foot-note">MADE WITH ♥ IN BHAUTI · ALL RIGHTS RESERVED © MMXXVI</p>

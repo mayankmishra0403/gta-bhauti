@@ -1,18 +1,13 @@
-DROP THE APK HERE 📦
-====================
+LEGACY APK FOLDER (NOT USED) 📦
+================================
 
-Option A (this folder — recommended):
-  Copy your game file here and rename it EXACTLY:
+The site now launches the game through Google Play.
 
-      gta-bhauti-v1.0.apk
+To set the store link, open:
 
-  The site's Download button already points at
-  assets/apk/gta-bhauti-v1.0.apk — nothing else to do.
+    js/main.js  →  CONFIG.playStoreUrl
 
-Option B (external link — Drive, Mega, etc.):
-  Leave this folder empty and paste your full link into
-  js/main.js → CONFIG.apkUrl.
+Paste the full Play Store URL there. Until it is set, the
+"Launch Game" buttons show a "link coming soon" toast.
 
-NOTE
-  When the countdown hits zero (25 Dec 2026, 10:00 IST),
-  the download buttons unlock automatically.
+You can safely leave this folder empty or remove it.

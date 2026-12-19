@@ -32,9 +32,9 @@ js/main.js        ← countdown, preloader, reveals, parallax, buttons
 js/analytics.js   ← PostHog setup + scroll-depth tracking
 serve.mjs         ← tiny static server (optional)
 qa-check.mjs      ← verifies every asset reference resolves
-assets/img/       ← handcrafted SVG artworks (locations, characters, icon, spares)
-assets/img/shots/ ← ⭐ YOUR 14 REAL SCREENSHOTS (w01–w14, optimized JPGs + CREDITS map)
-assets/apk/       ← ⬅️ PUT YOUR APK HERE (see README.txt inside)
+assets/img/       ← handcrafted SVG artworks (characters, icon, spares)
+assets/img/shots/ ← ⭐ NEW APP SCREENSHOTS (app01–app07 + legacy w01–w14, CREDITS map)
+assets/apk/       ← legacy sideload folder (the site now launches via Google Play)
 ```
 
 ## ✏️ The 3 things to update before launch
@@ -43,14 +43,14 @@ Open **`js/main.js`** — everything lives in the `CONFIG` block at the top:
 
 | # | Field         | What to put                                                                 |
 |---|---------------|-----------------------------------------------------------------------------|
-| 1 | `apkUrl`      | Default points to `assets/apk/gta-bhauti-v1.0.apk` — or paste a Drive/Mega link |
+| 1 | `playStoreUrl`| Paste the Google Play Store link when published. Leave `""` to show “link coming soon” |
 | 2 | `trailerUrl`  | Leave `""` for the mystery toast, or paste a YouTube link when the trailer drops |
-| 3 | `launchISO`   | Launch moment (currently `2026-12-25T10:00:00+05:30`). Countdown everywhere follows this |
+| 3 | `launchISO`   | Launch moment (currently `2026-12-21T10:00:00+05:30`). Countdown everywhere follows this |
 
-**Screenshots:** already live — your 14 captures from `game ss/` were optimized
-and wired into the hero slideshow, gallery (with lightbox) and trailer poster.
-`assets/img/shots/CREDITS.txt` maps each `w01–w14` filename back to your
-original PNG. To re-order the gallery, reshuffle the `<figure class="shot">`
+**Screenshots:** the 7 new app captures (`app01–app07`) are optimized and wired
+into the hero slideshow, matching location rows, gallery (with lightbox),
+interlude and trailer poster. `assets/img/shots/CREDITS.txt` maps each filename
+back to its source. To re-order the gallery, reshuffle the `<figure class="shot">`
 blocks in `index.html`.
 
 **App icon:** the icon doubles as favicon + social card seed. Replace
@@ -61,9 +61,10 @@ when your real icon exists.
 
 - **Live countdown** (hero tiles, navbar T-minus, download card) — all synced
   to `launchISO`, IST-aware.
-- **Auto-unlock**: when the clock strikes launch, every APK button flips to
-  *DOWNLOAD NOW* and actually downloads. No redeploy needed — just refresh.
-- Locked before launch → playful toast. Trailer button behaves likewise.
+- **Auto-unlock**: when the clock strikes launch, every *Launch Game* button
+  opens the Play Store URL from `CONFIG.playStoreUrl`. No redeploy needed — just refresh.
+- Before launch → playful locked toast. If the Play Store URL is still empty after
+  launch, the button shows a “link coming soon” toast instead. Trailer button behaves likewise.
 - Works offline except fonts (falls back to system stacks).
 - No names, roll numbers, contacts or college credentials are collected. PostHog analytics is enabled for anonymous visitor/event tracking (see below).
 
@@ -84,7 +85,7 @@ Events tracked automatically:
 - `section_viewed`
 - `scroll_depth` (25 / 50 / 75 / 100%)
 - `nav_clicked`
-- `apk_download_clicked` and `apk_download_started`
+- `launch_game_clicked`, `launch_game_started`, and `launch_game_link_missing`
 - `trailer_clicked`
 - `share_clicked`, `share_completed`, `share_failed`
 - `screenshot_opened`
@@ -110,7 +111,7 @@ PostHog automatically attaches these properties to every event, so no extra cust
 | `$screen_width` / `$viewport_width` | Screen and viewport size |
 | `$current_url` / `$referrer` / `$utm_*` | Landing page and campaign source |
 
-Because this is a single-page static website, `client_platform` is always `web`. `$device_type: Mobile` means **mobile web browser**, not the Android APK. To track APK users separately, add the PostHog Android SDK inside the game itself.
+Because this is a single-page static website, `client_platform` is always `web`. `$device_type: Mobile` means **mobile web browser**, not the Android game. To track game users separately, add the PostHog Android SDK inside the game itself.
 
 #### In the PostHog UI
 

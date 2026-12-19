@@ -137,7 +137,7 @@ body::after {
   font-family: var(--font-mono); font-size: .58rem; font-weight: 600;
   letter-spacing: .28em; opacity: .85;
 }
-.btn.apk-ready .btn-lock { display: none; }
+.btn.launch-ready .btn-lock { display: none; }
 
 /* ============================================================
    PRELOADER

@@ -1,4 +1,14 @@
-﻿w01.jpg	Screenshot 2026-12-17 215221.png.Name	1481x905	->1481x905t177KB
+﻿NEW APP SCREENSHOTS (active on site — from WhatsApp 2026-12-19)
+app01.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (5).jpeg	1477x905	->1473x905	228KB	Main Gate
+app02.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM.jpeg	1477x901	->1477x901	209KB	Campus Road
+app03.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (3).jpeg	1475x907	->1475x907	224KB	Cafe 2004
+app04.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (1).jpeg	1477x908	->1477x908	214KB	Court Side
+app05.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (2).jpeg	1477x907	->1477x907	147KB	BIT Block
+app06.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (4).jpeg	1472x906	->1472x906	219KB	CHE WEST
+app07.jpg	WhatsApp Image 2026-12-19 at 9.02.33 PM (6).jpeg	1476x907	->1476x907	156KB	Late For Class
+
+LEGACY SCREENSHOTS (kept in folder, not currently referenced by index.html)
+w01.jpg	Screenshot 2026-12-17 215221.png.Name	1481x905	->1481x905t177KB
 w02.jpg	Screenshot 2026-12-17 215320.png.Name	1487x907	->1487x907t290KB
 w03.jpg	Screenshot 2026-12-17 215333.png.Name	1476x920	->1476x920t176KB
 w04.jpg	Screenshot 2026-12-17 215344.png.Name	1481x901	->1481x901t163KB

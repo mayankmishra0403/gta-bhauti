@@ -8,17 +8,17 @@
    ════════════════════════════════════════════════════════════ */
 const CONFIG = {
 
-  /* 1️⃣ WHERE YOUR APK WILL LIVE:
-        Option A (recommended): drop the file in  assets/apk/  and keep this as-is.
-        Option B (external link): paste a Google Drive / Mega / host link here.  */
-  apkUrl: "assets/apk/gta-bhauti-v1.0.apk",
+  /* 1️⃣ GOOGLE PLAY STORE LINK:
+        Paste your Play Store URL here when the game is published.
+        Leave "" to show a "link coming soon" toast.                          */
+  playStoreUrl: "",
 
   /* 2️⃣ TRAILER LINK — leave "" to keep the teaser toast.
         Paste a YouTube link (watch or shorts) when the trailer drops:           */
   trailerUrl: "",
 
   /* 3️⃣ LAUNCH MOMENT (ISO, IST). Countdown everywhere syncs to this.         */
-  launchISO: "2026-12-25T10:00:00+05:30",
+  launchISO: "2026-12-21T10:00:00+05:30",
 };
 
 /* ── derived flags ─────────────────────────────────────────── */
@@ -55,16 +55,14 @@ const cd = {
   nav: $("#navTimer"), compact: $("#cdCompact"), head: $(".cd-head"),
 };
 const UNLOCKS = {
-  apkBtns: $$(".js-apk-btn"),
+  launchBtns: $$(".js-launch-btn"),
   trailerBtns: $$(".js-trailer-btn"),
 };
-const APK_TOAST_FALLBACK = "🔒 APK unlocks on 25.12.2026 sharp. Patience, legend.";
+const LAUNCH_TOAST_FALLBACK = "🔒 Game unlocks on 21.12.2026 sharp. Patience, legend.";
 
 function unlockUI() {
-  UNLOCKS.apkBtns.forEach(b => {
-    b.classList.add("apk-ready");
-    const lab = b.querySelector(".btn-label");
-    if (lab) lab.textContent = "DOWNLOAD NOW";
+  UNLOCKS.launchBtns.forEach(b => {
+    b.classList.add("launch-ready");
     b.removeAttribute("data-toast");
   });
   UNLOCKS.trailerBtns.forEach(b => b.removeAttribute("data-toast"));
@@ -103,23 +101,30 @@ const countInterval = setInterval(tick, 1000);
 tick();
 
 /* ============================================================
-   APK + TRAILER BUTTON BEHAVIOUR
+   LAUNCH GAME + TRAILER BUTTON BEHAVIOUR
    ============================================================ */
-$$(".js-apk-btn").forEach(btn => {
+$$(".js-launch-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const unlocked = isUnlocked();
-    track("apk_download_clicked", {
+    const playStoreUrl = CONFIG.playStoreUrl.trim();
+    const placement = btn.closest("#download") ? "download_section" : "hero";
+
+    track("launch_game_clicked", {
       unlocked,
-      placement: btn.closest("#download") ? "download_section" : "hero",
+      has_play_store_url: Boolean(playStoreUrl),
+      placement,
     });
 
-    if (!unlocked) { toast(btn.dataset.toast || APK_TOAST_FALLBACK); return; }
-    toast("🚀 Grabbing the APK… hang tight!");
-    track("apk_download_started", { file: CONFIG.apkUrl });
-    const a = document.createElement("a");
-    a.href = CONFIG.apkUrl;
-    a.download = "";
-    document.body.appendChild(a); a.click(); a.remove();
+    if (!unlocked) { toast(btn.dataset.toast || LAUNCH_TOAST_FALLBACK); return; }
+
+    if (!playStoreUrl) {
+      track("launch_game_link_missing", { placement });
+      toast("🚀 Play Store link coming soon. Stay tuned!");
+      return;
+    }
+
+    track("launch_game_started", { url: playStoreUrl });
+    window.open(playStoreUrl, "_blank", "noopener");
   });
 });
 
@@ -134,7 +139,7 @@ $$(".js-trailer-btn").forEach(btn => {
     if (CONFIG.trailerUrl) { window.open(CONFIG.trailerUrl, "_blank", "noopener"); return; }
     toast(isUnlocked()
       ? "🎬 No trailer yet — the studio sleeps between semesters."
-      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 24, sharp."));
+      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 20, sharp."));
   });
 });
 
