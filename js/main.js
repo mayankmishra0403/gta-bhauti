@@ -423,44 +423,6 @@ function raf() {
 requestAnimationFrame(raf);
 
 /* ============================================================
-   HERO SLIDESHOW — Ken Burns crossfade of real gameplay frames
-   ============================================================ */
-(function heroSlides() {
-  const stack = $(".hs-stack");
-  if (!stack) return;
-  const slides = $$(".hs-slide", stack);
-  if (!slides.length) return;
-
-  const dotsBox = document.createElement("div");
-  dotsBox.className = "hs-nav";
-  const dots = slides.map((_, i) => {
-    const d = document.createElement("button");
-    d.className = "hs-dot" + (i === 0 ? " on" : "");
-    d.setAttribute("aria-label", "Show gameplay frame " + (i + 1));
-    d.addEventListener("click", () => { go(i); restart(); });
-    dotsBox.appendChild(d);
-    return d;
-  });
-  stack.parentElement.appendChild(dotsBox);
-
-  let idx = 0, timer = null;
-  function go(n) {
-    slides[idx]?.classList.remove("is-active");
-    dots[idx]?.classList.remove("on");
-    idx = ((n % slides.length) + slides.length) % slides.length;
-    slides[idx].classList.add("is-active");
-    dots[idx].classList.add("on");
-  }
-  function restart() {
-    if (timer) clearInterval(timer);
-    if (!REDUCED && slides.length > 1)
-      timer = setInterval(() => go(idx + 1), 6800);
-  }
-  slides.forEach((s, i) => { if (i) s.classList.add("kb-alt"); }); // alternate pan
-  go(0); restart();
-})();
-
-/* ============================================================
    SCREENSHOT LIGHTBOX
    ============================================================ */
 (function lightboxInit() {

@@ -48,10 +48,10 @@ Open **`js/main.js`** — everything lives in the `CONFIG` block at the top:
 | 3 | `launchISO`   | Launch moment (currently `2026-12-21T10:00:00+05:30`). Countdown everywhere follows this |
 
 **Screenshots:** the 7 new app captures (`app01–app07`) are optimized and wired
-into the hero slideshow, matching location rows, gallery (with lightbox),
-interlude and trailer poster. `assets/img/shots/CREDITS.txt` maps each filename
-back to its source. To re-order the gallery, reshuffle the `<figure class="shot">`
-blocks in `index.html`.
+into the fixed hero background (`app01`, Main Gate), matching location rows,
+gallery (with lightbox), interlude and trailer poster.
+`assets/img/shots/CREDITS.txt` maps each filename back to its source. To
+re-order the gallery, reshuffle the `<figure class="shot">` blocks in `index.html`.
 
 **App icon:** the icon doubles as favicon + social card seed. Replace
 `assets/img/icon.svg` (or add `icon.png` and update the two references)
