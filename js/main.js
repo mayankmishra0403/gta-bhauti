@@ -17,13 +17,15 @@ const CONFIG = {
         Paste a YouTube link (watch or shorts) when the trailer drops:           */
   trailerUrl: "",
 
-  /* 3️⃣ LAUNCH MOMENT (ISO, IST). Countdown everywhere syncs to this.         */
-  launchISO: "2026-12-21T10:00:00+05:30",
+  /* 3️⃣ LAUNCH MOMENT (ISO, IST). Countdown everywhere syncs to this.
+        Leave "" to show the funny "exams ke baad" mode (no date).             */
+  launchISO: "",
 };
 
 /* ── derived flags ─────────────────────────────────────────── */
-const LAUNCH_MS   = new Date(CONFIG.launchISO).getTime();
-const isUnlocked  = () => Date.now() >= LAUNCH_MS;
+const LAUNCH_MS   = CONFIG.launchISO ? new Date(CONFIG.launchISO).getTime() : NaN;
+const hasLaunchDate = Number.isFinite(LAUNCH_MS);
+const isUnlocked  = () => hasLaunchDate && Date.now() >= LAUNCH_MS;
 
 /* ── tiny helpers ──────────────────────────────────────────── */
 const $  = (s, c = document) => c.querySelector(s);
@@ -58,7 +60,7 @@ const UNLOCKS = {
   launchBtns: $$(".js-launch-btn"),
   trailerBtns: $$(".js-trailer-btn"),
 };
-const LAUNCH_TOAST_FALLBACK = "🔒 Game unlocks on 21.12.2026 sharp. Patience, legend.";
+const LAUNCH_TOAST_FALLBACK = "🔒 Pehle exams khatam karo, phir GTA BHAUTI. Launch date exam ke baad hi milegi (syllabus pe depend karta hai).";
 
 function unlockUI() {
   UNLOCKS.launchBtns.forEach(b => {
@@ -70,6 +72,18 @@ function unlockUI() {
 }
 
 function tick() {
+  if (!hasLaunchDate) {
+    if (cd.d) cd.d.textContent = "??";
+    if (cd.h) cd.h.textContent = "??";
+    if (cd.m) cd.m.textContent = "??";
+    if (cd.s) cd.s.textContent = "??";
+    if (cd.nav) cd.nav.textContent = "EXAMS KE BAAD";
+    if (cd.compact) cd.compact.textContent = "JAB EXAMS KHATAM, TAB GAME SHURU";
+    if (cd.head) cd.head.innerHTML = 'LAUNCHING: <span class="grad-text">SEEDHA EXAMS KE BAAD</span> <span style="opacity:.75;font-size:.85em">(DATE POOCHNA MANA HAI)</span>';
+    clearInterval(countInterval);
+    return;
+  }
+
   const diff = LAUNCH_MS - Date.now();
 
   if (diff <= 0) {

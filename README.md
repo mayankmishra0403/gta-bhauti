@@ -45,7 +45,7 @@ Open **`js/main.js`** — everything lives in the `CONFIG` block at the top:
 |---|---------------|-----------------------------------------------------------------------------|
 | 1 | `playStoreUrl`| Paste the Google Play Store link when published. Leave `""` to show “link coming soon” |
 | 2 | `trailerUrl`  | Leave `""` for the mystery toast, or paste a YouTube link when the trailer drops |
-| 3 | `launchISO`   | Launch moment (currently `2026-12-21T10:00:00+05:30`). Countdown everywhere follows this |
+| 3 | `launchISO`   | Launch moment (leave empty for "exams ke baad" mode, or set an ISO date). Countdown everywhere follows this |
 
 **Screenshots:** the 7 new app captures (`app01–app07`) are optimized and wired
 into the fixed hero background (`app01`, Main Gate), matching location rows,
