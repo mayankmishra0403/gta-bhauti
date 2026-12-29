@@ -3,79 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>document.documentElement.classList.add("js");</script>
 
-  <!-- ============================================================
-       GTA BHAUTI — GRAND THEFT ATTENDANCE (strictly unofficial student project)
-       ------------------------------------------------------------
+  <title>GTA BHAUTI — Grand Theft Attendance | Open-World Campus Game & Student Tools</title>
+  <meta name="description" content="GTA BHAUTI: Grand Theft Attendance is an independent, student-made open-world campus adventure set in Bhauti, Kanpur. Explore gameplay mechanics, the campus map, survival guides and our free Attendance Calculator." />
+  <link rel="canonical" href="https://gtabhauti.xyz/" />
+  <meta name="theme-color" content="#07040f" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg" />
+  <link rel="preload" as="image" href="/assets/img/shots/app01.jpg" />
 
->>>>>>> YOUR QUICK-EDIT CHECKLIST <<<<<<<
-       1. Trailer link   -> js/main.js  -> CONFIG.trailerUrl
-       2. Play Store link -> js/main.js  -> CONFIG.playStoreUrl
-          (leave "" until the game is published)
-       3. Screenshots    -> DONE: new app captures app01–app07 power the hero,
-                            location rows, gallery, interlude & trailer poster
-       4. Launch date    -> js/main.js  -> CONFIG.launchISO
-       ============================================================ -->
-
-  <title>GTA BHAUTI — Grand Theft Attendance | Student-Made Campus Adventure</title>
-  <meta name="description" content="GTA BHAUTI: Grand Theft Attendance — a strictly unofficial, seriously funny open-world campus adventure set in Bhauti, Kanpur. 90% attendance. Zero excuses. Launching seedha exams ke baad on Android." />
-  <meta name="theme-color" content="#0b0616" />
-  <link rel="icon" type="image/png" href="assets/img/icon.svg" />
-  <link rel="preload" as="image" href="assets/img/shots/app01.jpg" />
-
-  <!-- Social sharing (update og:url after you get a domain) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GTA BHAUTI — GRAND THEFT ATTENDANCE" />
-  <meta property="og:description" content="90% attendance. 100% fun. Zero excuses. A strictly unofficial student-made campus adventure set in Bhauti, Kanpur. Launching seedha exams ke baad. Date mat poochho." />
-  <meta property="og:image" content="assets/img/shots/app01.jpg" />
+  <meta property="og:site_name" content="GTA BHAUTI" />
+  <meta property="og:url" content="https://gtabhauti.xyz/" />
+  <meta property="og:title" content="GTA BHAUTI — Grand Theft Attendance" />
+  <meta property="og:description" content="90% attendance. 100% fun. Explore an 80-acre open-world campus in Bhauti, Kanpur — gameplay guides, district field notes, development diary and a free Attendance Calculator." />
+  <meta property="og:image" content="https://gtabhauti.xyz/assets/img/shots/app01.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 
   <!-- Google AdSense site verification (gtabhauti.xyz) -->
   <meta name="google-adsense-account" content="ca-pub-1998225615122641" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1998225615122641"
      crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://gtabhauti.xyz/#organization",
+        "name": "GTA BHAUTI Development Team",
+        "url": "https://gtabhauti.xyz/",
+        "logo": "https://gtabhauti.xyz/assets/img/icon.svg",
+        "description": "Independent student game development team building GTA BHAUTI: Grand Theft Attendance in Bhauti, Kanpur.",
+        "email": "gtabhauti@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "gtabhauti@gmail.com",
+          "url": "https://gtabhauti.xyz/contact",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gtabhauti.xyz/#website",
+        "url": "https://gtabhauti.xyz/",
+        "name": "GTA BHAUTI — Grand Theft Attendance",
+        "publisher": { "@id": "https://gtabhauti.xyz/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "GTA BHAUTI: Grand Theft Attendance",
+        "alternateName": "GTA Bhauti",
+        "url": "https://gtabhauti.xyz/",
+        "description": "A strictly unofficial, student-made open-world campus adventure set in Bhauti, Kanpur, where players balance roll-call quests, canteen economics, hostel survival and exam prep across six campus districts.",
+        "genre": ["Open World", "Adventure", "Life Simulation", "Comedy"],
+        "gamePlatform": ["Android"],
+        "operatingSystem": "Android 8.0 or later",
+        "applicationCategory": "GameApplication",
+        "isAccessibleForFree": true,
+        "playMode": "SinglePlayer",
+        "author": { "@id": "https://gtabhauti.xyz/#organization" },
+        "image": [
+          "https://gtabhauti.xyz/assets/img/shots/app01.jpg",
+          "https://gtabhauti.xyz/assets/img/shots/app03.jpg",
+          "https://gtabhauti.xyz/assets/img/shots/app05.jpg"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is GTA BHAUTI: Grand Theft Attendance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GTA BHAUTI is an independent, student-made open-world campus adventure set in a fictionalised 80-acre college campus in Bhauti, Kanpur. Instead of crime and car chases, its open-world systems revolve around showing up on time: roll-call quests, attendance streaks, canteen trading, hostel survival and exam-prep boss fights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is GTA BHAUTI available on Google Play right now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The game is currently in closed testing and under Google Play review, so the public Play Store link is not open yet. Our Development Diary tracks testing progress and store approval, and the Play Store download button on this site will activate automatically once the public listing goes live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this an official college project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. GTA BHAUTI is an independent creative project built by students in their free time. It is not an official college project and is not affiliated with, sponsored by, or endorsed by any educational institution, Rockstar Games, Inc., or Take-Two Interactive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Android version do I need to play GTA BHAUTI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The target minimum requirement is Android 8.0 (Oreo) or newer, with approximately 150 MB of free storage for the launch build. We recommend a device with at least 4 GB of RAM for smooth open-world performance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does GTA BHAUTI cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The game is planned to be free to download and play, with no paid unlock required to access the campus map or story quests. The guides and the Attendance Calculator on this website are also completely free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the free Attendance Calculator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our Attendance Calculator computes your current attendance percentage from classes held and classes attended. It tells you exactly how many consecutive lectures you must attend to recover to your target (90% for game mode, 75% for standard college mode, or a custom target), or how many classes you can safely miss without dropping below it. It also includes a multi-subject table and runs entirely in your browser without storing your numbers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will GTA BHAUTI release publicly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Public launch is planned for after our semester exams — because a small student team should not ship an open-world game in the middle of exam week. We will publish the confirmed date and Google Play link on the Development Diary and this homepage as soon as testing and store review are complete."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact the team or report a bug?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can reach the development team directly by emailing gtabhauti@gmail.com, or by using the message composer on our Contact page. Bug reports with device model, Android version and screenshots are especially welcome during closed testing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
-<body class="is-preloading">
-
-  <!-- ==================== PRELOADER ==================== -->
-  <div id="preloader" aria-hidden="true">
-    <div class="pl-inner">
-      <p class="pl-kicker">STRICTLY UNOFFICIAL · SERIOUSLY FUNNY</p>
-      <h2 class="pl-logo" id="plLogo">GTA&nbsp;BHAUTI</h2>
-      <div class="pl-bar"><span id="plBarFill"></span></div>
-      <p class="pl-status"><span id="plStatusTxt">STARTING THE STRICT-MODE ENGINE…</span>&nbsp;<span id="plPct">0%</span></p>
-      <p class="pl-tip" id="plTip">TIP: THE FIRST LECTURE SETS THE TONE FOR THE DAY. NO EXCUSES.</p>
-    </div>
-  </div>
+<body>
 
   <!-- ==================== NAVBAR ==================== -->
   <header class="site-nav" id="siteNav">
     <div class="nav-inner">
-      <a href="#home" class="brand js-anchor" data-target="#home">
-        <img src="assets/img/icon.svg" alt="" class="brand-icon" />
+      <a href="/" class="brand" aria-label="GTA BHAUTI home">
+        <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
         <span class="brand-txt">GTA<b>BHAUTI</b></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
-        <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
-        <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
-        <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-        <a href="#download" class="js-anchor nav-cta" data-target="#download">LAUNCH</a>
+        <a href="/gameplay">GAMEPLAY</a>
+        <a href="/world">CAMPUS MAP</a>
+        <a href="/guides">GUIDES</a>
+        <a href="/devlog">DEVLOG</a>
+        <a href="/about">ABOUT</a>
+        <a href="/attendance-calculator" class="nav-cta">ATTENDANCE CALCULATOR</a>
       </nav>
 
       <div class="nav-right">
-        <div class="nav-timer" title="Launch = exams ke baad">
-          <span>T-MINUS</span><b id="navTimer">EXAMS KE BAAD</b>
-        </div>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -88,11 +185,14 @@
   <!-- Mobile menu overlay -->
   <div class="mmenu" id="mmenu" aria-hidden="true">
     <nav class="mmenu-links">
-      <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
-      <a href="#bhauti" class="js-anchor" data-target="#bhauti">BHAUTI</a>
-      <a href="#legends" class="js-anchor" data-target="#legends">LEGENDS</a>
-      <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-      <a href="#download" class="js-anchor accent" data-target="#download">COMING SOON</a>
+      <a href="/">HOME</a>
+      <a href="/gameplay">GAMEPLAY</a>
+      <a href="/world">CAMPUS MAP</a>
+      <a href="/guides">GUIDES</a>
+      <a href="/attendance-calculator" class="accent">ATTENDANCE CALCULATOR</a>
+      <a href="/devlog">DEVLOG</a>
+      <a href="/about">ABOUT</a>
+      <a href="/contact">CONTACT</a>
     </nav>
     <p class="mmenu-foot">90% ATTENDANCE. ZERO EXCUSES.</p>
   </div>
@@ -102,13 +202,13 @@
     <!-- ==================== HERO ==================== -->
     <section class="hero" id="home">
       <div class="hero-bg" data-hero-bg>
-        <img class="hero-still" src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with students and guard" fetchpriority="high" />
+        <img class="hero-still" src="/assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with students and security guard — in-engine capture" fetchpriority="high" />
       </div>
       <div class="hero-shade"></div>
       <div class="hero-glow" id="heroGlow"></div>
 
       <div class="hero-content container">
-        <p class="hero-eyebrow" data-reveal>BHAUTI · KANPUR · CAMPUS LIFE</p>
+        <p class="hero-eyebrow" data-reveal>BHAUTI · KANPUR · OPEN-WORLD CAMPUS ADVENTURE</p>
 
         <h1 class="hero-title" id="heroTitle" data-split>GTA BHAUTI</h1>
         <p class="hero-sub" data-reveal>GRAND&nbsp;THEFT&nbsp;ATTENDANCE</p>
@@ -116,26 +216,27 @@
         <p class="hero-tag" data-reveal><span class="grad-text">90% ATTENDANCE. 100% FUN. ZERO EXCUSES.</span></p>
 
         <div class="hero-cta" data-reveal>
-          <button class="btn btn-primary js-launch-btn" data-toast="🔒 Pehle exams khatam karo, phir GTA BHAUTI. Launch? Exams ke baad. Date? Syllabus pe depend karta hai.">
-            <span class="btn-fill"></span><span class="btn-label">COMING SOON</span>
-          </button>
-          <button class="btn btn-ghost js-trailer-btn" data-toast="🎬 Trailer bhi exams ke baad aayega. Pehle padh lo, warna mummy dekh legi.">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            WATCH TRAILER
-          </button>
+          <a class="btn btn-primary" href="/gameplay">
+            <span class="btn-fill"></span><span class="btn-label">EXPLORE GAMEPLAY</span>
+          </a>
+          <a class="btn btn-ghost" href="/attendance-calculator">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg>
+            ATTENDANCE CALCULATOR
+          </a>
         </div>
 
-        <!-- Launch countdown -->
-        <div class="countdown" data-reveal aria-label="Launch countdown">
-          <p class="cd-head">LAUNCHING: <span class="grad-text">SEEDHA EXAMS KE BAAD</span> <span style="opacity:.75;font-size:.85em">(DATE POOCHNA MANA HAI)</span></p>
-          <div class="cd-grid">
-            <div class="cd-cell"><b id="cdDays">??</b><span>DAYS</span></div>
-            <i>:</i>
-            <div class="cd-cell"><b id="cdHours">??</b><span>HOURS</span></div>
-            <i>:</i>
-            <div class="cd-cell"><b id="cdMins">??</b><span>MINS</span></div>
-            <i>:</i>
-            <div class="cd-cell"><b id="cdSecs">??</b><span>SECS</span></div>
+        <div class="status-strip" data-reveal aria-label="Project status">
+          <div class="status-cell">
+            <span>Current Phase</span>
+            <b><em>Closed Testing</em> · Play Review</b>
+          </div>
+          <div class="status-cell">
+            <span>Public Launch</span>
+            <b>After Semester Exams (TBA)</b>
+          </div>
+          <div class="status-cell">
+            <span>Platform &amp; Price</span>
+            <b>Android 8.0+ · Free</b>
           </div>
         </div>
       </div>
@@ -143,7 +244,7 @@
       <div class="hero-foot">
         <span class="hf-meta">OPEN WORLD · ANDROID · FREE</span>
         <span class="hf-scroll">SCROLL TO ENTER BHAUTI<span class="hf-line"></span></span>
-        <span class="hf-meta">UNOFFICIAL STUDENT PROJECT</span>
+        <span class="hf-meta">INDEPENDENT STUDENT PROJECT</span>
       </div>
     </section>
 
@@ -163,39 +264,48 @@
         <div class="about-grid">
           <div class="about-lede" data-reveal>
             <p class="lede-big">
-              Bhauti, Kanpur. <b>80 acres.</b> Eight lectures a day. One rule:
-              <em>be on time, no excuses.</em>
+              Bhauti, Kanpur. <b>80 acres.</b> Eight lectures a day. One golden rule:
+              <em>keep your attendance above 90% and your excuses at zero.</em>
             </p>
             <p>
-              A strictly unofficial open-world campus adventure where every corner
-              has a story, the canteen is the favourite hangout, and friends make even
-              the 8 AM lecture worth showing up for. Every morning, students walk through
-              the main gate ready to learn, build and belong. You're one of them.
+              GTA BHAUTI — Grand Theft Attendance — flips the open-world formula on its head.
+              Instead of racing cops across a city skyline, you are racing the morning bell across an
+              80-acre campus. Every district has its own rhythm, shortcuts and characters, the canteen is the
+              social and economic heart of the map, and your squad is only ever one lecture late for glory.
             </p>
             <p>
-              Explore every block. Join clubs and teams. Help classmates crack tough
-              subjects. Master the Maggi economy. And whatever happens…
-              <b>keep your attendance above 90% and your excuses at zero.</b>
+              A typical in-game day loops through six connected systems: answer the <b>roll-call</b> before the
+              register closes, protect your <b>attendance streak</b>, explore campus with a legitimate <b>gate pass</b>,
+              trade and budget in the <b>canteen economy</b>, survive surprise <b>hostel inspections</b>, and build a study
+              squad strong enough to clear the <b>Exam Prep Boss Fight</b> at the end of the semester.
+            </p>
+            <p>
+              The result is a light-hearted campus life simulator with open-world exploration, time-management
+              strategy and distinctly Kanpur humour — designed for Android players who know the feeling of checking
+              their attendance percentage at 10:59 PM.
+            </p>
+            <p class="inline-cta-row">
+              <a class="btn btn-ghost btn-sm" href="/gameplay">Read the Gameplay Mechanics Guide →</a>
             </p>
           </div>
 
           <!-- Campus stat counters -->
           <div class="stats-grid">
             <div class="stat" data-reveal>
-              <b><span class="grad-text" data-count="90" data-suffix="%">0%</span></b>
-              <span>MINIMUM ATTENDANCE<br />NO EXCUSES</span>
+              <b><span class="grad-text" data-count="90" data-suffix="%">90%</span></b>
+              <span>MINIMUM ATTENDANCE TARGET<br />STAR STUDENT PERKS</span>
             </div>
             <div class="stat" data-reveal>
-              <b><span class="grad-text" data-count="100" data-suffix="%">0%</span></b>
-              <span>FREE TO PLAY<br />FOREVER. THAT'S FINAL.</span>
+              <b><span class="grad-text" data-count="6" data-pad="2">06</span></b>
+              <span>CONNECTED CAMPUS<br />DISTRICTS TO EXPLORE</span>
             </div>
             <div class="stat" data-reveal>
-              <b><span class="grad-text" data-count="8" data-pad="2">00</span></b>
-              <span>LECTURES<br />EVERY SINGLE DAY</span>
+              <b><span class="grad-text" data-count="8" data-pad="2">08</span></b>
+              <span>LECTURES IN THE<br />DAILY CAMPUS SCHEDULE</span>
             </div>
             <div class="stat" data-reveal>
-              <b><span class="grad-text" data-count="80" data-suffix="-ACRE">0</span></b>
-              <span>FULLY SCOUTABLE<br />OPEN WORLD MAP</span>
+              <b><span class="grad-text" data-count="100" data-suffix="%">100%</span></b>
+              <span>FREE TO PLAY<br />STUDENT PASSION PROJECT</span>
             </div>
           </div>
         </div>
@@ -208,35 +318,70 @@
 
         <div class="feature-grid">
           <article class="f-card" data-reveal>
-            <span class="f-num">01</span>
-            <h4>ROLL-CALL QUEST</h4>
-            <p>Roll-call starts on time — no exceptions. Answer "PRESENT!" in four dialects before the register closes. Perfect attendance chains unlock Star Student perks.</p>
+            <span class="f-num">SYSTEM 01</span>
+            <h4><a href="/gameplay#roll-call">ROLL-CALL QUEST</a></h4>
+            <p>Roll-call starts on time — no exceptions. Reach your seat and answer "PRESENT!" in four dialects before the register closes. Chained perfect calls unlock Star Student perks.</p>
+            <a class="f-card-link" href="/gameplay#roll-call">How it works →</a>
           </article>
           <article class="f-card" data-reveal>
-            <span class="f-num">02</span>
-            <h4>ATTENDANCE STREAK</h4>
-            <p>Show up daily, no excuses. Complete class quests, collect badges and climb the weekly campus leaderboard. The register is watching. Respectfully.</p>
+            <span class="f-num">SYSTEM 02</span>
+            <h4><a href="/gameplay#attendance-streak">ATTENDANCE STREAK</a></h4>
+            <p>Every morning presence builds your streak multiplier. Complete daily class quests, collect badges and climb the weekly campus leaderboard — until one lazy morning resets your momentum.</p>
+            <a class="f-card-link" href="/gameplay#attendance-streak">How it works →</a>
           </article>
           <article class="f-card" data-reveal>
-            <span class="f-num">03</span>
-            <h4>CAMPUS EXPLORER</h4>
-            <p>Collect a legitimate gate pass (yes, paperwork is mandatory), help a friend find the lab, and master every route across campus. Six districts, countless side quests, zero shortcuts.</p>
+            <span class="f-num">SYSTEM 03</span>
+            <h4><a href="/gameplay#explorer">CAMPUS EXPLORER</a></h4>
+            <p>Cross six districts on foot, shuttle or two-wheeler. Securing a legitimate gate pass (paperwork is mandatory, sadly) opens off-campus supply runs and long-range shortcuts.</p>
+            <a class="f-card-link" href="/gameplay#explorer">How it works →</a>
           </article>
           <article class="f-card" data-reveal>
-            <span class="f-num">04</span>
-            <h4>CANTEEN ECONOMY</h4>
-            <p>Trade samosa treats, run the chai counter with friends, and become the Maggi champion of Block C — but only after class. Save the last bite for your squad.</p>
+            <span class="f-num">SYSTEM 04</span>
+            <h4><a href="/gameplay#canteen">CANTEEN ECONOMY</a></h4>
+            <p>Trade samosa treats, run the chai counter with friends and chase the Maggi champion title of Block C — strictly after class hours. Pocket money is finite; appetite is not.</p>
+            <a class="f-card-link" href="/gameplay#canteen">How it works →</a>
           </article>
           <article class="f-card" data-reveal>
-            <span class="f-num">05</span>
-            <h4>HOSTEL HUSTLE</h4>
-            <p>Hostel-life survival: surprise cleanliness inspections, strict pocket-money budgeting and midnight Maggi feasts. Keep your room tidy — the warden has a sixth sense.</p>
+            <span class="f-num">SYSTEM 05</span>
+            <h4><a href="/gameplay#hostel">HOSTEL HUSTLE</a></h4>
+            <p>Balance surprise cleanliness inspections, tight pocket-money budgets and late-night Maggi feasts. Keep your room tidy — the hostel warden has a legendary sixth sense.</p>
+            <a class="f-card-link" href="/gameplay#hostel">How it works →</a>
           </article>
           <article class="f-card" data-reveal>
-            <span class="f-num">06</span>
-            <h4>EXAM PREP BOSS FIGHT</h4>
-            <p>Final form: a full semester of notes, a disciplined study squad and plenty of chai. Revise together, share resources, sleep on time and take on exam week with confidence.</p>
+            <span class="f-num">SYSTEM 06</span>
+            <h4><a href="/gameplay#exam-prep">EXAM PREP BOSS FIGHT</a></h4>
+            <p>The season finale is a three-hour paper, not a street fight. Pool notes, form a disciplined study squad and manage revision blocks to survive end-semester week.</p>
+            <a class="f-card-link" href="/gameplay#exam-prep">How it works →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FREE TOOL BANNER ==================== -->
+    <section class="section" aria-labelledby="tool-heading" style="padding-top:0;">
+      <div class="container">
+        <div class="tool-banner" data-reveal>
+          <div>
+            <p class="sec-kicker">FREE BROWSER TOOL — WORKS RIGHT NOW</p>
+            <h3 id="tool-heading">Don't Just Survive the Game. <span class="grad-text">Master the Math.</span></h3>
+            <p>
+              Before Bhauti opens its gates, use our free <strong>Attendance Calculator</strong> for your real-life lectures
+              (or your next in-game run). Whether you're chasing the game's brutal <strong>90%</strong> standard or the classic
+              college <strong>75%</strong> minimum, it shows your exact position and the fastest way to recover.
+            </p>
+            <p class="inline-cta-row">
+              <a class="btn btn-primary" href="/attendance-calculator"><span class="btn-fill"></span><span class="btn-label">Open Attendance Calculator</span></a>
+              <a class="btn btn-ghost" href="/guides/attendance-math">Read the Math Guide</a>
+            </p>
+          </div>
+          <ul class="tool-list">
+            <li>90% &amp; 75% Presets<small>One-tap game or college target modes</small></li>
+            <li>Safe-Skip Buffer<small>Know exactly how many bunks are safe</small></li>
+            <li>Recovery Streak<small>Exact lectures needed to climb back</small></li>
+            <li>Semester Planner<small>Minimum attendance out of remaining classes</small></li>
+            <li>Subject-by-Subject Table<small>Track up to 12 subjects + aggregate %</small></li>
+            <li>Private by Design<small>Runs in your browser — zero data upload</small></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -246,77 +391,80 @@
       <div class="container">
         <p class="sec-kicker" data-reveal>CHAPTER TWO — THE MAP</p>
         <h2 class="sec-title" data-split>EXPLORE <span class="grad-text">BHAUTI</span></h2>
-        <p class="sec-sub" data-reveal>Six districts. One highway. Infinite consequences.</p>
+        <p class="sec-sub" data-reveal>Six connected districts. One campus highway. Every route is a choice between reaching class on time or grabbing one last cutting chai.</p>
 
         <div class="loc-list">
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">01</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with guard and students" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with guard and students" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>THE MAIN GATE</h3>
-              <p>Where every day begins — morning chai, friendly waves and the familiar walk to class. Late entry? The gate has questions. Boom barrier included, good vibes guaranteed.</p>
-              <div class="loc-tags"><span>WELCOME GATE</span><span>NO LATE ENTRY</span></div>
+              <p>Where every in-game morning begins. Morning chai stalls, arrival crowds and the watchful boom barrier set the day's difficulty. Arrive early and breeze through roll-call prep; roll in late and the security guard has questions.</p>
+              <div class="loc-tags"><span>SPAWN POINT</span><span><a href="/world#main-gate" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">02</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/shots/app05.jpg" alt="BIT academic building at GTA BHAUTI" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/shots/app05.jpg" alt="BIT academic building block in GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>ACADEMIC BLOCK</h3>
-              <p>Glass corridors, cool AC and classrooms full of ideas. Lectures begin sharp on time, so be seated before the bell — the bench doesn't bite, but attendance does.</p>
-              <div class="loc-tags"><span>SPAWN ZONE</span><span>ATTENDANCE WATCH</span></div>
+              <p>Glass corridors, lecture halls and the busiest corridors on campus between periods. Lectures begin sharp on the hour, which makes corridor navigation and staircase timing a genuine skill on eight-lecture days.</p>
+              <div class="loc-tags"><span>CORE QUEST ZONE</span><span><a href="/world#academic-block" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">03</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/shots/app03.jpg" alt="Cafe 2004 outdoor seating at GTA BHAUTI" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/shots/app03.jpg" alt="Cafe 2004 outdoor seating area at GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
-              <h3>THE CANTEEN</h3>
-              <p>Neutral territory where samosa debates run hotter than cutting chai. There's always room for one more friend at the table. Fine print: chai breaks are earned, not borrowed.</p>
-              <div class="loc-tags"><span>SAFE HOUSE</span><span>EARNED BREAKS</span></div>
+              <h3>THE CANTEEN &amp; CAFE 2004</h3>
+              <p>The campus trading floor disguised as a food court. Samosa prices, chai counter queues and Maggi supply runs all revolve around break windows. Neutral ground for NPC diplomacy — as long as you pay your bill.</p>
+              <div class="loc-tags"><span>TRADING HUB</span><span><a href="/world#canteen" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">04</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-hostel.svg" alt="Hostel block at blue hour" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/loc-hostel.svg" alt="Hostel block illustration at blue hour for GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>HOSTEL J-BLOCK</h3>
-              <p>Laundry lines, midnight Maggi and endless conversations about life, exams and everything in between. Home, technically. Lights-out is a suggestion — the warden disagrees.</p>
-              <div class="loc-tags"><span>BASE CAMP</span><span>TIDINESS CHECK</span></div>
+              <p>Your home base between days. Restore energy, manage laundry and room tidiness, trade notes with roommates and decide whether that midnight Maggi session is worth risking a 7:40 AM wake-up call.</p>
+              <div class="loc-tags"><span>SAFE HOUSE</span><span><a href="/world#hostel" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">05</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/shots/app04.jpg" alt="Basketball court and snack stall at GTA BHAUTI" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/shots/app04.jpg" alt="Basketball court and snack stall in GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
-              <h3>SPORTS GROUND</h3>
-              <p>Eighty metres from the hostel. Every cheer echoes across campus — bring your loudest game-day energy. Attendance at the ground is optional; enthusiasm is mandatory.</p>
-              <div class="loc-tags"><span>GAME DAY</span><span>ENTHUSIASM MANDATORY</span></div>
+              <h3>SPORTS GROUND &amp; COURT SIDE</h3>
+              <p>Eighty metres from the hostel buzz, the basketball court and snack stall form the campus's social arena. Club tryouts, side-quest encounters and squad hangouts all happen courtside once lectures wrap up.</p>
+              <div class="loc-tags"><span>CLUB QUESTS</span><span><a href="/world#sports-ground" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
 
           <article class="loc-row" data-reveal>
             <span class="loc-index" aria-hidden="true">06</span>
-            <figure class="loc-media" data-parallax><img src="assets/img/loc-park.svg" alt="Two-wheeler parking in the rain" loading="lazy" /></figure>
+            <figure class="loc-media" data-parallax><img src="/assets/img/loc-park.svg" alt="Two-wheeler parking in the rain illustration for GTA BHAUTI" loading="lazy" /></figure>
             <div class="loc-info">
               <h3>TWO-WHEELER PARKING</h3>
-              <p>A traffic jam of one thousand Activas. Nobody walks here. Everybody honks. Rain or shine, the symphony continues. Helmets on, rules first.</p>
-              <div class="loc-tags"><span>TRANSIT HUB</span><span>HELMET CHECK</span></div>
+              <p>A glorious traffic jam of scooters, Activas and bus queues. Finding your ride in the rain while the first bell rings is a mini-puzzle in itself. Park smart in the morning and thank yourself at lunch.</p>
+              <div class="loc-tags"><span>MOBILITY HUB</span><span><a href="/world#parking" style="color:inherit">DISTRICT GUIDE →</a></span></div>
             </div>
           </article>
         </div>
+
+        <p class="inline-cta-row" data-reveal>
+          <a class="btn btn-ghost" href="/world">Open the Full Campus Map Guide →</a>
+        </p>
       </div>
     </section>
-
 
     <!-- ==================== INTERLUDE ==================== -->
     <section class="interlude" aria-label="From the streets of Bhauti">
       <figure class="loc-media" data-parallax style="position:absolute;inset:0;border:0;border-radius:0;">
-        <img src="assets/img/shots/app06.jpg" alt="GTA BHAUTI CHE WEST campus block and crosswalk" loading="lazy" />
+        <img src="/assets/img/shots/app06.jpg" alt="GTA BHAUTI CHE West campus block and crosswalk" loading="lazy" />
       </figure>
       <div class="interlude-copy">
         <p>&ldquo;EVERY LEGEND STARTED WITH<br />&lsquo;AAJ SE HAR CLASS TIME PE JAANGA&rsquo;&rdquo;</p>
@@ -329,15 +477,16 @@
       <div class="container">
         <p class="sec-kicker" data-reveal>CHAPTER THREE — THE CREW</p>
         <h2 class="sec-title" data-split>MEET THE <span class="grad-text">LEGENDS</span></h2>
+        <p class="sec-sub" data-reveal>Every campus has two archetypes: the one with a colour-coded timetable, and the one who knows every shortcut to the canteen except the one to class.</p>
 
         <div class="legend-grid">
           <article class="lg-card" data-reveal>
-            <figure class="lg-portrait"><img src="assets/img/char-bunty.svg" alt="Bunty — The Campus Mischief Master" loading="lazy" /></figure>
+            <figure class="lg-portrait"><img src="/assets/img/char-bunty.svg" alt="Bunty — The Campus Mischief Master character portrait" loading="lazy" /></figure>
             <div class="lg-body">
-              <p class="lg-class">ENGINEERING · YEAR 3 · CLUB CAPTAIN · ATTENDANCE: UNDER WATCH</p>
+              <p class="lg-class">ENGINEERING · YEAR 3 · CLUB CAPTAIN</p>
               <h3>BUNTY</h3>
               <p class="lg-role grad-text">THE CAMPUS MISCHIEF MASTER</p>
-              <p class="lg-bio">First to arrive at every event, last to reach class — "strictly by accident," he claims. Knows every corner, every club room and every shortcut to the canteen. The attendance register has issued a formal notice: 90% target, Bunty. Improve, or the 8 AM bench starts missing you.</p>
+              <p class="lg-bio">First to arrive at every fest meeting, last to reach a morning lecture — "strictly by accident," he insists. Bunty knows every corridor shortcut, every club room and every side-quest NPC who owes him a favour. His gameplay role is all high energy and exploration routes, held back by one nemesis: the attendance register, currently sitting at a risky 68%.</p>
               <div class="lg-bars">
                 <div class="bar"><span>ATTENDANCE</span><i><b data-bar="68"></b></i><em>68%</em></div>
                 <div class="bar"><span>ENERGY</span><i><b data-bar="88"></b></i><em>88</em></div>
@@ -348,12 +497,12 @@
           </article>
 
           <article class="lg-card flip" data-reveal>
-            <figure class="lg-portrait"><img src="assets/img/char-babli.svg" alt="Babli — The Attendance Queen" loading="lazy" /></figure>
+            <figure class="lg-portrait"><img src="/assets/img/char-babli.svg" alt="Babli — The Attendance Queen character portrait" loading="lazy" /></figure>
             <div class="lg-body">
-              <p class="lg-class">CSE · YEAR 1 · FACULTY'S FAVOURITE (?)</p>
+              <p class="lg-class">CSE · YEAR 1 · NOTES LEGEND</p>
               <h3>BABLI</h3>
               <p class="lg-role grad-text">THE ATTENDANCE QUEEN</p>
-              <p class="lg-bio">Tops the internals and the club leaderboards simultaneously. Perfect attendance, spotless notes, and always ready to help a batchmate revise — strictly after her own syllabus is done. Her motto: "Marks mein bonus, class mein boss."</p>
+              <p class="lg-bio">Tops internals and club leaderboards at the same time, with a 97% attendance rate that makes the rest of the batch nervous. Babli's strength is preparation: immaculate notes, early arrival routes and a knack for turning exam-prep quests into group victories. If you're sitting next to her, borrow her revision plan — not just her notes.</p>
               <div class="lg-bars">
                 <div class="bar"><span>ATTENDANCE</span><i><b data-bar="97"></b></i><em>97%</em></div>
                 <div class="bar"><span>ENERGY</span><i><b data-bar="88"></b></i><em>88</em></div>
@@ -374,79 +523,155 @@
     <!-- ==================== MEDIA ==================== -->
     <section class="section media" id="media">
       <div class="container">
-        <p class="sec-kicker" data-reveal>CHAPTER FOUR — TRANSMISSIONS</p>
+        <p class="sec-kicker" data-reveal>CHAPTER FOUR — FIELD CAPTURES</p>
         <h2 class="sec-title" data-split>SCREENS FROM <span class="grad-text">THE FIELD</span></h2>
+        <p class="sec-sub" data-reveal>Seven direct captures from our December 2026 campus world build. Tap any screenshot to open the full-size viewer.</p>
 
         <div class="shots-grid">
-          <figure class="shot" data-reveal><img src="assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with guard and students" loading="lazy" /><figcaption>CAPTURE 01 &#183; MAIN GATE</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app02.jpg" alt="GTA BHAUTI campus road with buses" loading="lazy" /><figcaption>CAPTURE 02 &#183; CAMPUS ROAD</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app03.jpg" alt="GTA BHAUTI Cafe 2004 outdoor seating" loading="lazy" /><figcaption>CAPTURE 03 &#183; CAFE 2004</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app04.jpg" alt="GTA BHAUTI basketball court and snack stall" loading="lazy" /><figcaption>CAPTURE 04 &#183; COURT SIDE</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app05.jpg" alt="BIT academic building at GTA BHAUTI" loading="lazy" /><figcaption>CAPTURE 05 &#183; BIT BLOCK</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app06.jpg" alt="GTA BHAUTI CHE WEST campus block and crosswalk" loading="lazy" /><figcaption>CAPTURE 06 &#183; CHE WEST</figcaption></figure>
-          <figure class="shot" data-reveal><img src="assets/img/shots/app07.jpg" alt="GTA BHAUTI student sprinting to class" loading="lazy" /><figcaption>CAPTURE 07 &#183; LATE FOR CLASS</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app01.jpg" alt="GTA BHAUTI main gate with security guard and arriving students" loading="lazy" width="1473" height="905" /><figcaption>CAPTURE 01 · MAIN GATE</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app02.jpg" alt="GTA BHAUTI campus road with college buses and footpaths" loading="lazy" width="1477" height="901" /><figcaption>CAPTURE 02 · CAMPUS ROAD</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app03.jpg" alt="Cafe 2004 outdoor seating and tables in GTA BHAUTI" loading="lazy" width="1475" height="907" /><figcaption>CAPTURE 03 · CAFE 2004</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app04.jpg" alt="Basketball court and snack stall in GTA BHAUTI" loading="lazy" width="1477" height="908" /><figcaption>CAPTURE 04 · COURT SIDE</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app05.jpg" alt="Academic BIT block facade in GTA BHAUTI" loading="lazy" width="1477" height="907" /><figcaption>CAPTURE 05 · BIT BLOCK</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app06.jpg" alt="CHE West block and pedestrian crosswalk in GTA BHAUTI" loading="lazy" width="1472" height="906" /><figcaption>CAPTURE 06 · CHE WEST</figcaption></figure>
+          <figure class="shot" data-reveal><img src="/assets/img/shots/app07.jpg" alt="Student character sprinting across campus toward class in GTA BHAUTI" loading="lazy" width="1476" height="907" /><figcaption>CAPTURE 07 · LATE FOR CLASS</figcaption></figure>
         </div>
 
-        <div class="trailer-wrap" data-reveal>
-          <div class="trailer-frame">
-            <img src="assets/img/shots/app07.jpg" alt="Latest build of GTA BHAUTI — student sprinting to class" class="trailer-poster" loading="lazy" />
-            <button class="trailer-play js-trailer-btn" aria-label="Play trailer"
-                    data-toast="🎬 Trailer drops December 20, sharp. No late entries.">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-          </div>
-          <p class="trailer-cap">LAUNCH TRAILER — PREMIERES DECEMBER 20 SHARP. PUNCTUALITY APPLIES.</p>
+        <div class="callout" data-reveal style="margin-top:2rem;">
+          <p><strong>Where's the trailer?</strong> Our launch trailer is still being edited from gameplay footage, and we didn't want to promise a date we couldn't keep. Instead, follow the <a href="/devlog">Development Diary</a> for real build milestones, or read the <a href="/world">Campus Map Guide</a> to explore each location shown above.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== DOWNLOAD ==================== -->
+    <!-- ==================== GUIDES PREVIEW ==================== -->
+    <section class="section" aria-labelledby="guides-home-heading" style="padding-top:1rem;">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>FIELD MANUAL — ORIGINAL GUIDES</p>
+        <h2 class="sec-title" id="guides-home-heading" data-reveal>CAMPUS SURVIVAL <span class="grad-text">GUIDES</span></h2>
+        <p class="sec-sub" data-reveal>Written and maintained by the student developers building Bhauti — practical strategies for the game's systems and real attendance math you can use today.</p>
+
+        <div class="article-grid">
+          <article class="a-card" data-reveal>
+            <div class="a-card-media"><img src="/assets/img/shots/app07.jpg" alt="Student sprinting to class — beginner's guide to GTA BHAUTI" loading="lazy" /></div>
+            <div class="a-card-body">
+              <div class="a-meta"><span class="tag">Beginners</span><span>29 Dec 2026</span><span>8 min read</span></div>
+              <h3><a href="/guides/beginners-guide">Beginner's Guide: Your First Week on Campus</a></h3>
+              <p>A practical day-by-day plan for your first week in Bhauti — understanding meters, choosing routes, managing money and avoiding the seven mistakes that tank new players' attendance.</p>
+              <a class="a-link" href="/guides/beginners-guide">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="a-card" data-reveal>
+            <div class="a-card-media"><img src="/assets/img/shots/app01.jpg" alt="Main gate attendance check — how the 90 percent rule works" loading="lazy" /></div>
+            <div class="a-card-body">
+              <div class="a-meta"><span class="tag">Mechanics &amp; Math</span><span>29 Dec 2026</span><span>9 min read</span></div>
+              <h3><a href="/guides/attendance-math">The 90% Attendance Rule, Explained With Real Math</a></h3>
+              <p>Why attendance percentages drop faster than they recover, how buffer math actually works, and worked examples you can apply in-game and in real college life.</p>
+              <a class="a-link" href="/guides/attendance-math">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="a-card" data-reveal>
+            <div class="a-card-media"><img src="/assets/img/shots/app03.jpg" alt="Cafe 2004 seating — canteen economy guide" loading="lazy" /></div>
+            <div class="a-card-body">
+              <div class="a-meta"><span class="tag">Economy</span><span>29 Dec 2026</span><span>7 min read</span></div>
+              <h3><a href="/guides/canteen-economy">Canteen Economy Guide: Pocket Money &amp; Smart Trading</a></h3>
+              <p>How currency flows through Bhauti's food stalls, how to time canteen windows around lectures, and how to build budget without giving up your chai.</p>
+              <a class="a-link" href="/guides/canteen-economy">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="a-card" data-reveal>
+            <div class="a-card-media"><img src="/assets/img/loc-hostel.svg" alt="Hostel block illustration — hostel survival guide" loading="lazy" /></div>
+            <div class="a-card-body">
+              <div class="a-meta"><span class="tag">Survival</span><span>29 Dec 2026</span><span>7 min read</span></div>
+              <h3><a href="/guides/hostel-hustle">Hostel Hustle Guide: Inspections &amp; Study Squads</a></h3>
+              <p>Pass surprise cleanliness checks, survive the midnight Maggi temptation loop and build a study squad capable of beating the Exam Prep Boss Fight.</p>
+              <a class="a-link" href="/guides/hostel-hustle">Read the guide →</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="inline-cta-row" data-reveal>
+          <a class="btn btn-ghost" href="/guides">Browse the Complete Guides Hub →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== DEVELOPMENT LOG PREVIEW ==================== -->
+    <section class="section explore" id="updates" aria-labelledby="updates-heading">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>ONGOING DEVELOPMENT — REAL UPDATES</p>
+        <h2 class="sec-title" id="updates-heading" data-reveal>WHAT WE'VE BEEN <span class="grad-text">BUILDING</span></h2>
+        <p class="sec-sub" data-reveal>GTA BHAUTI is actively maintained by a small student team. Here is our recent work log; full notes live in the Development Diary.</p>
+
+        <div class="timeline">
+          <article class="log-entry" data-reveal>
+            <header><time class="log-date" datetime="2026-12-29">29 December 2026</time><span class="pill">Site &amp; Player Tools Update</span></header>
+            <h2>Gameplay Reference, Campus Guides &amp; Attendance Calculator Published</h2>
+            <p>We expanded gtabhauti.xyz from a single launch teaser into a complete project hub: dedicated Gameplay Mechanics and Campus Map guides, four long-form survival guides, a free multi-subject Attendance Calculator, and dedicated About, Contact, Privacy and Terms pages with a working support email.</p>
+          </article>
+
+          <article class="log-entry" data-reveal>
+            <header><time class="log-date" datetime="2026-12-27">27 December 2026</time><span class="pill amber">Roadmap Communication</span></header>
+            <h2>Aligned Public Launch Timing With the Academic Calendar</h2>
+            <p>Removed placeholder calendar dates in favour of an honest release window: after semester exams, with public distribution through Google Play once closed testing and store review conclude.</p>
+          </article>
+
+          <article class="log-entry" data-reveal>
+            <header><time class="log-date" datetime="2026-12-19">19 December 2026</time><span class="pill">World Build Milestone</span></header>
+            <h2>Seven Refreshed Campus Captures &amp; Privacy Policy</h2>
+            <p>Captured and published seven fresh views from the campus world build — Main Gate, Campus Road, Cafe 2004, Court Side, BIT Block, CHE West crosswalk and student sprint traversal — and published the site's full Privacy Policy.</p>
+          </article>
+        </div>
+
+        <p class="inline-cta-row" data-reveal>
+          <a class="btn btn-ghost" href="/devlog">Read the Full Development Diary →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== RELEASE / DOWNLOAD STATUS ==================== -->
     <section class="section download" id="download">
       <div class="dl-glow" aria-hidden="true"></div>
       <div class="container dl-container">
-        <p class="sec-kicker center" data-reveal>FINAL CHAPTER — THE DROP</p>
+        <p class="sec-kicker center" data-reveal>RELEASE STATUS — TRANSPARENT &amp; HONEST</p>
         <h2 class="sec-title center" data-split>ENTER <span class="grad-text">BHAUTI</span></h2>
+        <p class="sec-sub" data-reveal style="max-width:680px;margin-inline:auto;">We are a small student team finishing closed testing and Google Play review. Here is the exact state of the Android release — no fake timers, no broken buttons.</p>
 
         <div class="dl-card" data-reveal>
           <div class="dl-main">
-            <img src="assets/img/icon.svg" alt="" class="dl-icon" />
+            <img src="/assets/img/icon.svg" alt="GTA BHAUTI app icon" class="dl-icon" />
             <div class="dl-id">
               <h3>GTA BHAUTI<small>GRAND THEFT ATTENDANCE</small></h3>
-              <p class="dl-file">Google Play · Coming Soon</p>
+              <p class="dl-file">Google Play · Closed Testing &amp; Review</p>
             </div>
             <ul class="dl-specs">
-              <li><b>VERSION</b><span>1.0 · LAUNCH BUILD</span></li>
-              <li><b>SIZE</b><span>~150 MB (EST.)</span></li>
+              <li><b>BUILD PHASE</b><span>PRE-1.0 CLOSED TESTING</span></li>
+              <li><b>SIZE</b><span>~150 MB (TARGET)</span></li>
               <li><b>REQUIRES</b><span>ANDROID 8.0+</span></li>
-              <li><b>PRICE</b><span>FREE · ₹0 · NO HIDDEN FEES</span></li>
+              <li><b>PRICE</b><span>FREE · ₹0</span></li>
             </ul>
           </div>
 
           <div class="dl-actions">
-            <button class="btn btn-primary btn-xl js-launch-btn" data-toast="🔒 Pehle exams khatam karo, phir GTA BHAUTI. Launch? Exams ke baad. Date? Syllabus pe depend karta hai.">
+            <a class="btn btn-primary btn-xl" href="/devlog" data-store-link data-store-live-label="GET IT ON GOOGLE PLAY">
               <span class="btn-fill"></span>
-              <span class="btn-label">COMING SOON</span>
-              <span class="btn-lock">● PLAY STORE LINK COMING SOON (EXAMS KE BAAD)</span>
-            </button>
-            <p class="dl-micro">BUTTON TABHI LIVE HOGA JAB EXAMS KHATAM HONGE. COUNTDOWN BHI CONFUSED HAI, TUM BHI RAHO.</p>
+              <span class="btn-label" data-store-label>VIEW RELEASE PROGRESS</span>
+            </a>
+            <p class="dl-micro">PLAY STORE BUTTON AUTO-ACTIVATES ON PUBLIC LAUNCH.</p>
 
             <ol class="dl-steps">
-              <li><b>1.</b> Tap Coming Soon.</li>
-              <li><b>2.</b> Install from Google Play.</li>
-              <li><b>3.</b> Open. Welcome to Bhauti. Attendance optional only inside the game.</li>
+              <li><b>1.</b> Follow our <a href="/devlog" style="color:var(--gold);text-decoration:underline;">Development Diary</a> for store-approval updates.</li>
+              <li><b>2.</b> Prepare your device: Android 8.0+ and ~150 MB free space.</li>
+              <li><b>3.</b> Explore the <a href="/guides" style="color:var(--gold);text-decoration:underline;">player guides</a> before your first day on campus.</li>
             </ol>
-          </div>
-
-          <!-- Compact countdown mirror -->
-          <div class="dl-count">
-            <span>GOES LIVE IN</span>
-            <b id="cdCompact">JAB EXAMS KHATAM, TAB GAME SHURU</b>
           </div>
         </div>
 
         <div class="share-row" data-reveal>
-          <p>KNOW A FRIEND WHO'D LOVE THIS?</p>
-          <button class="btn btn-ghost js-share-btn">
+          <p>KNOW A FRIEND WHO'S OBSESSED WITH ATTENDANCE MATH?</p>
+          <button type="button" class="btn btn-ghost js-share-btn">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
             SHARE THIS SITE WITH YOUR SQUAD
           </button>
@@ -462,28 +687,36 @@
 
         <div class="faq-list">
           <details class="faq-item" data-reveal>
+            <summary>What is GTA BHAUTI: Grand Theft Attendance?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>GTA BHAUTI is an independent, student-made open-world campus adventure set in a fictionalised 80-acre college campus in Bhauti, Kanpur. Instead of crime and car chases, its open-world systems revolve around showing up on time: roll-call quests, attendance streaks, canteen trading, hostel survival and exam-prep boss fights.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Is GTA BHAUTI available on Google Play right now?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>The game is currently in closed testing and under Google Play review, so the public Play Store link is not open yet. Our Development Diary tracks testing progress and store approval, and the Play Store download button on this site will activate automatically once the public listing goes live.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
             <summary>Is this an official college project?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Strictly no. GTA BHAUTI is an independent, student-made creative project built for fun in our free time. It is not an official college project and is not affiliated with, sponsored by, or endorsed by any educational institution. That's final — and yes, we mean it.</p></div>
+            <div class="faq-a"><p>No. GTA BHAUTI is an independent creative project built by students in their free time. It is not an official college project and is not affiliated with, sponsored by, or endorsed by any educational institution, Rockstar Games, Inc., or Take-Two Interactive.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>Who made this game?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>A small group of students who love gaming, design and campus life. It's a passion project — made by students, for students — and every character and location in the game is fictional. No, we won't share roll numbers.</p></div>
+            <summary>What Android version do I need to play GTA BHAUTI?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>The target minimum requirement is Android 8.0 (Oreo) or newer, with approximately 150 MB of free storage for the launch build. We recommend a device with at least 4 GB of RAM for smooth open-world performance.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>How much does it cost?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Zero rupees. Forever. It's a free student passion project — no fees, no subscriptions, no hidden charges. Strictly free, and that's non-negotiable.</p></div>
+            <summary>How much does GTA BHAUTI cost?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>The game is planned to be free to download and play, with no paid unlock required to access the campus map or story quests. The guides and the Attendance Calculator on this website are also completely free.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>How do I install the game on Android?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Tap Coming Soon and install it from Google Play once the link is live. Requires Android 8.0 or newer. Follow the steps in the Launch section above — in order, please.</p></div>
+            <summary>How does the free Attendance Calculator work?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Our Attendance Calculator computes your current attendance percentage from classes held and classes attended. It tells you exactly how many consecutive lectures you must attend to recover to your target (90% for game mode, 75% for standard college mode, or a custom target), or how many classes you can safely miss without dropping below it. It also includes a multi-subject table and runs entirely in your browser without storing your numbers.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>Will playing affect my studies?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Not at all — the game is strictly for your free time. Real life comes first: attend your classes, finish your work, then enjoy the game responsibly with your squad. That's an order. A friendly one.</p></div>
+            <summary>When will GTA BHAUTI release publicly?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Public launch is planned for after our semester exams — because a small student team should not ship an open-world game in the middle of exam week. We will publish the confirmed date and Google Play link on the Development Diary and this homepage as soon as testing and store review are complete.</p></div>
           </details>
           <details class="faq-item" data-reveal>
-            <summary>When does it release?<span class="faq-x"></span></summary>
-            <div class="faq-a"><p>Official answer: <strong>exams ke baad.</strong> Official-official answer: <strong>bilkul exams ke baad.</strong> Date mat poochho — syllabus khud ko nahi pata, hum kya batayein. Jaise hi last paper khatam, samjho game ka warmup shuru. 😭</p></div>
+            <summary>How can I contact the team or report a bug?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>You can reach the development team directly by emailing <a href="mailto:gtabhauti@gmail.com" style="color:var(--gold);text-decoration:underline;">gtabhauti@gmail.com</a>, or by using the message composer on our <a href="/contact" style="color:var(--gold);text-decoration:underline;">Contact page</a>. Bug reports with device model, Android version and screenshots are especially welcome during closed testing.</p></div>
           </details>
         </div>
       </div>
@@ -491,37 +724,76 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
+  <footer class="footer site-footer">
     <div class="container">
-      <div class="foot-wordmark" aria-hidden="true">BHAUTI</div>
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a href="/" class="brand" aria-label="GTA BHAUTI home">
+            <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
+            <span class="brand-txt">GTA<b>BHAUTI</b></span>
+          </a>
+          <p>An independent, student-made open-world campus adventure set in Bhauti, Kanpur. Strictly unofficial, seriously funny — built by students, for students.</p>
+        </div>
+        <div class="foot-col">
+          <h3>The Game</h3>
+          <ul>
+            <li><a href="/gameplay">Gameplay Mechanics</a></li>
+            <li><a href="/world">Campus Map &amp; Districts</a></li>
+            <li><a href="/#legends">Meet the Characters</a></li>
+            <li><a href="/#media">Screenshots &amp; Media</a></li>
+            <li><a href="/devlog">Development Diary</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Guides &amp; Tools</h3>
+          <ul>
+            <li><a href="/attendance-calculator">Attendance Calculator</a></li>
+            <li><a href="/guides">All Guides</a></li>
+            <li><a href="/guides/beginners-guide">Beginner's Guide</a></li>
+            <li><a href="/guides/attendance-math">The 90% Rule Explained</a></li>
+            <li><a href="/guides/canteen-economy">Canteen Economy</a></li>
+            <li><a href="/guides/hostel-hustle">Hostel Survival</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Project &amp; Legal</h3>
+          <ul>
+            <li><a href="/about">About the Project</a></li>
+            <li><a href="/contact">Contact &amp; Support</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="foot-row">
-        <nav class="foot-links" aria-label="Footer">
-          <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
-          <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
-          <a href="#download" class="js-anchor" data-target="#download">COMING SOON</a>
-          <a href="#faq" class="js-anchor" data-target="#faq">FAQ</a>
+      <div class="foot-row" style="border-top:0;">
+        <p class="foot-note">MADE WITH ♥ IN BHAUTI, KANPUR · ALL RIGHTS RESERVED © 2026</p>
+        <nav class="foot-links" aria-label="Footer quick links">
+          <a href="/">HOME</a>
+          <a href="/guides">GUIDES</a>
+          <a href="/contact">CONTACT</a>
           <a href="/privacy">PRIVACY</a>
         </nav>
-        <p class="foot-note">MADE WITH ♥ IN BHAUTI · ALL RIGHTS RESERVED © MMXXVI</p>
       </div>
 
       <p class="disclaimer">
-        GTA BHAUTI — Grand Theft Attendance is an unofficial, fan-made student project created solely for creative and humorous purposes.
+        GTA BHAUTI — Grand Theft Attendance is an unofficial, independent student project created for creative and humorous purposes.
         It is not affiliated with, sponsored by, endorsed by, or connected to any educational institution, Rockstar Games, Inc.,
         Take-Two Interactive Software, Inc., or any other company or organisation. "Grand Theft Auto" and all related marks are
         trademarks of their respective owners. All characters, locations, institutes and events depicted are fictional; any resemblance
-        to real persons or places is coincidental. This website does not collect names, roll numbers, attendance records or college
-        credentials, and does not encourage skipping classes or breaking any rules. Play responsibly, attend your classes, and enjoy
-        campus life. No attendance registers were harmed in the making of this website. This disclaimer is strict; the game is not.
+        to specific individuals is coincidental. This website does not collect names, roll numbers, attendance records or college
+        credentials, and does not encourage skipping classes or breaking institutional rules. Attend your classes, play responsibly,
+        and enjoy campus life.
       </p>
     </div>
   </footer>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/analytics.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="/js/analytics.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

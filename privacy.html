@@ -3,46 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>document.documentElement.classList.add("js");</script>
 
-  <title>Privacy Policy — GTA BHAUTI | Grand Theft Attendance</title>
-  <meta name="description" content="Privacy Policy for GTA BHAUTI (gtabhauti.xyz) — an unofficial student-made campus adventure game site. How analytics, cookies and advertising work, and the choices you have." />
-  <meta name="theme-color" content="#0b0616" />
-  <link rel="icon" type="image/png" href="assets/img/icon.svg" />
+  <title>Privacy Policy — GTA BHAUTI: Grand Theft Attendance</title>
+  <meta name="description" content="Privacy Policy for gtabhauti.xyz — what data is and isn't collected, Google AdSense and AdMob ads, PostHog analytics, DNT/GPC opt-out, our local-only Attendance Calculator and how to contact us at gtabhauti@gmail.com." />
+  <link rel="canonical" href="https://gtabhauti.xyz/privacy" />
+  <meta name="theme-color" content="#07040f" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GTA BHAUTI" />
+  <meta property="og:url" content="https://gtabhauti.xyz/privacy" />
+  <meta property="og:title" content="Privacy Policy — GTA BHAUTI" />
+  <meta property="og:description" content="How gtabhauti.xyz handles cookies, advertising, analytics, calculator inputs and contact emails — in plain language." />
+  <meta property="og:image" content="https://gtabhauti.xyz/assets/img/shots/app01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-
-  <!-- Google AdSense -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
   <meta name="google-adsense-account" content="ca-pub-1998225615122641" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1998225615122641"
-     crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — GTA BHAUTI: Grand Theft Attendance",
+    "url": "https://gtabhauti.xyz/privacy",
+    "dateModified": "2026-12-29",
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "GTA BHAUTI", "url": "https://gtabhauti.xyz/" }
+  }
+  </script>
 
   <style>
-    body { line-height: 1.7; }
-    .legal-nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(8, 5, 18, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .legal-nav .nav-inner { justify-content: space-between; }
-    .legal-back {
-      font-size: .68rem; font-weight: 600; letter-spacing: .22em; color: var(--dim);
-      display: inline-flex; align-items: center; gap: .5rem; transition: color .3s;
-    }
-    .legal-back:hover { color: var(--pink); }
-    .legal-hero { padding: clamp(4.5rem, 10vw, 7rem) 0 1.5rem; }
-    .legal-hero .sec-title { font-size: clamp(2.4rem, 7vw, 4.6rem); }
+    .legal-hero { padding: clamp(7rem, 14vw, 10rem) 0 1.5rem; }
+    .legal-hero .page-title { margin-bottom: .6rem; }
     .legal-meta {
-      margin-top: 1rem; font-family: var(--font-mono); font-size: .66rem;
-      letter-spacing: .16em; color: var(--dim);
+      margin-top: 1rem; font-family: var(--font-mono); font-size: .68rem;
+      letter-spacing: .14em; color: var(--dim);
     }
     .legal-wrap { padding-bottom: clamp(3rem, 7vw, 5rem); }
     .legal-intro {
-      margin-top: 1.6rem; max-width: 760px; color: var(--mut); font-size: 1rem;
+      margin-top: 1.2rem; max-width: 780px; color: var(--mut); font-size: 1rem; line-height: 1.75;
     }
-    .legal-grid { display: grid; gap: 1.1rem; margin-top: 2.4rem; }
+    .legal-grid { display: grid; gap: 1.1rem; margin-top: 2.2rem; }
     .legal-card {
       background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
       padding: clamp(1.3rem, 3vw, 1.9rem);
@@ -52,7 +60,7 @@
       font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-bottom: .7rem; line-height: 1.15;
     }
     .legal-card h2 span { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .2em; color: var(--pink); display: block; margin-bottom: .35rem; font-weight: 500; }
-    .legal-card p, .legal-card li { color: var(--mut); font-size: .93rem; }
+    .legal-card p, .legal-card li { color: var(--mut); font-size: .93rem; line-height: 1.75; }
     .legal-card p + p, .legal-card p + ul, .legal-card ul + p { margin-top: .75rem; }
     .legal-card ul { list-style: disc; padding-left: 1.25rem; }
     .legal-card li + li { margin-top: .35rem; }
@@ -62,207 +70,284 @@
     .legal-note {
       margin-top: 1.4rem; padding: 1rem 1.2rem; border-radius: 12px;
       border: 1px solid rgba(255, 209, 102, .28); background: rgba(255, 209, 102, .06);
-      color: var(--mut); font-size: .86rem;
+      color: var(--mut); font-size: .86rem; line-height: 1.65;
     }
   </style>
 </head>
 
 <body>
-  <header class="site-nav nav-solid legal-nav">
-    <div class="nav-inner container">
+
+  <header class="site-nav nav-solid" id="siteNav" data-always-solid="true">
+    <div class="nav-inner">
       <a href="/" class="brand" aria-label="GTA BHAUTI home">
-        <img src="assets/img/icon.svg" alt="" class="brand-icon" />
+        <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
         <span class="brand-txt">GTA<b>BHAUTI</b></span>
       </a>
-      <a href="/" class="legal-back">← BACK TO BHAUTI</a>
-    </div>
-  </header>
-
-  <main class="container legal-hero">
-    <p class="sec-kicker">THE FINE PRINT — STRICTLY SERIOUS, FOR ONCE</p>
-    <h1 class="sec-title">PRIVACY <span class="grad-text">POLICY</span></h1>
-    <p class="legal-meta">LAST UPDATED: 19 DECEMBER 2026 · APPLIES TO gtabhauti.xyz AND www.gtabhauti.xyz</p>
-    <p class="legal-intro">
-      This Privacy Policy explains what information is collected when you visit <strong>GTA BHAUTI — Grand Theft Attendance</strong>
-      at <a href="https://gtabhauti.xyz">gtabhauti.xyz</a> (the "Site"), how it is used, and the choices you have.
-      The Site is an unofficial, student-made fan project. We do not ask for your name, roll number, email address,
-      phone number, college credentials, or any attendance records — and we do not collect them.
-    </p>
-  </main>
-
-  <section class="container legal-wrap">
-    <div class="legal-grid">
-
-      <article class="legal-card">
-        <h2><span>01</span>INFORMATION WE COLLECT</h2>
-        <p><strong>Information you give us:</strong> None. The Site has no accounts, no sign-up, no contact forms and no comment system. We do not ask for or store personal details.</p>
-        <p><strong>Information collected automatically:</strong> Like most websites, our hosting provider and the third-party services described below may automatically receive technical information such as:</p>
-        <ul>
-          <li>IP address and approximate location derived from it (city/region level, not precise GPS);</li>
-          <li>browser type, device type, operating system, language and screen size;</li>
-          <li>referring page, pages or sections viewed, time spent, scroll depth and interactions such as button clicks;</li>
-          <li>dates and times of visits and a randomly generated visitor/session identifier stored in your browser.</li>
-        </ul>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>02</span>ANALYTICS (POSTHOG)</h2>
-        <p>
-          We use <strong>PostHog</strong> (PostHog, Inc., United States) to understand how visitors use the Site and to improve it.
-          PostHog may process the technical information above and store a pseudonymous identifier in cookies/local storage.
-          We track anonymous events such as page views, section views, scroll depth, navigation clicks, trailer/share clicks,
-          screenshot lightbox opens, FAQ opens and download-button clicks (including a browser download event when the launch unlocks).
-        </p>
-        <p>
-          <strong>Session replay:</strong> With your interaction, PostHog may record anonymised session replays of clicks, scrolling,
-          mouse movement and page navigation so we can spot usability problems. We do not ask for personal information on this Site,
-          and session replay is not used to identify you.
-        </p>
-        <p>
-          We do not use analytics to build advertising profiles, and we do not sell analytics data.
-          You can limit this collection by blocking cookies/local storage for this Site, using browser privacy controls,
-          or enabling Global Privacy Control / Do Not Track signals supported by your browser. Note that blocking storage may reset
-          anonymous identifiers.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>03</span>ADVERTISING AND COOKIES (GOOGLE ADSENSE)</h2>
-        <p>
-          We may display advertisements served by <strong>Google AdSense</strong> (Google LLC and its affiliates) to support the Site.
-          Google and its partners use cookies and similar technologies to serve ads based on your prior visits to this and other websites.
-          Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this Site and/or other sites on the Internet.
-        </p>
-        <ul>
-          <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites.</li>
-          <li>Google's advertising cookies (including the DoubleClick cookie) enable Google and its partners to serve ads based on visits to this Site and/or other sites.</li>
-          <li>You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
-          <li>You can opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> (EU/UK).</li>
-          <li>Learn how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>.</li>
-        </ul>
-        <p>
-          Where required by law (for example in the EEA, UK or Switzerland), we rely on your consent for non-essential cookies and personalised advertising.
-          You can withdraw or change your choices at any time through your browser settings or the opt-out links above.
-          We do not knowingly serve personalised ads to children.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>04</span>COOKIES AND LOCAL STORAGE</h2>
-        <p>The Site and its service providers may store the following categories of cookies or local storage:</p>
-        <ul>
-          <li><strong>Strictly necessary:</strong> technical storage needed to load the Site securely and reliably through our hosting provider.</li>
-          <li><strong>Analytics:</strong> PostHog identifiers and event data used to measure anonymous traffic and improve the Site.</li>
-          <li><strong>Advertising:</strong> Google AdSense / third-party advertising cookies used to deliver and measure ads, including personalised ads where permitted.</li>
-        </ul>
-        <p>
-          Most browsers let you refuse or delete cookies and site data through their settings. Disabling cookies/local storage may affect some Site features,
-          such as countdown or analytics preferences. Because there is no single universal standard for "Do Not Track", we honour applicable opt-out mechanisms
-          and the choices described in this Policy.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>05</span>HOW WE USE INFORMATION</h2>
-        <ul>
-          <li>To operate, secure and maintain the Site and deliver its content and downloads;</li>
-          <li>To understand aggregate visitor behaviour (visit counts, popular sections, device types) and fix usability issues;</li>
-          <li>To display and measure advertising where ads are shown;</li>
-          <li>To detect abuse, fraud or technical faults and to comply with legal obligations.</li>
-        </ul>
-        <p>We do not sell your personal information. We do not use your information for college, academic or disciplinary purposes — the Site has no connection to any institution.</p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>06</span>SERVICE PROVIDERS AND SHARING</h2>
-        <p>Information may be processed on our behalf by the providers that make the Site work:</p>
-        <ul>
-          <li><strong>Vercel Inc.</strong> — website hosting and content delivery (server logs, security);</li>
-          <li><strong>PostHog, Inc.</strong> — product analytics and session replay;</li>
-          <li><strong>Google LLC</strong> — advertising (AdSense) and web fonts (Google Fonts, which may receive your IP address when fonts load);</li>
-          <li><strong>Code hosting provider</strong> — source code hosting for the project.</li>
-        </ul>
-        <p>
-          These providers process data under their own privacy policies and, where applicable, data processing agreements.
-          Some providers are based outside your country (for example in the United States), so your information may be transferred
-          internationally using appropriate safeguards such as standard contractual clauses. We may also disclose information if required
-          by law or to protect rights, safety and security.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>07</span>DATA RETENTION</h2>
-        <p>
-          We keep analytics data only for as long as needed for the purposes described above, in line with the retention settings of our providers
-          and applicable law. Server logs are retained by our hosting provider for a limited period for security and troubleshooting.
-          Advertising cookies are retained according to Google's policies.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>08</span>YOUR RIGHTS AND CHOICES</h2>
-        <p>Depending on where you live (for example under GDPR, UK GDPR, or California privacy law), you may have the right to:</p>
-        <ul>
-          <li>request access to or a copy of personal data we hold about you;</li>
-          <li>request correction or deletion of personal data;</li>
-          <li>object to or restrict certain processing, including analytics or advertising processing;</li>
-          <li>withdraw consent where processing is based on consent;</li>
-          <li>opt out of the sale or sharing of personal information (we do not sell personal information);</li>
-          <li>not be discriminated against for exercising your privacy rights.</li>
-        </ul>
-        <p>
-          Because we do not maintain user accounts or collect identifying details, we may not be able to link data to you personally.
-          To make a request or ask a privacy question, reach us through the project's official contact channel. You can also exercise
-          many choices directly through your browser settings and the Google opt-out tools linked above.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>09</span>CHILDREN'S PRIVACY</h2>
-        <p>
-          The Site is a general-audience creative project and is not directed to children under 13 (or the minimum age required in your jurisdiction).
-          We do not knowingly collect personal information from children. If you believe a child has provided personal information to us, please contact us
-          through the project's official contact channel and we will take appropriate steps to delete it.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>10</span>SECURITY AND THIRD-PARTY LINKS</h2>
-        <p>
-          The Site is served over HTTPS and uses reputable providers, but no method of transmission over the Internet is completely secure.
-          We cannot guarantee absolute security. The Site may link to third-party sites or services; we are not responsible
-          for their content or privacy practices, and we encourage you to read their privacy policies.
-        </p>
-      </article>
-
-      <article class="legal-card">
-        <h2><span>11</span>CHANGES TO THIS POLICY</h2>
-        <p>
-          We may update this Privacy Policy from time to time to reflect changes to the Site, our providers, or the law.
-          The revised policy will be posted on this page with a new "Last updated" date. Continued use of the Site after changes
-          means you accept the updated policy.
-        </p>
-        <p class="legal-note">
-          <strong>Strictly unofficial reminder:</strong> GTA BHAUTI — Grand Theft Attendance is an unofficial, fan-made student project.
-          It is not an official college website, does not access any attendance portal or student records, and collects no college credentials.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="foot-row" style="border-top:0;padding-top:0;">
-        <nav class="foot-links" aria-label="Footer">
-          <a href="/">HOME</a>
-          <a href="/#media">MEDIA</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/privacy" aria-current="page">PRIVACY</a>
-        </nav>
-        <p class="foot-note">MADE WITH ♥ IN BHAUTI · ALL RIGHTS RESERVED © MMXXVI</p>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/gameplay">GAMEPLAY</a>
+        <a href="/world">CAMPUS MAP</a>
+        <a href="/guides">GUIDES</a>
+        <a href="/devlog">DEVLOG</a>
+        <a href="/about">ABOUT</a>
+        <a href="/attendance-calculator" class="nav-cta">ATTENDANCE CALCULATOR</a>
+      </nav>
+      <div class="nav-right">
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <nav class="mmenu-links">
+      <a href="/">HOME</a>
+      <a href="/gameplay">GAMEPLAY</a>
+      <a href="/world">CAMPUS MAP</a>
+      <a href="/guides">GUIDES</a>
+      <a href="/attendance-calculator" class="accent">ATTENDANCE CALCULATOR</a>
+      <a href="/devlog">DEVLOG</a>
+      <a href="/about">ABOUT</a>
+      <a href="/contact">CONTACT</a>
+    </nav>
+    <p class="mmenu-foot">90% ATTENDANCE. ZERO EXCUSES.</p>
+  </div>
+
+  <main>
+    <section class="container legal-hero">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom:1.4rem;">
+        <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Privacy Policy</span>
+      </nav>
+      <p class="sec-kicker">NO SURPRISES · PLAIN ENGLISH</p>
+      <h1 class="page-title">Privacy <span class="grad-text">Policy</span></h1>
+      <p class="legal-meta">LAST UPDATED: 29 DECEMBER 2026 · APPLIES TO https://gtabhauti.xyz</p>
+      <p class="legal-intro">
+        This Privacy Policy explains what information is collected when you visit <strong>GTA BHAUTI — Grand Theft Attendance</strong> at
+        <a href="https://gtabhauti.xyz" style="color:var(--gold)">gtabhauti.xyz</a>, how third-party services such as Google AdSense and PostHog use data, and the choices you have.
+        It is maintained by the <strong>GTA BHAUTI Development Team</strong>. You can contact us about any privacy matter at
+        <a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a> or via our <a href="/contact">Contact page</a>.
+      </p>
+    </section>
+
+    <div class="container legal-wrap">
+      <div class="legal-grid">
+
+        <section class="legal-card" id="summary">
+          <h2><span>SECTION 01</span>The Short Version</h2>
+          <ul>
+            <li><strong>We do not require accounts, logins or registration.</strong> You never need to give us your name, roll number, college ID or password to read our guides or use our calculator.</li>
+            <li><strong>Our Attendance Calculator runs 100% in your browser.</strong> The numbers you enter never leave your device and are not saved to cookies or local storage by our code.</li>
+            <li><strong>We do not operate our own database of visitor messages.</strong> Our contact form opens your own email app via a <code>mailto:</code> link. Emails you send reach us as ordinary email.</li>
+            <li><strong>Third-party services on our pages:</strong> Google AdSense (advertising) and PostHog (analytics). Both may set cookies or local storage unless limited by consent settings or your browser's privacy signals.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card" id="info-we-collect">
+          <h2><span>SECTION 02</span>Information You Choose to Provide</h2>
+          <p>
+            The only personal information we receive directly is what you voluntarily send us — typically by emailing
+            <a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a> or using the email composer on our <a href="/contact">Contact page</a>.
+          </p>
+          <ul>
+            <li><strong>Contact email &amp; composer:</strong> Our composer form (name, optional reply email, topic and message) formats a message on your device and opens your device's email application. <strong>Nothing you type into that form is transmitted to or stored on our website's web server.</strong> Only when you press "send" inside your own email app does your email (your email address, name and message text) get delivered to our inbox.</li>
+            <li><strong>Where emails are stored:</strong> Our inbox is hosted by Google (Gmail) at <code>gtabhauti@gmail.com</code>. Emails are retained only as long as needed to respond, provide support, resolve bugs or maintain reasonable project records, and are deleted when no longer needed.</li>
+            <li><strong>How we use your message:</strong> Solely to reply to your enquiry, fix reported bugs, improve guides or tools, or handle privacy requests. We do <strong>not</strong> sell your contact details or add support emailers to marketing lists without consent.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card" id="calculator">
+          <h2><span>SECTION 03</span>Attendance Calculator Data</h2>
+          <p>
+            The <a href="/attendance-calculator">Attendance Calculator</a> performs all arithmetic in JavaScript inside your browser tab. Values such as classes held,
+            classes attended, target percentage and subject rows are <strong>never sent to our servers</strong>, never written to <code>localStorage</code> or cookies by the calculator script, and disappear when you reset the tool or close the tab.
+          </p>
+          <p>
+            Like all pages on our site, the calculator page itself may load analytics or advertising scripts (subject to the rules in Sections 4 and 5). Those services
+            see standard page-visit telemetry (such as page URL and browser type) — they do <strong>not</strong> receive the attendance numbers you type into the calculator fields.
+          </p>
+        </section>
+
+        <section class="legal-card" id="ads">
+          <h2><span>SECTION 04</span>Advertising — Google AdSense &amp; Google Mobile Ads (AdMob)</h2>
+          <p>
+            We use <strong>Google AdSense</strong> to display ads on content pages of this website (publisher ID <code>ca-pub-1998225615122641</code>), and we are preparing
+            Google Play / AdMob monetisation readiness for the GTA BHAUTI Android app using the same publisher account (<code>pub-1998225615122641</code>).
+          </p>
+          <ul>
+            <li><strong>Cookies &amp; local storage:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet.</li>
+            <li><strong>Personalised vs. non-personalised ads:</strong> Depending on your location and consent choices, ads may be personalised or non-personalised. Users in the European Economic Area, the United Kingdom and Switzerland may be shown a Google-certified consent message where required by Google EU User Consent Policy.</li>
+            <li><strong>Opt out of personalised ads:</strong> You can manage or opt out of personalised advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or opt out of third-party vendor cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>.</li>
+            <li><strong>Legal pages:</strong> We do not load the AdSense ad-serving script on our Privacy Policy, Terms of Use or 404 pages.</li>
+            <li><strong>Learn more:</strong> See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card" id="analytics">
+          <h2><span>SECTION 05</span>Analytics — PostHog &amp; Your Opt-Out Choices</h2>
+          <p>
+            On pages where analytics are enabled, we use <strong>PostHog</strong> (hosted on PostHog US Cloud, <code>us.i.posthog.com</code>) to understand how visitors use the site —
+            such as which guides are read, scroll depth, navigation clicks and device/browser types.
+          </p>
+          <ul>
+            <li><strong>What PostHog collects:</strong> Standard event telemetry including page views, referring URLs, approximate location derived from IP, browser/OS/device properties and an anonymous pseudonymous device identifier stored in cookies/local storage. Session replay may be enabled with <strong>all form inputs masked</strong> so text you type into fields is not captured in replays.</li>
+            <li><strong>Do Not Track (DNT) &amp; Global Privacy Control (GPC):</strong> Our analytics script checks your browser signals <em>before</em> loading PostHog. If your browser sends <code>navigator.doNotTrack = "1"</code> (or <code>"yes"</code>) or <code>navigator.globalPrivacyControl === true</code>, <strong>PostHog is not loaded at all</strong> and no PostHog cookies or local storage are set.</li>
+            <li><strong>Other ways to opt out:</strong> You can block <code>posthog.com</code> / <code>i.posthog.com</code> with a content blocker, or clear site data in your browser settings. Note that PostHog respects its own cookie rules once loaded, so browser-level blocking or DNT/GPC is the most reliable method.</li>
+            <li><strong>Advertising requests &amp; DNT/GPC:</strong> Browser DNT/GPC signals in our own script control our PostHog analytics loader. For Google-served ads, cookie and personalisation controls are managed through Google's consent messaging and Ads Settings links in Section 04. We do not sell personal information as defined by most US state privacy laws; Global Privacy Control signals are honoured for our first-party analytics as described above.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card" id="server-logs">
+          <h2><span>SECTION 06</span>Hosting, Server Logs &amp; Cookies Summary</h2>
+          <p>
+            Our static website is hosted on <strong>Vercel</strong>. Like virtually all websites, Vercel's edge network may process standard technical request logs
+            (IP address, requested URL, user agent, timestamp) for security, DDoS protection and content delivery. We do not operate application databases on Vercel.
+          </p>
+          <div style="overflow-x:auto;margin-top:.9rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+              <thead>
+                <tr style="text-align:left;border-bottom:1px solid var(--line);">
+                  <th style="padding:.5rem .6rem;color:var(--ink);">Category</th>
+                  <th style="padding:.5rem .6rem;color:var(--ink);">Set by</th>
+                  <th style="padding:.5rem .6rem;color:var(--ink);">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--line);">
+                  <td style="padding:.5rem .6rem;">Advertising cookies</td>
+                  <td style="padding:.5rem .6rem;">Google (AdSense)</td>
+                  <td style="padding:.5rem .6rem;">Ad delivery, frequency capping, fraud prevention, personalisation (subject to consent)</td>
+                </tr>
+                <tr>
+                  <td style="padding:.5rem .6rem;">Analytics storage</td>
+                  <td style="padding:.5rem .6rem;">PostHog (skipped if DNT/GPC is on)</td>
+                  <td style="padding:.5rem .6rem;">Anonymous visitor &amp; session measurement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You can block or delete cookies at any time in your browser settings; all guides and our calculator continue to work without cookies.</p>
+        </section>
+
+        <section class="legal-card" id="rights">
+          <h2><span>SECTION 07</span>Your Privacy Rights</h2>
+          <p>
+            Depending on where you live (including the EEA, UK, India under the Digital Personal Data Protection Act framework, or US states such as California), you may have rights to:
+          </p>
+          <ul>
+            <li>Request access to personal data we hold about you (primarily emails you have sent us).</li>
+            <li>Request correction or deletion of your personal data.</li>
+            <li>Object to or withdraw consent for certain processing (for example, consent to personalised advertising cookies, which you can withdraw through Google's ad settings / consent messages).</li>
+            <li>Opt out of sale/sharing of personal data (we do not sell personal data).</li>
+          </ul>
+          <p>
+            To exercise any of these rights, email <a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a> with the subject line <strong>"Privacy Request"</strong>.
+            We will respond within a reasonable timeframe (typically within 30 days). For data controlled by Google (such as ad personalisation profiles), please also use Google's own privacy controls.
+          </p>
+        </section>
+
+        <section class="legal-card" id="children">
+          <h2><span>SECTION 08</span>Children's Privacy</h2>
+          <p>
+            Our website and game are general-audience comedy and campus-life content and are <strong>not directed at children under 13</strong>. We do not knowingly collect
+            personal information from children under 13. If you believe a child under 13 has sent us personal information by email, contact us at
+            <a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a> and we will delete it promptly.
+          </p>
+        </section>
+
+        <section class="legal-card" id="retention-security">
+          <h2><span>SECTION 09</span>Data Retention, Security &amp; External Links</h2>
+          <p>
+            We keep support emails only as long as needed to handle the conversation and maintain project history. We use HTTPS encryption (enforced by our hosting provider)
+            and reputable third-party processors (Google for ads/email, PostHog for analytics, Vercel for hosting). No internet transmission is 100% secure, so please avoid
+            emailing sensitive personal documents (like Aadhaar, passwords or financial records) — we will never ask for them.
+          </p>
+          <p>
+            Links on our site to external services (such as Google Play or Google support pages) lead to websites governed by their own privacy policies.
+          </p>
+        </section>
+
+        <section class="legal-card" id="changes-contact">
+          <h2><span>SECTION 10</span>Policy Updates &amp; How to Reach Us</h2>
+          <p>
+            If we change how we handle data — for example, enabling new tools, analytics or ad features — we will update this page and revise the
+            <strong>Last updated</strong> date above. Significant changes will also be noted in our <a href="/devlog">Development Diary</a>.
+          </p>
+          <p>
+            <strong>Data controller / contact:</strong><br />
+            GTA BHAUTI Development Team, Bhauti, Kanpur, Uttar Pradesh, India<br />
+            Email: <a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a><br />
+            Contact page: <a href="/contact">https://gtabhauti.xyz/contact</a>
+          </p>
+        </section>
+
+      </div>
+
+      <div class="legal-note">
+        <strong>Privacy questions or deletion requests?</strong> Write to <a href="mailto:gtabhauti@gmail.com" style="color:var(--gold)">gtabhauti@gmail.com</a> with "Privacy Request" in the subject, or use our <a href="/contact" style="color:var(--gold)">Contact &amp; Support</a> page.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a href="/" class="brand" aria-label="GTA BHAUTI home">
+            <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
+            <span class="brand-txt">GTA<b>BHAUTI</b></span>
+          </a>
+          <p>An independent, student-made open-world campus adventure set in Bhauti, Kanpur. Strictly unofficial, seriously funny — built by students, for students.</p>
+        </div>
+        <div class="foot-col">
+          <h3>The Game</h3>
+          <ul>
+            <li><a href="/gameplay">Gameplay Mechanics</a></li>
+            <li><a href="/world">Campus Map &amp; Districts</a></li>
+            <li><a href="/#legends">Meet the Characters</a></li>
+            <li><a href="/#media">Screenshots &amp; Media</a></li>
+            <li><a href="/devlog">Development Diary</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Guides &amp; Tools</h3>
+          <ul>
+            <li><a href="/attendance-calculator">Attendance Calculator</a></li>
+            <li><a href="/guides">All Guides</a></li>
+            <li><a href="/guides/beginners-guide">Beginner's Guide</a></li>
+            <li><a href="/guides/attendance-math">The 90% Rule Explained</a></li>
+            <li><a href="/guides/canteen-economy">Canteen Economy</a></li>
+            <li><a href="/guides/hostel-hustle">Hostel Survival</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Project &amp; Legal</h3>
+          <ul>
+            <li><a href="/about">About the Project</a></li>
+            <li><a href="/contact">Contact &amp; Support</a></li>
+            <li><a href="/privacy" aria-current="page">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-row" style="border-top:0;">
+        <p class="foot-note">MADE WITH ♥ IN BHAUTI, KANPUR · ALL RIGHTS RESERVED © 2026</p>
+        <nav class="foot-links" aria-label="Footer quick links">
+          <a href="/">HOME</a><a href="/guides">GUIDES</a><a href="/contact">CONTACT</a><a href="/privacy">PRIVACY</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        GTA BHAUTI — Grand Theft Attendance is an unofficial, independent student project created for creative and humorous purposes.
+        It is not affiliated with, sponsored by, endorsed by, or connected to any educational institution, Rockstar Games, Inc.,
+        Take-Two Interactive Software, Inc., or any other company or organisation. "Grand Theft Auto" and all related marks are
+        trademarks of their respective owners. All characters, locations, institutes and events depicted are fictional.
+      </p>
+    </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/analytics.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

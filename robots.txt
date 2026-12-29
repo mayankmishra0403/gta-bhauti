@@ -1,0 +1,19 @@
+# GTA BHAUTI — Grand Theft Attendance (https://gtabhauti.xyz)
+# Allow all well-behaved crawlers, including Google AdSense / AdMob review bots.
+
+User-agent: *
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://gtabhauti.xyz/sitemap.xml

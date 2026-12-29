@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <title>Gameplay Mechanics Guide — GTA BHAUTI | Grand Theft Attendance</title>
+  <meta name="description" content="Complete GTA BHAUTI gameplay guide: roll-call quests, the 90% attendance streak, canteen economy, campus exploration, hostel survival and the Exam Prep Boss Fight — how each system works and how to beat it." />
+  <link rel="canonical" href="https://gtabhauti.xyz/gameplay" />
+  <meta name="theme-color" content="#07040f" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="GTA BHAUTI" />
+  <meta property="og:url" content="https://gtabhauti.xyz/gameplay" />
+  <meta property="og:title" content="Gameplay Mechanics Guide — GTA BHAUTI: Grand Theft Attendance" />
+  <meta property="og:description" content="How all six gameplay systems in Bhauti connect, what happens when your attendance drops, and field strategies from the student team building the game." />
+  <meta property="og:image" content="https://gtabhauti.xyz/assets/img/shots/app07.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+
+  <meta name="google-adsense-account" content="ca-pub-1998225615122641" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1998225615122641"
+     crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Gameplay Mechanics & Survival Systems in GTA BHAUTI",
+        "description": "Complete guide to the six core gameplay systems of GTA BHAUTI: roll-call quests, attendance streaks, campus exploration, canteen economy, hostel survival and exam prep.",
+        "image": "https://gtabhauti.xyz/assets/img/shots/app07.jpg",
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "author": { "@type": "Organization", "name": "GTA BHAUTI Development Team", "url": "https://gtabhauti.xyz/about" },
+        "publisher": { "@type": "Organization", "name": "GTA BHAUTI Development Team", "url": "https://gtabhauti.xyz/", "logo": { "@type": "ImageObject", "url": "https://gtabhauti.xyz/assets/img/icon.svg" } },
+        "mainEntityOfPage": "https://gtabhauti.xyz/gameplay",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gtabhauti.xyz/" },
+          { "@type": "ListItem", "position": 2, "name": "Gameplay Guide", "item": "https://gtabhauti.xyz/gameplay" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+  <header class="site-nav nav-solid" id="siteNav" data-always-solid="true">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="GTA BHAUTI home">
+        <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
+        <span class="brand-txt">GTA<b>BHAUTI</b></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/gameplay" aria-current="page">GAMEPLAY</a>
+        <a href="/world">CAMPUS MAP</a>
+        <a href="/guides">GUIDES</a>
+        <a href="/devlog">DEVLOG</a>
+        <a href="/about">ABOUT</a>
+        <a href="/attendance-calculator" class="nav-cta">ATTENDANCE CALCULATOR</a>
+      </nav>
+      <div class="nav-right">
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <nav class="mmenu-links">
+      <a href="/">HOME</a>
+      <a href="/gameplay">GAMEPLAY</a>
+      <a href="/world">CAMPUS MAP</a>
+      <a href="/guides">GUIDES</a>
+      <a href="/attendance-calculator" class="accent">ATTENDANCE CALCULATOR</a>
+      <a href="/devlog">DEVLOG</a>
+      <a href="/about">ABOUT</a>
+      <a href="/contact">CONTACT</a>
+    </nav>
+    <p class="mmenu-foot">90% ATTENDANCE. ZERO EXCUSES.</p>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="/assets/img/shots/app07.jpg" alt="" /></div>
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Gameplay Mechanics Guide</span>
+        </nav>
+        <p class="sec-kicker">OFFICIAL PLAYER REFERENCE · PRE-1.0 DESIGN</p>
+        <h1 class="page-title">Gameplay Mechanics &amp; <span class="grad-text">Survival Systems</span></h1>
+        <p class="page-lead">
+          GTA BHAUTI is an open-world campus adventure built around a single absurd premise: what if the hardest boss in an
+          open-world game was <strong>the attendance register</strong>? This guide explains how the six core systems connect,
+          how a typical in-game day flows, and the strategies our own playtesters use to stay above the 90% line.
+        </p>
+        <div class="byline">
+          <span>By <a href="/about">GTA BHAUTI Development Team</a></span>
+          <span class="dot">●</span>
+          <span>Published <time datetime="2026-12-29">29 December 2026</time></span>
+          <span class="dot">●</span>
+          <span>Applies to pre-1.0 Android closed test build</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-layout">
+      <article class="article-main prose">
+
+        <div class="callout">
+          <p><strong>About this guide:</strong> GTA BHAUTI is still in closed testing ahead of its public Google Play release. The systems below describe the mechanics implemented in our current pre-1.0 campus build and the strategies that govern them. Balance values may be tuned before 1.0 — we update this page whenever a major system changes.</p>
+        </div>
+
+        <section id="core-loop">
+          <h2>The Daily Campus Loop</h2>
+          <p>
+            Most open-world games measure progress in territory or money. Bhauti measures progress in <strong>time, reputation and attendance percentage</strong>.
+            Your campus day is divided into scheduled lecture blocks and free windows — the breaks between lectures, lunch hour, club hour in the late afternoon,
+            and evening hours around the hostel and sports ground. Eight lectures fill a full academic day on your schedule, which means eight separate chances
+            to either build your streak or lose it.
+          </p>
+          <p>
+            Every action you take spends or restores four invisible resources that overlap with the game's explicit meters:
+          </p>
+          <ul>
+            <li><strong>Time to next bell:</strong> Your scarcest resource. Traversing between two far-apart districts might take longer than a break window, forcing you to choose between a canteen errand and a guaranteed on-time arrival.</li>
+            <li><strong>Attendance percentage &amp; streak:</strong> Your primary progression score. Crossing and holding the 90% threshold opens Star Student perks, while dropping below it shifts NPC dialogue and closes certain high-trust quest opportunities.</li>
+            <li><strong>Pocket money:</strong> The currency behind canteen trading, snacks, supplies and small favours. Earned through campus tasks and managed against daily cravings.</li>
+            <li><strong>Energy &amp; preparation:</strong> Built by eating well and sleeping at a sensible hour in the hostel; spent by sprinting across campus, club events and late-night Maggi sessions. High preparation directly improves your Exam Prep Boss Fight readiness.</li>
+          </ul>
+          <p>
+            A reliable daily rhythm looks like this: leave Hostel J-Block with enough margin to clear the <strong>Main Gate</strong> early, answer <strong>roll-call</strong>
+            in your morning lectures, use lunch as your main <strong>canteen economy</strong> window, tackle club or exploration objectives in the afternoon free periods,
+            and return to the hostel with enough time to prepare your notes before lights-out.
+          </p>
+        </section>
+
+        <section id="roll-call">
+          <h2>01 · Roll-Call Quest</h2>
+          <p>
+            Roll-call is the game's signature moment-to-moment challenge and the reason the lobby of the Academic Block empties so dramatically when the first bell rings.
+            When a class begins, a roll-call window opens in your HUD: the register moves down the list, and your window to answer shrinks as it reaches your name.
+          </p>
+          <h3>How the roll-call window works</h3>
+          <p>
+            Physically, you must be inside the classroom zone (or close enough for your character to be counted present) when the register closes.
+            Once the window triggers, you answer <em>"PRESENT!"</em> through a timed prompt. The prompt can appear in <strong>four different regional dialect styles</strong>,
+            which keeps you from blindly mashing one button and rewards players who pay attention to the room. Getting the dialect cue right inside the timing window
+            awards a clean attendance mark and builds your chain.
+          </p>
+          <h3>Chains and Star Student perks</h3>
+          <p>
+            Stringing together clean, on-time answers builds a perfect roll-call chain. Reaching chain milestones unlocks <strong>Star Student perks</strong> — passive
+            quality-of-life advantages such as a little extra grace in tight timing windows, better standing with faculty-style NPCs, and higher priority in
+            class-based side quests. The key detail: chain progress is fragile. Skipping a lecture breaks your chain momentum, even if your raw percentage is still comfortable.
+          </p>
+          <h3>Field strategies</h3>
+          <ul>
+            <li><strong>Sit by the middle rows:</strong> Back-row seats look tempting, but getting seated quickly from crowded entrances costs precious seconds when you sprint in at the bell.</li>
+            <li><strong>Watch the dialect icon, not the text length:</strong> Timing prompts resolve faster when you focus on the cue badge rather than reading every word.</li>
+            <li><strong>Never chain-sprint into a classroom at 0:01:</strong> Collision with NPCs in corridors slows you down. Enter the corridor one bell cycle early.</li>
+          </ul>
+        </section>
+
+        <section id="attendance-streak">
+          <h2>02 · Attendance Streak &amp; the 90% Target</h2>
+          <p>
+            While roll-call is the moment-by-moment test, the <strong>Attendance Streak</strong> is the long campaign. Your cumulative attendance percentage is displayed
+            as your core standing across campus, and <strong>90% is the target line</strong> that separates casual attendees from campus legends.
+          </p>
+          <p>
+            Maintaining a daily streak completes class quests, earns badges and moves you up the <strong>weekly campus leaderboard</strong>. Because percentage is a ratio —
+            classes attended divided by classes held — your buffer behaves non-linearly. Early in the week, one missed lecture barely dents a 96% record. Once you slip
+            to 84%, every additional absence costs far more future lectures to repair.
+          </p>
+          <div class="callout">
+            <p><strong>Do the real math yourself:</strong> We turned this exact ratio into a free browser tool. Try the <a href="/attendance-calculator">GTA BHAUTI Attendance Calculator</a> in 90% Game Mode to see how many consecutive classes a 68% Bunty-run would need just to get back to 90% (spoiler: at 68 of 100 lectures, it takes <strong>110 straight lectures</strong> — that's why Bunty is in trouble).</p>
+          </div>
+          <h3>Protecting your streak in practice</h3>
+          <ul>
+            <li><strong>Front-load mornings:</strong> Your first two lectures of the day have the highest impact on daily momentum because they set your streak chain and clear your morning schedule cleanly.</li>
+            <li><strong>Know the post-lunch trap:</strong> The lecture immediately after lunch hour has the worst NPC crowd density in corridors. Leave the canteen before the bell, not at the bell.</li>
+            <li><strong>Use the leaderboard as feedback:</strong> If you drop out of the top tier of the weekly board midweek, prioritise lectures over optional side quests for two days to rebuild your buffer.</li>
+          </ul>
+        </section>
+
+        <section id="explorer">
+          <h2>03 · Campus Explorer &amp; Gate Passes</h2>
+          <p>
+            Bhauti spans <strong>six connected districts</strong> across an 80-acre campus footprint — Main Gate, Academic Block, the Canteen and Cafe 2004 zone, Hostel J-Block,
+            the Sports Ground, and Two-Wheeler Parking — linked by internal roads, bus stops and pedestrian paths. Exploration quests encourage you to learn the campus
+            geometry rather than teleport everywhere.
+          </p>
+          <h3>Traversal and routes</h3>
+          <p>
+            On foot you are flexible and never stuck in parking queues, but long cross-campus legs burn time. Two-wheelers and campus buses cover distance faster,
+            provided you account for parking retrieval and road congestion near the Main Gate and crosswalks (like the CHE West crossing shown in our captures).
+            Learning <strong>shortcut lanes behind academic wings</strong> is a core Explorer skill.
+          </p>
+          <h3>The Gate Pass (yes, paperwork is mandatory)</h3>
+          <p>
+            Leaving campus through the Main Gate during academic hours isn't as simple as walking up to the barrier. A <strong>legitimate gate pass</strong> is required
+            — you obtain it by completing the right campus errands and sign-offs rather than sneaking past the guard. Gate passes open off-campus supply runs
+            (a major source of rare snacks and canteen trade goods) and special delivery side quests. Trying to leave without one triggers guard warnings and risks
+            losing precious lecture time.
+          </p>
+          <h3>Exploration tips</h3>
+          <ul>
+            <li><strong>Scout on a free afternoon:</strong> Learn district exits and shortcuts when you have no lecture penalty, so you know them by heart during timed runs.</li>
+            <li><strong>Batch errands by district:</strong> Combine two or three side-quest objectives in the same area instead of criss-crossing the map twice.</li>
+            <li><strong>Help classmates find labs:</strong> Wayfinding quests for newer NPCs teach you building layouts while rewarding you with social standing and useful contacts.</li>
+          </ul>
+        </section>
+
+        <section id="canteen">
+          <h2>04 · Canteen Economy</h2>
+          <p>
+            The canteen and <strong>Cafe 2004</strong> are more than a place to refill energy bars. They form a compact player-driven micro-economy where demand spikes
+            around break windows and smart students make pocket money instead of burning it.
+          </p>
+          <h3>Three pillars of the economy</h3>
+          <ol>
+            <li><strong>Samosa treats:</strong> The high-volume staple. Low cost per unit, fast to move during short breaks, and ideal for small trades and sharing with friends to build goodwill.</li>
+            <li><strong>The chai counter:</strong> Running or helping at the chai counter with friends turns break-time demand into pocket-money income. Queues form quickly between lectures, so timing and a reliable squad partner matter more than raw speed.</li>
+            <li><strong>Maggi runs and the Block C championship:</strong> Evening and late-hour Maggi demand is higher margin but sits in direct conflict with rest and next-morning attendance. Becoming the <strong>Maggi champion of Block C</strong> is a prestige side-quest chain — and a classic trap if you chase it at the expense of your 8 AM lectures.</li>
+          </ol>
+          <p>
+            For a deeper breakdown of budgets and trading loops, read our dedicated <a href="/guides/canteen-economy">Canteen Economy Guide</a>.
+          </p>
+        </section>
+
+        <section id="hostel">
+          <h2>05 · Hostel Hustle</h2>
+          <p>
+            Hostel J-Block is your home base and the setting for the game's survival-sim layer. Every in-game day ends here (or begins badly here if you mismanaged the night before).
+            Three systems compete for your attention: <strong>cleanliness inspections</strong>, <strong>pocket-money budgeting</strong>, and <strong>energy restoration</strong>.
+          </p>
+          <h3>Surprise inspections and the warden</h3>
+          <p>
+            The hostel warden conducts surprise room-tidiness inspections. Rooms accumulate clutter over days from laundry, food wrappers, borrowed books and late-night snacks.
+            Failing an inspection damages your dorm reputation and can cost time spent on corrective chores during the next morning's peak window. Maintaining a small daily
+            tidy-up habit is dramatically more efficient than panic-cleaning when you hear footsteps in the corridor.
+          </p>
+          <h3>Night choices, morning consequences</h3>
+          <p>
+            Midnight Maggi feasts restore social bonds and squad morale, but cut into sleep. Because energy directly affects your movement and focus in the first lecture,
+            a great night of socialising can quietly cause a poor morning roll-call. The best hostel players treat sleep as a strategic resource, not a punishment.
+            Our <a href="/guides/hostel-hustle">Hostel Hustle Survival Guide</a> covers weekly inspection routines and budget splits in detail.
+          </p>
+        </section>
+
+        <section id="exam-prep">
+          <h2>06 · Exam Prep Boss Fight</h2>
+          <p>
+            At the end of a semester arc, all your open-world habits converge on the <strong>Exam Prep Boss Fight</strong>. You do not defeat this boss with combos — you defeat
+            it with <strong>notes, revision time and a functioning study squad</strong>.
+          </p>
+          <h3>Why attendance matters for the boss fight</h3>
+          <p>
+            Notes are not all equal in Bhauti. Lectures you attended consistently generate complete, reliable notes for your revision pool. Lectures you skipped leave gaps
+            that must be filled by borrowing from friends, trading favours, or spending extra preparation hours. In other words, <strong>skipping class during the semester makes
+            the end-of-semester boss mechanically harder</strong>. That's the central design joke — and the design point — of GTA BHAUTI.
+          </p>
+          <h3>Building a winning study squad</h3>
+          <ul>
+            <li><strong>Recruit complementary players:</strong> A squad with a high-preparation anchor (think Babli's note discipline) plus strong explorers who can fetch missing study materials covers all bases.</li>
+            <li><strong>Schedule revision blocks early:</strong> Start pooling and reviewing notes before exam week begins. Cramming in a single all-nighter drains energy right before the exam paper.</li>
+            <li><strong>Sleep before the paper:</strong> Walking into the Exam Prep Boss Fight sleep-deprived undermines a full semester of good habits. Rest on time and take on exam week with a clear head.</li>
+          </ul>
+        </section>
+
+        <section id="characters">
+          <h2>Characters, NPCs &amp; Play Styles</h2>
+          <p>
+            Two signature campus personalities anchor Bhauti's social ecosystem: <strong>Bunty</strong>, the third-year club captain with boundless creativity (96) and swag (94)
+            but a dangerous 68% attendance record, and <strong>Babli</strong>, the first-year CSE student whose 97% attendance and spotless notes make her the batch's unofficial lifeline.
+          </p>
+          <p>
+            They represent the two play styles every player naturally gravitates between. Play like <strong>Bunty</strong> and you will discover hidden corners of the map,
+            club rumours and lucrative side quests first — but you must actively defend your attendance or the Exam Prep Boss Fight will punish your missing notes. Play like
+            <strong>Babli</strong> and your attendance, budget and revision stay rock solid — but leaving some room for spontaneous side quests and club events is where the most
+            memorable campus stories happen.
+          </p>
+          <p>
+            The sweet spot our testers gravitate toward is the <strong>disciplined explorer</strong>: protect 90%+ attendance first, then spend your safe buffer and free
+            windows on the high-reward side quests that make an 80-acre campus worth wandering.
+          </p>
+        </section>
+
+        <section id="next-steps">
+          <h2>Keep Exploring Bhauti</h2>
+          <p>Now that you know how the systems connect, dig into our location and strategy guides:</p>
+          <ul>
+            <li><a href="/world">Campus Map &amp; District Field Guide</a> — landmarks, routes and NPC activity across all six districts.</li>
+            <li><a href="/guides/beginners-guide">Beginner's Guide: Your First Week on Campus</a> — a practical day-by-day starter plan.</li>
+            <li><a href="/guides/canteen-economy">Canteen Economy Guide</a> and <a href="/guides/hostel-hustle">Hostel Survival Guide</a> — master your money and room.</li>
+            <li><a href="/attendance-calculator">Free Attendance Calculator</a> — calculate exact recovery streaks and safe bunks for 90% or 75% targets.</li>
+          </ul>
+          <p class="inline-cta-row">
+            <a class="btn btn-primary" href="/attendance-calculator"><span class="btn-fill"></span><span class="btn-label">Try the Calculator</span></a>
+            <a class="btn btn-ghost" href="/world">Explore the Campus Map</a>
+          </p>
+        </section>
+      </article>
+
+      <aside class="toc-wrap" aria-label="Table of contents">
+        <nav class="toc">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#core-loop">The Daily Campus Loop</a></li>
+            <li><a href="#roll-call">01 · Roll-Call Quest</a></li>
+            <li><a href="#attendance-streak">02 · Attendance Streak</a></li>
+            <li><a href="#explorer">03 · Campus Explorer</a></li>
+            <li><a href="#canteen">04 · Canteen Economy</a></li>
+            <li><a href="#hostel">05 · Hostel Hustle</a></li>
+            <li><a href="#exam-prep">06 · Exam Prep Boss</a></li>
+            <li><a href="#characters">Characters &amp; Play Styles</a></li>
+            <li><a href="#next-steps">Keep Exploring</a></li>
+          </ul>
+        </nav>
+        <div class="side-cta">
+          <strong>Free Attendance Calculator</strong>
+          <p>Calculate your safe bunks or recovery streak in 90% game mode or 75% college mode.</p>
+          <a class="btn btn-primary btn-sm" href="/attendance-calculator"><span class="btn-fill"></span><span class="btn-label">Open Tool →</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a href="/" class="brand" aria-label="GTA BHAUTI home">
+            <img src="/assets/img/icon.svg" alt="" class="brand-icon" />
+            <span class="brand-txt">GTA<b>BHAUTI</b></span>
+          </a>
+          <p>An independent, student-made open-world campus adventure set in Bhauti, Kanpur. Strictly unofficial, seriously funny — built by students, for students.</p>
+        </div>
+        <div class="foot-col">
+          <h3>The Game</h3>
+          <ul>
+            <li><a href="/gameplay">Gameplay Mechanics</a></li>
+            <li><a href="/world">Campus Map &amp; Districts</a></li>
+            <li><a href="/#legends">Meet the Characters</a></li>
+            <li><a href="/#media">Screenshots &amp; Media</a></li>
+            <li><a href="/devlog">Development Diary</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Guides &amp; Tools</h3>
+          <ul>
+            <li><a href="/attendance-calculator">Attendance Calculator</a></li>
+            <li><a href="/guides">All Guides</a></li>
+            <li><a href="/guides/beginners-guide">Beginner's Guide</a></li>
+            <li><a href="/guides/attendance-math">The 90% Rule Explained</a></li>
+            <li><a href="/guides/canteen-economy">Canteen Economy</a></li>
+            <li><a href="/guides/hostel-hustle">Hostel Survival</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Project &amp; Legal</h3>
+          <ul>
+            <li><a href="/about">About the Project</a></li>
+            <li><a href="/contact">Contact &amp; Support</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="mailto:gtabhauti@gmail.com">gtabhauti@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-row" style="border-top:0;">
+        <p class="foot-note">MADE WITH ♥ IN BHAUTI, KANPUR · ALL RIGHTS RESERVED © 2026</p>
+        <nav class="foot-links" aria-label="Footer quick links">
+          <a href="/">HOME</a><a href="/guides">GUIDES</a><a href="/contact">CONTACT</a><a href="/privacy">PRIVACY</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        GTA BHAUTI — Grand Theft Attendance is an unofficial, independent student project created for creative and humorous purposes.
+        It is not affiliated with, sponsored by, endorsed by, or connected to any educational institution, Rockstar Games, Inc.,
+        Take-Two Interactive Software, Inc., or any other company or organisation. "Grand Theft Auto" and all related marks are
+        trademarks of their respective owners. All characters, locations, institutes and events depicted are fictional.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/analytics.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

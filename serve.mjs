@@ -23,6 +23,8 @@ const MIME = {
   ".mp4":  "video/mp4",
   ".apk":  "application/vnd.android.package-archive",
   ".json": "application/json",
+  ".txt":  "text/plain; charset=utf-8",
+  ".xml":  "application/xml; charset=utf-8",
   ".woff2":"font/woff2",
   ".ico":  "image/x-icon",
 };
@@ -33,18 +35,41 @@ function start(port, triesLeft = 10) {
   const srv = createServer(async (req, res) => {
     try {
       let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      // Match vercel.json redirects
+      if (path === "/privacy-policy" || path === "/privacy-policy.html") {
+        res.writeHead(308, { Location: "/privacy" });
+        res.end();
+        return;
+      }
       if (path.endsWith("/")) path += "index.html";
-      const file = normalize(join(ROOT, path));
+      let file = normalize(join(ROOT, path));
       if (!file.startsWith(normalize(ROOT))) throw new Error("traversal");
-      const data = await readFile(file);
-      res.writeHead(200, {
-        "Content-Type": MIME[extname(file).toLowerCase()] || "application/octet-stream",
-        "Cache-Control": "no-cache",
-      });
-      res.end(data);
+      // Clean URLs support: try exact file, then <path>.html (like Vercel cleanUrls)
+      try {
+        await readFile(file);
+      } catch {
+        file = normalize(join(ROOT, path + ".html"));
+      }
+      if (!file.startsWith(normalize(ROOT))) throw new Error("traversal");
+      try {
+        const data = await readFile(file);
+        res.writeHead(200, {
+          "Content-Type": MIME[extname(file).toLowerCase()] || "application/octet-stream",
+          "Cache-Control": "no-cache",
+        });
+        res.end(data);
+      } catch {
+        throw new Error("notfound");
+      }
     } catch {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("404 — even the ERP couldn't find this one.");
+      try {
+        const page404 = await readFile(join(ROOT, "404.html"));
+        res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
+        res.end(page404);
+      } catch {
+        res.writeHead(404, { "Content-Type": "text/plain" });
+        res.end("404 — even the ERP couldn't find this one.");
+      }
     }
   });
 

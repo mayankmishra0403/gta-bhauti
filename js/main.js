@@ -9,16 +9,17 @@
 const CONFIG = {
 
   /* 1️⃣ GOOGLE PLAY STORE LINK:
-        Paste your Play Store URL here when the game is published.
-        Leave "" to show a "link coming soon" toast.                          */
+        Paste your Play Store URL here once the public listing is live.
+        While "" (in review / closed testing), all [data-store-link] buttons
+        keep their default href="/devlog" and show "VIEW RELEASE PROGRESS".      */
   playStoreUrl: "",
 
-  /* 2️⃣ TRAILER LINK — leave "" to keep the teaser toast.
-        Paste a YouTube link (watch or shorts) when the trailer drops:           */
+  /* 2️⃣ TRAILER LINK — paste a YouTube link (watch or shorts) when the official
+        trailer drops; leave "" while the trailer is still being edited.          */
   trailerUrl: "",
 
-  /* 3️⃣ LAUNCH MOMENT (ISO, IST). Countdown everywhere syncs to this.
-        Leave "" to show the funny "exams ke baad" mode (no date).             */
+  /* 3️⃣ OPTIONAL LAUNCH MOMENT (ISO). Only used if countdown elements are added
+        back to the page; leave "" for the honest "exams ke baad / TBA" status.    */
   launchISO: "",
 };
 
@@ -60,7 +61,21 @@ const UNLOCKS = {
   launchBtns: $$(".js-launch-btn"),
   trailerBtns: $$(".js-trailer-btn"),
 };
-const LAUNCH_TOAST_FALLBACK = "🔒 Pehle exams khatam karo, phir GTA BHAUTI. Launch date exam ke baad hi milegi (syllabus pe depend karta hai).";
+const LAUNCH_TOAST_FALLBACK = "🔒 Game abhi closed testing mein hai. Public launch updates ke liye Development Diary dekho!";
+
+/* Progressive store links: elements with [data-store-link] open Google Play as soon
+   as CONFIG.playStoreUrl is filled in; until then they fall back to their href (devlog). */
+(function syncStoreLinks() {
+  const url = CONFIG.playStoreUrl.trim();
+  if (!url) return;
+  $$("[data-store-link]").forEach(el => {
+    el.setAttribute("href", url);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+    const label = el.querySelector("[data-store-label]");
+    if (label && el.dataset.storeLiveLabel) label.textContent = el.dataset.storeLiveLabel;
+  });
+})();
 
 function unlockUI() {
   UNLOCKS.launchBtns.forEach(b => {
@@ -151,9 +166,7 @@ $$(".js-trailer-btn").forEach(btn => {
     });
 
     if (CONFIG.trailerUrl) { window.open(CONFIG.trailerUrl, "_blank", "noopener"); return; }
-    toast(isUnlocked()
-      ? "🎬 No trailer yet — the studio sleeps between semesters."
-      : (btn.dataset.toast || "🎬 Trailer premieres right here on December 20, sharp."));
+    toast(btn.dataset.toast || "🎬 Trailer abhi edit mein hai. Tab tak field captures aur guides explore karo!");
   });
 });
 
@@ -196,13 +209,20 @@ const PL_STAGES = [
   "LOADING 80 ACRES OF ADVENTURE…",
 ];
 
+function finishBoot() {
+  document.body.classList.remove("is-preloading");
+  bootHero();
+}
+
 (function preloader() {
   const box   = $("#preloader");
+  /* When no preloader exists, boot runs at the bottom of this file once
+     IntersectionObserver (`io`) and observeReveals() are initialised. */
+  if (!box) return;
   const fill  = $("#plBarFill");
   const pct   = $("#plPct");
   const stat  = $("#plStatusTxt");
   const tip   = $("#plTip");
-  if (!box) return finishBoot();
 
   let p = 0, stage = 0, tipIdx = 0, doneFlag = false;
   const t0 = performance.now();
@@ -237,11 +257,11 @@ const PL_STAGES = [
   }, 110);
 
   window.addEventListener("load", () => {
-    const wait = Math.max(0, 1300 - (performance.now() - t0));
+    const wait = Math.max(0, 700 - (performance.now() - t0));
     p = 100; paint();
     setTimeout(finish, wait);
   });
-  setTimeout(finish, 5200);          // hard fallback (never trap visitors)
+  setTimeout(finish, 2000);          // hard fallback (never trap visitors)
 })();
 
 /* ============================================================
@@ -284,22 +304,27 @@ const io = new IntersectionObserver(entries => {
     if (e.target.matches(".lg-card"))
       $$(".bar b", e.target).forEach(b => { b.style.width = (b.dataset.bar || 0) + "%"; });
 
+/* progress bars */
+    $$("[data-bar-fill]", e.target).forEach(b => { b.style.width = (b.dataset.barFill || 0) + "%"; });
+
     io.unobserve(e.target);
   });
 }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
 
 function observeReveals() {
-  $$("[data-reveal]").forEach(el => {
-    /* hero reveals wait for the preloader (see bootHero) */
+  $$("[data-reveal], [data-split]").forEach(el => {
+    /* hero reveals are triggered by bootHero() */
     if (el.closest(".hero")) return;
-    /* gentle cascade for siblings in the same grid */
-    const sibs = el.parentElement
-      ? $$(DATA_REVEAL_SIB_SELECTOR, el.parentElement).indexOf(el) : 0;
-    if (sibs > 0) el.style.setProperty("--rd", (Math.min(sibs, 6) * 90) + "ms");
+    if (el.dataset.rvObserved) return;
+    el.dataset.rvObserved = "1";
+    /* gentle cascade for sibling [data-reveal] cards in the same grid */
+    if (el.hasAttribute("data-reveal") && el.parentElement) {
+      const sibs = $$("[data-reveal]", el.parentElement).indexOf(el);
+      if (sibs > 0) el.style.setProperty("--rd", (Math.min(sibs, 6) * 90) + "ms");
+    }
     io.observe(el);
   });
 }
-const DATA_REVEAL_SIB_SELECTOR = "[data-reveal]";
 
 function runCounter(statEl) {
   const num = statEl.querySelector("[data-count]");
@@ -335,17 +360,23 @@ function navOnScroll() {
     requestAnimationFrame(() => {
       navTick = false;
       if (nav) {
-        nav.classList.toggle("nav-solid", y > 30);
-        const goingDown = y > lastY + 6 && y > 420;
-        const goingUp   = y < lastY - 6;
-        if (goingDown && !document.body.classList.contains("menu-open"))
-          nav.classList.add("nav-hidden");
-        else if (goingUp) nav.classList.remove("nav-hidden");
+        const alwaysSolid = nav.dataset.alwaysSolid === "true";
+        nav.classList.toggle("nav-solid", alwaysSolid || y > 30);
+        if (alwaysSolid) {
+          nav.classList.remove("nav-hidden");
+        } else {
+          const goingDown = y > lastY + 6 && y > 420;
+          const goingUp   = y < lastY - 6;
+          if (goingDown && !document.body.classList.contains("menu-open"))
+            nav.classList.add("nav-hidden");
+          else if (goingUp) nav.classList.remove("nav-hidden");
+        }
       }
       lastY = y;
     });
   }
 }
+navOnScroll();
 addEventListener("scroll", navOnScroll, { passive: true });
 
 if (burger) burger.addEventListener("click", () => {
@@ -357,25 +388,31 @@ $$(".mmenu-links a").forEach(a => a.addEventListener("click", () => {
   if (burger) burger.setAttribute("aria-expanded", "false");
 }));
 
-/* smooth anchor jumps (elements use data-target, not href) */
+/* smooth same-page anchor jumps; cross-page links navigate normally */
 $$(".js-anchor").forEach(a => {
   a.addEventListener("click", ev => {
-    ev.preventDefault();
-    const t = $(a.dataset.target);
+    const targetSel = a.dataset.target || "";
+    const t = targetSel.startsWith("#") ? $(targetSel) : null;
     track("nav_clicked", {
-      target: a.dataset.target,
+      target: targetSel || a.getAttribute("href"),
       label: a.textContent.trim(),
     });
-    if (t) t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    if (t) {
+      ev.preventDefault();
+      t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", targetSel);
+    }
   });
 });
 
-/* active-section highlighting in the nav */
+/* active-section highlighting on home (does not override aria-current page links) */
 const seenSections = new Set();
 const secObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const id = "#" + e.target.id;
-  $$(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+  $$(".nav-links a[data-target]").forEach(a =>
+    a.classList.toggle("active", a.dataset.target === id)
+  );
   if (!seenSections.has(e.target.id)) {
     seenSections.add(e.target.id);
     track("section_viewed", { section: e.target.id });
@@ -524,8 +561,12 @@ function bootHero() {
   observeReveals();
 }
 
-/* non-hero reveals that sit above the fold shouldn't wait */
-observeReveals();
+/* Boot sequence — runs only after `io` and observeReveals are initialised */
+if ($("#preloader")) {
+  observeReveals(); // preloader's async finish() calls finishBoot() -> bootHero()
+} else {
+  finishBoot();     // removes any preloading class + runs bootHero() + observeReveals()
+}
 
 /* baseline site event, useful for filtering pre-launch vs live traffic */
 track("site_loaded", { launch_phase: isUnlocked() ? "live" : "prelaunch" });

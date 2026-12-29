@@ -45,6 +45,12 @@
 
   if (!POSTHOG.enabled) return;
 
+  /* Respect browser privacy opt-out signals before setting cookies/localStorage. */
+  var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+  if (dnt === "1" || dnt === "yes" || navigator.globalPrivacyControl === true) {
+    return;
+  }
+
   if (!isConfigured) {
     console.info(
       "[GTA BHAUTI] PostHog is not configured yet. " +
