@@ -66,20 +66,22 @@ assets/img/                       ← Handcrafted SVG art + shots/app01–app07 
 The game is **in closed testing and Google Play review**. Public launch is planned **after semester exams (date TBA)**.
 There are intentionally **no fake countdowns** and **no dead "Coming Soon" buttons**.
 
-### Setting the Google Play URL at public launch
+### Flipping the Google Play buttons live at public launch
 
-Open **`js/main.js`** and edit `CONFIG` at the top:
+The official Play Store listing (`com.gta.bhauti`) is already saved in **`js/main.js`** inside `CONFIG`:
 
 ```js
 const CONFIG = {
-  playStoreUrl: "", // paste full Google Play listing URL, e.g. "https://play.google.com/store/apps/details?id=..."
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.gta.bhauti",
+  playStoreLive: false, // ← change to true when the listing is publicly live
   ...
 };
 ```
 
-- Every store CTA uses `data-store-link` and defaults to `href="/devlog"` with label from `data-store-label` / `data-store-live-label`.
-- While `CONFIG.playStoreUrl` is empty (`""`), store buttons honestly take visitors to `/devlog` (where release status is explained).
-- Once `CONFIG.playStoreUrl` is filled in, `main.js` automatically upgrades all `[data-store-link]` anchors to that URL and swaps their label to `GET IT ON GOOGLE PLAY`.
+- Every store CTA uses `data-store-link` and defaults to `href="/devlog"` with label `VIEW RELEASE PROGRESS`.
+- While `playStoreLive` is `false` (or `playStoreUrl` is empty), store buttons take visitors to `/devlog` — so nobody lands on a Play Store 404 page while the listing is still in review.
+- Once the listing is publicly live, change `playStoreLive` to `true` and push: `main.js` automatically upgrades all `[data-store-link]` anchors to `playStoreUrl` and swaps their label to `GET IT ON GOOGLE PLAY`.
+- The Play Store URL and package name are also published (clearly labelled as "in review") on `/about`, `/devlog`, `/contact` and in `VideoGame` `sameAs` JSON-LD for store/platform transparency.
 
 ---
 
