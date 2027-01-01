@@ -63,25 +63,22 @@ assets/img/                       ← Handcrafted SVG art + shots/app01–app07 
 
 ## 🕹 Release status & Play Store button behaviour
 
-The game is **in closed testing and Google Play review**. Public launch is planned **after semester exams (date TBA)**.
-There are intentionally **no fake countdowns** and **no dead "Coming Soon" buttons**.
+The game is **live on Google Play** (pre-1.0, updates ongoing):
+`https://play.google.com/store/apps/details?id=com.gta.bhauti` (package `com.gta.bhauti`).
 
-### Flipping the Google Play buttons live at public launch
-
-The official Play Store listing (`com.gta.bhauti`) is already saved in **`js/main.js`** inside `CONFIG`:
+The Play Store CTA is driven by `CONFIG` in **`js/main.js`**:
 
 ```js
 const CONFIG = {
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.gta.bhauti",
-  playStoreLive: false, // ← change to true when the listing is publicly live
+  playStoreLive: true, // set false only if the listing is ever taken down / back in review
   ...
 };
 ```
 
-- Every store CTA uses `data-store-link` and defaults to `href="/devlog"` with label `VIEW RELEASE PROGRESS`.
-- While `playStoreLive` is `false` (or `playStoreUrl` is empty), store buttons take visitors to `/devlog` — so nobody lands on a Play Store 404 page while the listing is still in review.
-- Once the listing is publicly live, change `playStoreLive` to `true` and push: `main.js` automatically upgrades all `[data-store-link]` anchors to `playStoreUrl` and swaps their label to `GET IT ON GOOGLE PLAY`.
-- The Play Store URL and package name are also published (clearly labelled as "in review") on `/about`, `/devlog`, `/contact` and in `VideoGame` `sameAs` JSON-LD for store/platform transparency.
+- Every store CTA uses `data-store-link`. When `playStoreLive` is `true`, `main.js` points those anchors to `playStoreUrl` and labels them `GET IT ON GOOGLE PLAY`.
+- If the listing is ever temporarily unavailable, set `playStoreLive` to `false` to fall back to `/devlog` (no broken Play Store button).
+- The Play Store URL and package name are also published on `/about`, `/devlog`, `/contact` and in `VideoGame` `sameAs` JSON-LD.
 
 ---
 

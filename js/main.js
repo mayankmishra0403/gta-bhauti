@@ -10,12 +10,10 @@ const CONFIG = {
 
   /* 1️⃣ GOOGLE PLAY STORE LINK & LIVE FLAG:
         Real Play Store listing URL (package com.gta.bhauti).
-        While playStoreLive is false (in review / closed testing), [data-store-link]
-        buttons keep href="/devlog" so visitors never hit a 404 Play page.
-        AT PUBLIC LAUNCH: simply change playStoreLive to true — all store buttons
-        immediately point to playStoreUrl and show "GET IT ON GOOGLE PLAY".         */
+        playStoreLive=true makes [data-store-link] buttons open the Play Store listing.
+        (Set to false only if the listing is ever taken down / back in review.)        */
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.gta.bhauti",
-  playStoreLive: false,
+  playStoreLive: true,
 
   /* 2️⃣ TRAILER LINK — paste a YouTube link (watch or shorts) when the official
         trailer drops; leave "" while the trailer is still being edited.          */
@@ -64,11 +62,11 @@ const UNLOCKS = {
   launchBtns: $$(".js-launch-btn"),
   trailerBtns: $$(".js-trailer-btn"),
 };
-const LAUNCH_TOAST_FALLBACK = "🔒 Game abhi closed testing mein hai. Public launch updates ke liye Development Diary dekho!";
+const LAUNCH_TOAST_FALLBACK = "🚀 Google Play listing live hai — download button se seedha Play Store kholo!";
 
-/* Progressive store links: elements with [data-store-link] open Google Play as soon
-   as CONFIG.playStoreLive is true (and playStoreUrl is set); until then they fall
-   back to their href (devlog) so nobody lands on an unpublished Play listing. */
+/* Progressive store links: elements with [data-store-link] open Google Play when
+   CONFIG.playStoreLive is true (and playStoreUrl is set); otherwise they fall back
+   to their default href (e.g. /devlog) so nobody lands on an unpublished listing. */
 (function syncStoreLinks() {
   const url = (CONFIG.playStoreUrl || "").trim();
   if (!CONFIG.playStoreLive || !url) return;
